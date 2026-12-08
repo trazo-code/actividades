@@ -5,6 +5,18 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.3.0] — 2026-12-08
+### Agregado
+- **Calendario del mes** en Registro (semana de lunes a domingo, como la tabla TM_ACTIVIDADES):
+  - Cada día se colorea según sus horas, con niveles fijos: menos de 4 h, de 4 a 7.5 h y 8 h o más. Además del color, cada día muestra sus horas en número.
+  - Días hábiles pasados sin registro se ven punteados ("faltó"); fines de semana vacíos y días futuros quedan neutros.
+  - Hoy lleva un marco. Al tocar un día se ven solo sus registros, con botón para capturarlo o agregar otro; "Ver todo el mes" regresa a la lista completa.
+  - Leyenda de colores y totales por semana debajo del calendario.
+- Cada día del calendario tiene una etiqueta completa para lectores de pantalla (fecha, horas, registros y proyecto) y marca "hoy".
+
+### Cambiado
+- Texto de ayuda de Registro: "Tu mes de un vistazo. Toca un día para ver, editar o capturar."
+
 ## [1.2.0] — 2026-12-08
 ### Agregado
 - **Tema** (Perfil → Tema), con vista previa al momento:

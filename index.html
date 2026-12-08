@@ -45,6 +45,9 @@ var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute(
 :root[data-acento=lila]{--acc:#c3a6e0}             :root[data-modo=light][data-acento=lila]{--acc:#6a44a3}
 :root[data-acento=rojo]{--acc:#ff3352;--acc-glow:0 0 10px rgba(255,51,82,.5);--acc-tshadow:0 0 8px rgba(255,51,82,.55)}
 :root[data-modo=light][data-acento=rojo]{--acc:#c0102c;--acc-glow:none;--acc-tshadow:none}
+/* niveles del calendario: mezcla del acento sobre la superficie */
+:root{--c1:color-mix(in srgb,var(--acc) 24%,var(--lift));--c2:color-mix(in srgb,var(--acc) 44%,var(--lift));--c2tx:var(--bone)}
+:root[data-modo=light]{--c1:color-mix(in srgb,var(--acc) 16%,#ffffff);--c2:color-mix(in srgb,var(--acc) 38%,#ffffff);--c2tx:var(--bone)}
 /* ficha "Así quedará en tu tabla" */
 :root{--f-bg:#26221f;--f-tx:var(--bone);--f-tx2:#9a938f;--f-rule:#3d3a39;--f-rule2:#4d4947;--f-bd:transparent;--f-top:var(--acc);--f-lab:var(--acc)}
 :root[data-ficha=tintada]{--f-bg:color-mix(in srgb,var(--acc) 9%,#141211);--f-bd:color-mix(in srgb,var(--acc) 26%,#141211);--f-rule:color-mix(in srgb,var(--acc) 18%,#141211);--f-rule2:color-mix(in srgb,var(--acc) 30%,#141211);--f-tx2:#a29c97;--f-top:transparent}
@@ -160,6 +163,30 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .ic:hover{color:var(--bone)}
 .ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;display:block;margin:auto}
 .ic.arm{color:var(--warn);font-family:var(--mono);font-size:12px;text-transform:uppercase;width:auto;padding:6px 8px}
+/* calendario del mes (Registro) */
+.calh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 6px;text-align:center;color:var(--granite)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cd{min-height:52px;border-radius:6px;border:1px solid transparent;background:var(--lift);color:var(--stone);padding:6px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;font-family:var(--mono);letter-spacing:-0.02em;min-width:0}
+.cd .dn{font-size:13px;line-height:1}.cd .hh{font-size:11px;line-height:1}
+.cd.l1{background:var(--c1);color:var(--bone)}
+.cd.l2{background:var(--c2);color:var(--c2tx)}
+.cd.l3{background:var(--acc);color:var(--canvas)}
+.cd.falta{background:transparent;border:1px dashed var(--granite)}
+.cd.fds{background:transparent;border-color:var(--lift)}
+.cd.fut{background:transparent;color:var(--granite);border-color:transparent}
+.cd.hoy{border:1px solid var(--bone)}
+.cd[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:2px}
+.cd.pad{visibility:hidden;cursor:default}
+.calleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;color:var(--granite);text-transform:none}
+.calleg span{display:flex;align-items:center;gap:6px}
+.calleg i.cd{width:14px;min-height:14px;height:14px;padding:0;border-radius:3px;display:inline-block;cursor:default}
+#weeks{margin-top:14px;border-top:1px solid var(--lift)}
+.wk{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--lift);font-size:14px}
+.wk span:first-child{color:var(--stone)}.wk b{font-weight:400;color:var(--acc)}
+.wk.act span:first-child{color:var(--bone)}
+.wk b.cero{color:var(--granite)}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:22px}
+.dayhead b{display:block;font-weight:400;font-size:20px;margin-top:6px}
 .state{padding:32px 4px;text-align:center;color:var(--granite);font-size:14px;line-height:1.5}
 .state b{display:block;font-weight:400;font-size:20px;color:var(--bone);margin-bottom:6px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--lift);border-left:1px solid var(--lift)}
@@ -274,8 +301,14 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 
   <section id="s-reg" class="screen" hidden>
     <h1>Registro</h1>
-    <p class="sub" style="margin-bottom:12px">Edita o elimina lo ya capturado</p>
+    <p class="sub" style="margin-bottom:12px">Tu mes de un vistazo. Toca un día para ver, editar o capturar.</p>
     <div class="mnav" data-mnav><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><span class="m mname"></span><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div>
+    <div class="calh m" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="cal" id="cal" role="group" aria-label="Calendario del mes. Toca un día para ver sus registros."></div>
+    <div class="calleg m" aria-hidden="true"><span><i class="cd falta"></i>Faltó</span><span><i class="cd l1"></i>&lt;4 h</span><span><i class="cd l2"></i>4–7.5 h</span><span><i class="cd l3"></i>8 h o más</span></div>
+    <div id="weeks"></div>
+    <div class="dayhead" id="dayHead" hidden><div><span class="m">Día seleccionado</span><b id="dayTit"></b></div><button class="link" id="dayAll" type="button">Ver todo el mes</button></div>
+    <button class="ghost" id="dayCap" type="button" hidden style="margin-top:12px"></button>
     <div id="regList"></div>
   </section>
 
@@ -365,7 +398,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.3.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -518,11 +551,52 @@ async function save(){
 $('#save').addEventListener('click',save);
 $('#cancelEdit').addEventListener('click',()=>{resetForm(false);setView('reg')});
 
-/* ---------- registro ---------- */
-let armed=null;
+/* ---------- registro: calendario del mes ---------- */
+let armed=null, selDay=null;
+const dayHours=k=>(docs.get(k)||[]).reduce((s,e)=>s+hrs(dur(e)),0);
+// Niveles fijos (no relativos al mes) para que el color signifique lo mismo siempre.
+const nivel=h=>h<=0?0:h<4?1:h<8?2:3;
+const DIAS_MIN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const fechaLarga=k=>{const d=dateOf(k);return `${DIAS_MIN[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`};
+function renderCal(){
+  const C=$('#cal');C.innerHTML='';const ks=monthKeys();
+  const lead=(dateOf(ks[0]).getDay()+6)%7; // semana de lunes a domingo
+  for(let i=0;i<lead;i++){const p=el('span','cd pad');p.setAttribute('aria-hidden','true');C.append(p)}
+  ks.forEach(k=>{
+    const d=dateOf(k),w=d.getDay(),es=docs.get(k)||[],h=dayHours(k),lv=nivel(h),fut=k>todayKey;
+    const b=el('button','cd');b.type='button';
+    if(es.length)b.classList.add('l'+Math.max(1,lv));
+    else if(fut)b.classList.add('fut');
+    else if(w===0||w===6)b.classList.add('fds');
+    else b.classList.add('falta');
+    if(k===todayKey){b.classList.add('hoy');b.setAttribute('aria-current','date')}
+    b.setAttribute('aria-pressed',String(selDay===k));
+    b.append(el('span','dn',String(d.getDate())),el('span','hh',es.length?fmtH(h)+'h':(!fut&&w!==0&&w!==6?'—':'')));
+    const det=es.length?`${fmtH(h)} horas, ${es.length===1?'1 registro':es.length+' registros'}`+(es[0].proyecto?`, ${es[0].proyecto}`:''):(fut?'sin registro':(w===0||w===6?'sin registro, fin de semana':'sin registro, día hábil'));
+    b.setAttribute('aria-label',`${fechaLarga(k)}: ${det}${k===todayKey?', hoy':''}`);
+    b.addEventListener('click',()=>{selDay=selDay===k?null:k;renderReg();if(selDay)$('#dayHead').scrollIntoView({behavior:'smooth',block:'start'})});
+    C.append(b);
+  });
+  // totales por semana (lunes a domingo), solo días de este mes
+  const W=$('#weeks');W.innerHTML='';const semanas=[];
+  ks.forEach(k=>{const d=dateOf(k);if(!semanas.length||d.getDay()===1)semanas.push([]);semanas[semanas.length-1].push(k)});
+  semanas.forEach((sk,i)=>{
+    const tot=sk.reduce((s,k)=>s+dayHours(k),0),a=dateOf(sk[0]),z=dateOf(sk[sk.length-1]);
+    const r=el('div','wk'+(sk.includes(todayKey)?' act':''));
+    r.append(el('span','',`Semana ${i+1} · ${DIAS[a.getDay()].slice(0,3).toLowerCase()} ${a.getDate()} – ${DIAS[z.getDay()].slice(0,3).toLowerCase()} ${z.getDate()}`),el('b',tot?'':'cero',tot?fmtH(tot)+' h':'—'));
+    W.append(r);
+  });
+}
+function captureOn(k){resetForm(false);$('#fecha').value=k;upd();setView('cap')}
+$('#dayAll').addEventListener('click',()=>{selDay=null;renderReg()});
+$('#dayCap').addEventListener('click',()=>{if(selDay)captureOn(selDay)});
 function renderReg(){
+  if(selDay&&selDay.slice(0,7)!==ym)selDay=null;
+  renderCal();
+  $('#dayHead').hidden=!selDay;$('#dayCap').hidden=!selDay;
+  if(selDay){$('#dayTit').textContent=fechaLarga(selDay).replace(/^./,c=>c.toUpperCase());$('#dayCap').textContent=(docs.get(selDay)||[]).length?'Agregar otro registro este día':'Capturar este día'}
   const list=$('#regList');list.innerHTML='';let n=0;
-  monthKeys().slice().reverse().forEach(k=>(docs.get(k)||[]).forEach(e=>{
+  (selDay?[selDay]:monthKeys().slice().reverse()).forEach(k=>(docs.get(k)||[]).forEach(e=>{
     n++;const d=dateOf(k),h=hrs(dur(e)),L=linesOf(e);
     const r=el('div','reg'),r1=el('div','r1');
     r1.append(el('span','',`${DIAS[d.getDay()].slice(0,3)} ${pad(d.getDate())} ${MESES[d.getMonth()].slice(0,3)}`),el('span','h',h?fmtH(h)+' h':''));
@@ -544,7 +618,7 @@ function renderReg(){
     const sum=[e.proyecto,...L].filter(Boolean).join(' · ');if(sum)r.append(el('p','rs',sum));
     list.append(r);
   }));
-  if(!n)list.innerHTML='<div class="state"><b>Mes sin registros</b>Captura tu primera jornada en la pestaña Capturar.</div>';
+  if(!n)list.innerHTML=selDay?'<div class="state"><b>Sin registros este día</b>Usa el botón de arriba para capturarlo.</div>':'<div class="state"><b>Mes sin registros</b>Captura tu primera jornada en la pestaña Capturar.</div>';
 }
 
 /* ---------- resumen ---------- */
