@@ -18,3 +18,5 @@ App personal (PWA) de Uriel para registrar jornadas y pasarlas a su tabla TM_ACT
 4. Interfaz en español (México). Mantener el estilo oscuro tipo Factory, una columna para teléfono, pestañas Capturar / Registro / Resumen.
 5. Formato de la tabla TM_ACTIVIDADES: horas en 12 h (AM/PM), minutos solo 00 o 30, horas totales en decimal (6:30 = 6.5).
 6. No agregar dependencias externas ni servidores: todo debe seguir funcionando sin internet.
+7. **Colores solo por tokens**: nunca escribir colores sueltos en componentes; usar `--canvas`, `--lift`, `--ash`, `--graphite`, `--granite`, `--stone`, `--bone` (texto), `--acc` (acento), `--warn` (avisos) y `--f-*` (ficha). Cada token tiene valor para modo oscuro y claro. Todo texto debe tener contraste ≥ 4.5:1 en ambos modos.
+8. **Tema**: se guarda en `localStorage['bitacora-actividades:tema']` (aparte de los registros) y se aplica con `data-modo`, `data-acento` y `data-ficha` en `<html>` mediante el script del `<head>` (evita el parpadeo). El naranja (`--warn`) nunca es un acento elegible.

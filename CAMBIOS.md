@@ -5,6 +5,21 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.2.0] — 2026-12-08
+### Agregado
+- **Tema** (Perfil → Tema), con vista previa al momento:
+  - Apariencia: Sistema, Oscuro o Claro. "Sistema" sigue el modo del teléfono.
+  - Color de acento: Verde, Azul, Ámbar, Lila y Rojo neón (con brillo solo en la barra de jornada, las horas totales y el día de hoy).
+  - Estilo de ficha "Así quedará en tu tabla": Elevada, Tintada, Contorno o Papel.
+- La barra de estado del teléfono cambia de color con el tema.
+- El tema se incluye en el respaldo.
+
+### Cambiado
+- La ficha "Así quedará en tu tabla" ya no es un bloque blanco en modo oscuro: por defecto es "Elevada" (gris un poco más claro que el fondo), más cómoda de noche.
+- Los colores ahora se definen por función (fondo, superficie, texto, acento, aviso), con contraste mínimo de 4.5:1 en todos los acentos.
+- Los avisos y errores llevan ícono ⚠ y siempre son naranja, para no confundirse con el acento.
+- El tema se aplica antes de dibujar la pantalla, así que no parpadea al abrir.
+
 ## [1.1.0] — 2026-12-08
 ### Agregado
 - Selector de módulo en el encabezado (por ahora solo **Horario**; ahí aparecerán los módulos nuevos).
