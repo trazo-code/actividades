@@ -122,7 +122,7 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .add input{flex:1}
 .btn{background:transparent;border:1px solid var(--ash);border-radius:3px;height:44px;padding:0 14px;cursor:pointer}
 .btn:hover{border-color:var(--granite)}
-.sug{margin-top:14px}.sug .m{display:block;margin-bottom:10px}
+.sug{margin-top:4px}.sug .m{display:block;margin-bottom:10px}
 .link{background:none;border:0;color:var(--granite);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .link:hover{color:var(--bone)}
 
@@ -146,6 +146,7 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .msg{min-height:14px;text-align:center;margin-top:12px;color:var(--acc)}
 .msg.err{color:var(--warn)}
 .msg.err:not(:empty)::before{content:"⚠ "}
+.msg.err{text-transform:none;font-family:var(--sans);font-size:13px;letter-spacing:0;line-height:1.45}
 
 .mnav{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ash);border-radius:3px;margin:0 0 8px}
 .mnav button{background:transparent;border:0;width:48px;height:44px;cursor:pointer;color:var(--granite);font-size:18px}
@@ -163,6 +164,17 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .ic:hover{color:var(--bone)}
 .ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;display:block;margin:auto}
 .ic.arm{color:var(--warn);font-family:var(--mono);font-size:12px;text-transform:uppercase;width:auto;padding:6px 8px}
+/* secciones: número + título + línea fina (estilo suizo); subgrupos con línea punteada (terminal) */
+.sec{display:flex;align-items:center;gap:10px;margin:44px 0 16px;font-family:var(--mono);font-size:12px;letter-spacing:-0.02em;text-transform:uppercase;line-height:1;color:var(--stone)}
+.sec .n{color:var(--granite)}
+.sec .rule{flex:1;height:1px;background:var(--ash);min-width:16px}
+.sec .link{font-family:var(--sans);text-transform:none;font-size:13px;padding:10px 0;margin:-10px 0}
+.subrule{border:0;border-top:1px dashed var(--ash);margin:18px 0 14px}
+.lbl{display:block;margin-bottom:10px}
+.same{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:1px solid var(--acc);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;min-height:56px}
+.same b{display:block;font-weight:400;font-size:16px}.same small{display:block;font-size:13px;color:var(--granite);margin-top:3px}
+.same svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:1.5;flex:none}
+.same:active{background:var(--lift)}
 /* calendario del mes (Registro) */
 .calh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 6px;text-align:center;color:var(--granite)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -177,16 +189,16 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .cd.hoy{border:1px solid var(--bone)}
 .cd[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:2px}
 .cd.pad{visibility:hidden;cursor:default}
-.calleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;color:var(--granite);text-transform:none}
+.calleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;color:var(--granite);text-transform:none}
 .calleg span{display:flex;align-items:center;gap:6px}
 .calleg i.cd{width:14px;min-height:14px;height:14px;padding:0;border-radius:3px;display:inline-block;cursor:default}
-#weeks{margin-top:14px;border-top:1px solid var(--lift)}
+#weeks{border-top:1px solid var(--lift)}
 .wk{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--lift);font-size:14px}
 .wk span:first-child{color:var(--stone)}.wk b{font-weight:400;color:var(--acc)}
 .wk.act span:first-child{color:var(--bone)}
 .wk b.cero{color:var(--granite)}
-.dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:22px}
-.dayhead b{display:block;font-weight:400;font-size:20px;margin-top:6px}
+.dayhead{margin:-4px 0 4px}
+.dayhead b{display:block;font-weight:400;font-size:20px}
 .state{padding:32px 4px;text-align:center;color:var(--granite);font-size:14px;line-height:1.5}
 .state b{display:block;font-weight:400;font-size:20px;color:var(--bone);margin-bottom:6px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--lift);border-left:1px solid var(--lift)}
@@ -254,6 +266,13 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     <h1 id="capTitle">Capturar</h1>
     <input type="date" id="fecha" class="datein" aria-label="Fecha del registro">
 
+    <div id="quick" hidden>
+    <div class="sec" style="margin-top:8px"><span class="n">01</span><span class="t">Captura rápida</span><i class="rule"></i></div>
+    <button class="same" id="sameBtn" type="button"><span><b id="sameTit">Igual que ayer</b><small id="sameSub"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+    <div id="freqBox"><hr class="subrule"><span class="m lbl">Jornadas frecuentes</span><div class="chips" id="freqChips"></div></div>
+    </div>
+
+    <div id="s-jor"><div class="sec"><span class="n"><span id="nJor">02</span></span><span class="t">Jornada</span><i class="rule"></i></div>
     <div class="seg" id="lugar" role="group" aria-label="Lugar">
       <button type="button" data-v="OBRA" aria-pressed="true">Obra</button><button type="button" data-v="OFICINA" aria-pressed="false">Oficina</button><button type="button" data-v="CASA" aria-pressed="false">Casa</button>
     </div>
@@ -267,7 +286,9 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     </div>
 
     <div class="total"><span class="m">Horas totales</span><b id="tot">—</b></div>
+    </div>
 
+    <div class="sec"><span class="n"><span id="nPro">03</span></span><span class="t">Proyecto y actividades</span><i class="rule"></i></div>
     <div class="field"><label class="m" for="proy">Proyecto</label><input type="text" id="proy" list="proyList" placeholder="Casa Cuatro" autocomplete="off"><datalist id="proyList"></datalist><div class="chips" id="proyChips" style="margin-top:10px"></div></div>
 
     <button class="acc" id="accBtn" type="button" aria-expanded="false" aria-controls="accBody">
@@ -277,10 +298,11 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     <div class="accBody" id="accBody"><div class="inner"><div id="pa">
       <div id="lnBox"></div>
       <div class="add"><input type="text" id="addIn" placeholder="Escribe una actividad" aria-label="Nueva actividad" autocomplete="off"><button class="btn" id="addBtn" type="button">Agregar</button></div>
-      <div class="sug" id="sug"><span class="m">Conceptos comunes</span><div class="chips" id="sugChips"></div></div>
+      <div class="sug" id="sug"><hr class="subrule"><span class="m">Conceptos comunes</span><div class="chips" id="sugChips"></div></div>
     </div></div></div>
 
-    <div class="bone">
+    <div class="sec"><span class="n"><span id="nVis">04</span></span><span class="t">Vista previa</span><i class="rule"></i></div>
+    <div class="bone" style="margin-top:0">
       <div class="bh"><span class="m"><span class="dot"></span>Así quedará en tu tabla</span><span class="m">Pestaña URIEL</span></div>
       <div class="bd" id="pDia">—</div>
       <div class="m bsub" id="pMes"></div>
@@ -303,11 +325,14 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     <h1>Registro</h1>
     <p class="sub" style="margin-bottom:12px">Tu mes de un vistazo. Toca un día para ver, editar o capturar.</p>
     <div class="mnav" data-mnav><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><span class="m mname"></span><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div>
-    <div class="calh m" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Calendario</span><i class="rule"></i></div>
+    <div class="calh m" aria-hidden="true" style="margin-top:0"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
     <div class="cal" id="cal" role="group" aria-label="Calendario del mes. Toca un día para ver sus registros."></div>
     <div class="calleg m" aria-hidden="true"><span><i class="cd falta"></i>Faltó</span><span><i class="cd l1"></i>&lt;4 h</span><span><i class="cd l2"></i>4–7.5 h</span><span><i class="cd l3"></i>8 h o más</span></div>
+    <div class="sec"><span class="n">02</span><span class="t">Semanas</span><i class="rule"></i></div>
     <div id="weeks"></div>
-    <div class="dayhead" id="dayHead" hidden><div><span class="m">Día seleccionado</span><b id="dayTit"></b></div><button class="link" id="dayAll" type="button">Ver todo el mes</button></div>
+    <div class="sec"><span class="n">03</span><span class="t" id="regSecT">Registros del mes</span><i class="rule"></i><button class="link" id="dayAll" type="button" hidden>Ver todo el mes</button></div>
+    <div class="dayhead" id="dayHead" hidden><b id="dayTit"></b></div>
     <button class="ghost" id="dayCap" type="button" hidden style="margin-top:12px"></button>
     <div id="regList"></div>
   </section>
@@ -316,16 +341,17 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     <h1>Resumen</h1>
     <p class="sub" style="margin-bottom:12px">Horas en decimal, como en tu tabla: 6:30 = 6.5</p>
     <div class="mnav" data-mnav style="margin-bottom:16px"><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><span class="m mname"></span><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div>
+    <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Indicadores</span><i class="rule"></i></div>
     <div class="tiles" id="tiles"></div>
-    <div class="m" style="margin-top:28px">Horas por día · últimos 7</div>
-    <div class="week" id="week"></div><div class="wl" id="wl"></div>
-    <div class="m" style="margin-top:28px">Horas por proyecto</div>
+    <div class="sec"><span class="n">02</span><span class="t">Horas por día · últimos 7</span><i class="rule"></i></div>
+    <div class="week" id="week" style="margin-top:0"></div><div class="wl" id="wl"></div>
+<div class="sec"><span class="n">03</span><span class="t">Horas por proyecto</span><i class="rule"></i></div>
     <div id="projBox" style="margin-top:4px"></div>
-    <div class="m" style="margin-top:28px;margin-bottom:12px">Pasar a tu tabla</div>
+<div class="sec"><span class="n">04</span><span class="t">Pasar a tu tabla</span><i class="rule"></i></div>
     <div style="display:grid;gap:8px"><button class="ghost" id="copy" type="button">Copiar tabla</button><button class="ghost" id="csv" type="button">Descargar CSV</button></div>
     <div class="msg m" id="exmsg" role="status"></div>
 
-    <div class="m" style="margin-top:28px;margin-bottom:12px">Respaldo</div>
+<div class="sec"><span class="n">05</span><span class="t">Respaldo</span><i class="rule"></i></div>
     <div style="display:grid;gap:8px">
       <button class="ghost" id="bkOut" type="button">Exportar respaldo</button>
       <label class="ghost" for="bkIn" style="cursor:pointer">Importar respaldo<input type="file" id="bkIn" accept=".json,application/json" hidden></label>
@@ -398,7 +424,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.4.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -478,6 +504,17 @@ $('#lugar').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* ---------- actividades: un renglón por actividad ---------- */
 const hasStd=p=>lines.some(t=>t.indexOf(p.trim())===0);
+// Conceptos comunes: los que más usas en tus registros (2 veces o más) y, después, los básicos. Máximo 6.
+function conceptos(){
+  const m=new Map();
+  docs.forEach(es=>es.forEach(e=>linesOf(e).forEach(t=>{t=t.trim();if(!t)return;
+    const i=t.indexOf(':'),ins=i>0?t.slice(0,i+1).toLocaleUpperCase('es-MX')+' ':t;const k=ins.trim().toLocaleUpperCase('es-MX');
+    if(!m.has(k))m.set(k,{n:0,ins});m.get(k).n++})));
+  const out=[],vistos=new Set();
+  [...m.entries()].filter(([,v])=>v.n>=2).sort((a,b)=>b[1].n-a[1].n).forEach(([k,v])=>{const lab=cap1(k.replace(/:$/,''));out.push([lab,v.ins]);vistos.add(k)});
+  STD.forEach(s=>{const k=s[1].trim().toLocaleUpperCase('es-MX');if(!vistos.has(k)){out.push(s);vistos.add(k)}});
+  return out.slice(0,6);
+}
 function grow(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'}
 function renderPrev(){
   const n=lines.filter(t=>t.trim()).length;
@@ -499,7 +536,7 @@ function renderLines(focusLast){
     if(focusLast&&i===lines.length-1){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
   });
   const c=$('#sugChips');c.innerHTML='';
-  STD.forEach(s=>{if(hasStd(s[1]))return;const b=el('button','q',s[0]);b.type='button';b.addEventListener('click',()=>{lines.push(s[1]);renderLines(true);renderPrev()});c.append(b)});
+  conceptos().forEach(s=>{if(hasStd(s[1]))return;const b=el('button','q',s[0]);b.type='button';b.addEventListener('click',()=>{lines.push(s[1]);renderLines(true);renderPrev()});c.append(b)});
   $('#sug').hidden=!c.children.length;
 }
 function addLine(){const v=$('#addIn').value.trim();if(!v)return;lines.push(v);$('#addIn').value='';renderLines();renderPrev()}
@@ -522,8 +559,10 @@ function setView(v){['cap','reg','res'].forEach(k=>$('#s-'+k).hidden=(k!==v));$$
 function resetForm(keepDate){
   editing=null;$('#capTitle').textContent='Capturar';$('#cancelEdit').hidden=true;
   if(!keepDate)$('#fecha').value=todayKey;
-  lugar='OBRA';$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v==='OBRA')));
-  setSel('e','09:00');setSel('s','17:00');$('#proy').value='';lines=[];say('');renderLines();renderPrev();upd();
+  // Valores inteligentes: lugar y horario más usados en tus últimos 10 registros (si no hay, Obra 9 a 5).
+  const d=smartDefaults();
+  lugar=d.lugar;$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===lugar)));
+  setSel('e',d.ini);setSel('s',d.fin);$('#proy').value='';lines=[];say('');clearDup();renderLines();renderPrev();upd();renderQuick();
 }
 function loadEdit(k,id){
   const e=(docs.get(k)||[]).find(x=>x.id===id);if(!e)return;
@@ -533,17 +572,65 @@ function loadEdit(k,id){
   if(e.ini)setSel('e',e.ini);if(e.fin)setSel('s',e.fin);$('#proy').value=e.proyecto||'';
   lines=linesOf(e).slice();say('');renderLines();renderPrev();upd();setView('cap');
 }
+/* ---------- captura rápida ---------- */
+let dupOk=null;
+function clearDup(){if(dupOk){dupOk=null;$('#save').textContent='Guardar registro';say('')}}
+const todos=()=>{const a=[];docs.forEach((es,k)=>es.forEach(e=>a.push({k,e})));return a.sort((x,y)=>(y.k+(y.e.ini||'')).localeCompare(x.k+(x.e.ini||'')))};
+const lugarDe=e=>e.lugar==='LEVANTAMIENTO'||!['OBRA','OFICINA','CASA'].includes(e.lugar)?'OBRA':e.lugar;
+const moda=arr=>{const m=new Map();arr.forEach(v=>m.set(v,(m.get(v)||0)+1));let b=null,n=0;m.forEach((c,v)=>{if(c>n){b=v;n=c}});return b};
+function smartDefaults(){
+  const ult=todos().slice(0,10).filter(x=>x.e.ini&&x.e.fin);
+  if(!ult.length)return{lugar:'OBRA',ini:'09:00',fin:'17:00'};
+  const par=moda(ult.map(x=>x.e.ini+'|'+x.e.fin)).split('|');
+  return{lugar:moda(ult.map(x=>lugarDe(x.e))),ini:par[0],fin:par[1]};
+}
+const corto=t=>{let [h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return{t:m?`${h}:${pad(m)}`:`${h}`,ap}};
+const rango=(a,b)=>{const x=corto(a),y=corto(b);return x.ap===y.ap?`${x.t}–${y.t} ${y.ap}`:`${x.t} ${x.ap}–${y.t} ${y.ap}`};
+const cap1=s=>s?s.charAt(0)+s.slice(1).toLocaleLowerCase('es-MX'):s;
+const resumenJ=e=>[cap1(lugarDe(e)),rango(e.ini,e.fin),e.proyecto?e.proyecto.replace(/\S+/g,w=>cap1(w)):''].filter(Boolean).join(' · ');
+function aplicar(e,msg){
+  editing=null;$('#capTitle').textContent='Capturar';$('#cancelEdit').hidden=true;
+  lugar=lugarDe(e);$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===lugar)));
+  setSel('e',e.ini);setSel('s',e.fin);$('#proy').value=e.proyecto||'';lines=linesOf(e).slice();
+  clearDup();renderLines();renderPrev();upd();toast(msg);
+}
+function renderQuick(){
+  const all=todos().filter(x=>x.e.ini&&x.e.fin);$('#quick').hidden=!all.length;
+  ['nJor','nPro','nVis'].forEach((id,i)=>$('#'+id).textContent=pad(i+(all.length?2:1)));
+  if(!all.length)return;
+  const f=g('fecha')||todayKey,ant=all.find(x=>x.k<f)||all[0];
+  const ayer=key(new Date(dateOf(f).getTime()-864e5));
+  const dd=dateOf(ant.k);
+  $('#sameTit').textContent=ant.k===ayer?'Igual que ayer':ant.k===f?'Igual que el registro de este día':`Igual que el ${DIAS[dd.getDay()].slice(0,3).toLowerCase()} ${dd.getDate()} ${MESES[dd.getMonth()].slice(0,3)}`;
+  $('#sameSub').textContent=resumenJ(ant.e);
+  $('#sameBtn').onclick=()=>aplicar(ant.e,'Datos copiados. Revisa y guarda.');
+  // Jornadas frecuentes: misma combinación de lugar, horario y proyecto usada 2 veces o más.
+  const grupos=new Map();all.forEach(x=>{const c=[lugarDe(x.e),x.e.ini,x.e.fin,x.e.proyecto||''].join('|');if(!grupos.has(c))grupos.set(c,{n:0,e:x.e});grupos.get(c).n++});
+  const yaC=[lugarDe(ant.e),ant.e.ini,ant.e.fin,ant.e.proyecto||''].join('|');
+  const top=[...grupos.entries()].filter(([c,v])=>v.n>=2&&c!==yaC).sort((a,b)=>b[1].n-a[1].n).slice(0,3);
+  $('#freqBox').hidden=!top.length;const F=$('#freqChips');F.innerHTML='';
+  top.forEach(([c,v])=>{const b=el('button','q',resumenJ(v.e));b.type='button';b.setAttribute('aria-label',`Usar jornada frecuente: ${resumenJ(v.e)}, ${v.n} veces`);b.addEventListener('click',()=>aplicar(v.e,'Jornada aplicada. Revisa y guarda.'));F.append(b)});
+}
+$('#fecha').addEventListener('input',()=>{renderQuick();clearDup()});
+['eh','em','ea','sh','sm','sa'].forEach(i=>$('#'+i).addEventListener('input',clearDup));
+$('#lugar').addEventListener('click',clearDup);
+
 async function save(){
   if(saving)return;
   const k=g('fecha');if(!k){say('Elige la fecha.',true);return}
   const ini=toStr(dec('e')),fin=toStr(dec('s'));
   if(mins(fin)<=mins(ini)){say('La salida debe ser después de la entrada.',true);return}
   const entry={id:editing?editing.id:newId(),lugar,ini,fin,proyecto:up(g('proy')),lines:lines.map(t=>t.trim()).filter(Boolean)};
+  // Aviso si se empalma con otro registro del mismo día (se confirma tocando Guardar otra vez).
+  const choque=(docs.get(k)||[]).find(x=>(!editing||x.id!==editing.id)&&x.ini&&x.fin&&mins(ini)<mins(x.fin)&&mins(x.ini)<mins(fin));
+  const firma=k+ini+fin;
+  if(choque&&dupOk!==firma){dupOk=firma;say(`Se empalma con tu registro del ${fechaLarga(k)} de ${t12(choque.ini)} a ${t12(choque.fin)}. Toca otra vez para guardarlo de todos modos.`,true);$('#save').textContent='Guardar de todos modos';return}
   saving=true;$('#save').disabled=true;say('Guardando…');
   try{
     if(editing&&editing.k!==k)await writeDay(editing.k,(docs.get(editing.k)||[]).filter(x=>x.id!==editing.id));
     const cur=(docs.get(k)||[]).filter(x=>!editing||x.id!==editing.id);
     await writeDay(k,[...cur,entry]);
+    if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
     toast(editing?'Cambios guardados':'Registro guardado');ym=k.slice(0,7);resetForm(false);setView('reg');
   }catch(err){say('No se pudo guardar. Revisa el espacio del teléfono e intenta de nuevo.',true)}
   saving=false;$('#save').disabled=false;renderAll();
@@ -593,7 +680,7 @@ $('#dayCap').addEventListener('click',()=>{if(selDay)captureOn(selDay)});
 function renderReg(){
   if(selDay&&selDay.slice(0,7)!==ym)selDay=null;
   renderCal();
-  $('#dayHead').hidden=!selDay;$('#dayCap').hidden=!selDay;
+  $('#dayHead').hidden=!selDay;$('#dayCap').hidden=!selDay;$('#dayAll').hidden=!selDay;$('#regSecT').textContent=selDay?'Día seleccionado':'Registros del mes';
   if(selDay){$('#dayTit').textContent=fechaLarga(selDay).replace(/^./,c=>c.toUpperCase());$('#dayCap').textContent=(docs.get(selDay)||[]).length?'Agregar otro registro este día':'Capturar este día'}
   const list=$('#regList');list.innerHTML='';let n=0;
   (selDay?[selDay]:monthKeys().slice().reverse()).forEach(k=>(docs.get(k)||[]).forEach(e=>{
@@ -772,12 +859,12 @@ $('#ver').textContent='Bitácora Actividades · v'+APP_VERSION;
 
 /* ---------- arranque ---------- */
 function start(){
-  resetForm(false);
-  try{db=localDb()}catch(e){$('#regList').innerHTML='<div class="state"><b>No se pudo abrir tu bitácora</b>El navegador no permite guardar datos. Revisa que no estés en modo incógnito.</div>';return}
+  try{db=localDb()}catch(e){$('#regList').innerHTML='<div class="state"><b>No se pudo abrir tu bitácora</b>El navegador no permite guardar datos. Revisa que no estés en modo incógnito.</div>';resetForm(false);return}
   base='bitacora';
   db.collection(base).onSnapshot(snap=>{
     docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:''},v&&v.perfil);return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
-    loaded=true;renderAll();renderAv();
+    const primera=!loaded;loaded=true;renderAll();renderAv();
+    if(primera)resetForm(false);else renderQuick();
   });
   // Pide al navegador que no borre los datos si el teléfono se queda sin espacio.
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});

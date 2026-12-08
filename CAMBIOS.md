@@ -5,6 +5,22 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.4.0] — 2026-12-08
+### Agregado
+- **Captura rápida** (sección 01 de Capturar, aparece cuando ya tienes registros):
+  - "Igual que ayer": copia lugar, horario, proyecto y actividades de tu registro anterior a la fecha elegida. Solo revisas y guardas.
+  - "Jornadas frecuentes": tus combinaciones de lugar, horario y proyecto usadas 2 veces o más.
+- **Valores inteligentes**: al abrir Capturar, el lugar y el horario arrancan con los más usados en tus últimos 10 registros.
+- **Conceptos comunes aprendidos**: primero los que más escribes (2 veces o más), después los básicos. Máximo 6.
+- **Aviso de empalme**: si el horario choca con otro registro del mismo día, avisa y pide tocar "Guardar de todos modos".
+- Vibración leve al guardar (en teléfonos que la permiten).
+
+### Cambiado
+- **Secciones numeradas** con título y línea fina (01 ── Captura rápida, 02 ── Jornada…) en Capturar, Registro y Resumen, con más espacio entre secciones que dentro de ellas.
+- Línea punteada para separar grupos dentro de una sección (Jornadas frecuentes, Conceptos comunes).
+- Registro: "03 Registros del mes" cambia a "Día seleccionado" al tocar un día, con "Ver todo el mes" en el mismo encabezado.
+- Los avisos largos se leen en texto normal (no en mayúsculas).
+
 ## [1.3.0] — 2026-12-08
 ### Agregado
 - **Calendario del mes** en Registro (semana de lunes a domingo, como la tabla TM_ACTIVIDADES):
