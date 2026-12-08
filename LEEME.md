@@ -1,33 +1,36 @@
 # Bitácora Actividades — app para Android (PWA)
 
-## Qué hay en esta carpeta
-- `index.html` — la app (misma que en Claude, pero guarda los datos en tu teléfono)
+App: **https://trazo-code.github.io/actividades/**
+
+## Archivos
+- `index.html` — la app completa
 - `manifest.webmanifest` — nombre, ícono y colores de la app
 - `sw.js` — permite que abra sin internet
 - `icon-*.png`, `apple-touch-icon.png` — íconos
+- `CAMBIOS.md` — qué cambió en cada versión
+- `CLAUDE.md` — reglas para que Claude haga cambios sin perder tus datos
 
-Sube **todos** los archivos juntos, sin carpetas intermedias.
-
-## 1. Publicarla gratis en GitHub Pages (una sola vez)
-1. Entra a github.com y crea una cuenta, o inicia sesión.
-2. Botón **New repository** → nombre: `bitacora` → **Public** → **Create repository**.
-3. En el repositorio nuevo: **Add file → Upload files** → arrastra todos los archivos de esta carpeta → **Commit changes**.
-4. Ve a **Settings → Pages**. En *Branch* elige `main` y carpeta `/ (root)` → **Save**.
-5. Espera 1–2 minutos. Tu app queda en: `https://TU-USUARIO.github.io/bitacora/`
-
-## 2. Instalarla en el Android
-1. Abre ese enlace en **Chrome** en el teléfono.
+## Instalarla en el Android
+1. Abre el enlace en **Chrome** en el teléfono.
 2. Menú ⋮ → **Instalar app** (o **Agregar a pantalla principal**).
-3. Listo: queda el ícono "Bitácora" y abre a pantalla completa, también sin internet.
+3. Queda el ícono "Bitácora" y abre a pantalla completa, también sin internet.
 
 ## Tus datos
-- Se guardan **solo en ese teléfono**. Ya trae tu registro del 13 de noviembre (Casa Cuatro).
-- En **Resumen → Respaldo** puedes exportar un archivo `.json` de respaldo e importarlo después (en otro teléfono o si borras los datos de Chrome).
+- Se guardan **solo en ese teléfono**.
+- En **Resumen → Respaldo** puedes exportar un archivo `.json` e importarlo después (en otro teléfono o si borras los datos de Chrome). El respaldo incluye tu perfil.
 - Desinstalar la app o borrar los datos del sitio en Chrome **borra tus registros**. Exporta un respaldo antes.
-- **Copiar tabla** y **Descargar CSV** funcionan igual que antes. En Android, el CSV abre el menú de compartir: puedes mandarlo a Drive, WhatsApp, correo, etc.
+- No cambies el nombre del repositorio ni del usuario de GitHub: los datos están ligados a la dirección de la app.
 
-## Si cambias algo después
-Edita `index.html`, súbelo de nuevo a GitHub y en `sw.js` cambia `bitacora-v1` por `bitacora-v2`. Así el teléfono toma la versión nueva (a veces hay que cerrar y abrir la app dos veces).
+## Versiones
+La versión instalada aparece al final de **Resumen** (ej. `v1.1.0`). Formato **MAYOR.MENOR.CORRECCIÓN**:
+- **Corrección** (1.1.**1**): arreglos.
+- **Menor** (1.**2**.0): funciones nuevas.
+- **Mayor** (**2**.0.0): rediseño o cambio en cómo se guardan los datos.
 
-## Nota de privacidad
-Un repositorio público en GitHub deja ver el código de la app, pero **no** tus registros: esos nunca salen del teléfono.
+El detalle de cada versión está en `CAMBIOS.md`.
+
+## Actualizar
+Las actualizaciones se suben a la rama `main` y GitHub Pages publica sola en 1–2 minutos. En el teléfono, cierra y vuelve a abrir la app (a veces dos veces) para que tome la versión nueva.
+
+## Privacidad
+El repositorio es público: se ve el código de la app, pero **no** tus registros; esos nunca salen del teléfono.

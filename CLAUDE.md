@@ -1,0 +1,20 @@
+# Bitácora Actividades — reglas del repositorio
+
+App personal (PWA) de Uriel para registrar jornadas y pasarlas a su tabla TM_ACTIVIDADES. Se publica en GitHub Pages desde `main` (raíz): https://trazo-code.github.io/actividades/
+
+## Archivos
+- `index.html` — toda la app (HTML, CSS y JS en un solo archivo).
+- `sw.js` — service worker (funciona sin internet).
+- `manifest.webmanifest`, íconos `.png`.
+- `CAMBIOS.md` — registro de cambios por versión.
+
+## Reglas al hacer cambios
+1. **Nunca cambiar la clave de almacenamiento** `LS = 'bitacora-actividades:v1'` en `index.html`; ahí viven los registros del usuario en su teléfono. Si algún cambio requiere otro formato de datos, migrar los datos existentes dentro de la misma clave (eso es versión MAYOR).
+2. **Versionado semántico** MAYOR.MENOR.CORRECCIÓN. En cada cambio actualizar en conjunto:
+   - `APP_VERSION` en `index.html`
+   - `VERSION = 'bitacora-X.Y.Z'` en `sw.js`
+   - una entrada nueva arriba en `CAMBIOS.md` (fecha, Agregado / Cambiado / Corregido)
+3. Mensaje de commit: `vX.Y.Z · descripción breve en español`.
+4. Interfaz en español (México). Mantener el estilo oscuro tipo Factory, una columna para teléfono, pestañas Capturar / Registro / Resumen.
+5. Formato de la tabla TM_ACTIVIDADES: horas en 12 h (AM/PM), minutos solo 00 o 30, horas totales en decimal (6:30 = 6.5).
+6. No agregar dependencias externas ni servidores: todo debe seguir funcionando sin internet.

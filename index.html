@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .m{font-family:var(--mono);font-size:12px;letter-spacing:-0.02em;text-transform:uppercase;color:var(--stone);line-height:1}
 h1{font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-1.12px;margin:0}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;margin-right:8px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 12px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px}
 .screen{padding:8px 0 28px}
 .sub{font-size:14px;color:var(--granite);margin:6px 0 24px}
 .datein{background:transparent;border:0;border-bottom:1px solid var(--ash);border-radius:0;padding:4px 0;margin:6px 0 24px;width:auto;height:auto;color:var(--granite)}
@@ -66,6 +66,7 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .q{background:transparent;border:1px solid var(--ash);border-radius:3px;color:var(--granite);padding:0 12px;height:40px;cursor:pointer}
 .q:hover{border-color:var(--granite);color:var(--bone)}
+.q[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 .acc{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:1px solid var(--ash);border-radius:10px;min-height:52px;padding:0 16px;cursor:pointer}
 .accr{display:flex;align-items:center;gap:10px}
 .accr .m{color:var(--green)}
@@ -144,13 +145,40 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 dialog{background:var(--lift);color:var(--bone);border:1px solid var(--ash);border-radius:10px;max-width:min(520px,92vw);padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog textarea{height:200px;font-family:var(--mono);font-size:12px;padding:8px;margin-top:10px}
+/* encabezado: selector de módulo + perfil */
+.modbtn{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:44px}
+.modbtn .mt{display:block;font-family:var(--mono);font-size:11px;letter-spacing:-0.02em;text-transform:uppercase;color:var(--granite);line-height:1;margin-bottom:6px}
+.modbtn .mn{display:flex;align-items:center;gap:6px;font-size:16px;line-height:1;color:var(--bone)}
+.modbtn .mn svg{width:16px;height:16px;stroke:var(--granite);fill:none;stroke-width:1.5}
+.modbtn:hover .mn svg{stroke:var(--bone)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--lift);border:1px solid var(--ash);color:var(--bone);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+.av:hover{border-color:var(--granite)}
+.av svg{width:18px;height:18px;stroke:var(--granite);fill:none;stroke-width:1.5}
+dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10px 0 0;border:1px solid var(--ash);border-bottom:0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-weight:400;font-size:24px;letter-spacing:-0.5px;margin:0}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modrow{width:100%;display:flex;align-items:center;gap:14px;background:var(--canvas);border:1px solid var(--granite);border-radius:10px;padding:12px 16px;cursor:pointer;text-align:left}
+.modrow .mi{width:36px;height:36px;border-radius:3px;background:var(--lift);border:1px solid var(--ash);display:flex;align-items:center;justify-content:center;flex:none}
+.modrow .mi svg{width:18px;height:18px;stroke:var(--bone);fill:none;stroke-width:1.5}
+.modrow .ck{width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:1.5;margin-left:auto;flex:none}
+.modrow b{display:block;font-weight:400;font-size:16px}
+.modrow small{display:block;font-size:13px;color:var(--granite)}
+.pfprev{margin:4px 0 18px;padding:14px 0;border-top:1px solid var(--ash);border-bottom:1px solid var(--ash);display:flex;align-items:center;gap:12px}
+.pfprev .av{cursor:default}
+.pfprev span{font-size:16px;overflow-wrap:anywhere}
+.ver{text-align:center;margin-top:32px;color:var(--graphite);text-transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <div class="top"><div class="m" style="color:var(--bone)"><span class="dot"></span>Bitácora Actividades</div><div class="m" id="who"></div></div>
+  <div class="top">
+    <button class="modbtn" id="modBtn" type="button" aria-haspopup="dialog" aria-label="Cambiar de módulo. Módulo actual: Horario">
+      <span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span>Horario<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
+    </button>
+    <button class="av" id="avBtn" type="button" aria-haspopup="dialog" aria-label="Crear perfil"></button>
+  </div>
 
   <section id="s-cap" class="screen">
     <h1 id="capTitle">Capturar</h1>
@@ -228,6 +256,7 @@ dialog textarea{height:200px;font-family:var(--mono);font-size:12px;padding:8px;
     </div>
     <p class="note">Tus registros viven solo en este teléfono. Exporta un respaldo de vez en cuando; si cambias de teléfono o borras los datos del navegador, lo importas aquí.</p>
     <div class="msg m" id="bkmsg" role="status"></div>
+    <div class="m ver" id="ver"></div>
   </section>
 </div>
 
@@ -237,6 +266,27 @@ dialog textarea{height:200px;font-family:var(--mono);font-size:12px;padding:8px;
   <button class="tab" data-view="res" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Resumen</button>
 </nav>
 <div class="toast" id="toast" hidden></div>
+<dialog id="modSheet" class="sheet" aria-labelledby="modH">
+  <div class="sh"><h2 id="modH">Módulos</h2><button class="link" type="button" data-close>Cerrar</button></div>
+  <button class="modrow" type="button" data-close aria-current="true">
+    <span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+    <span><b>Horario</b><small>Jornadas, horas y actividades</small></span>
+    <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+  </button>
+  <p class="note">Aquí aparecerán los demás módulos cuando se agreguen.</p>
+</dialog>
+
+<dialog id="pfSheet" class="sheet" aria-labelledby="pfH">
+  <div class="sh"><h2 id="pfH">Perfil</h2><span class="m">Opcional</span></div>
+  <div class="field"><label class="m" for="pfNom">Nombre</label><input type="text" id="pfNom" placeholder="Tu nombre" autocomplete="name"></div>
+  <div class="field"><span class="m">Título</span><div class="chips" id="pfTit" role="group" aria-label="Título"></div>
+    <input type="text" id="pfOtro" placeholder="Escribe tu título, ej. Lic. o Mtro." aria-label="Título personalizado" style="margin-top:10px" hidden></div>
+  <div class="pfprev"><span class="av" id="pfAv" aria-hidden="true"></span><span id="pfPrev"></span></div>
+  <button class="primary" id="pfSave" type="button">Guardar perfil</button>
+  <div class="msg m" id="pfMsg" role="status"></div>
+  <div style="text-align:center"><button class="link" type="button" data-close>Cancelar</button></div>
+</dialog>
+
 <dialog id="dlg"><div style="display:flex;justify-content:space-between;align-items:center"><span class="m" style="color:var(--bone)">Copia manual</span><button class="link" id="dlgClose" type="button">Cerrar</button></div><textarea id="dlgText" readonly aria-label="Tabla para copiar"></textarea></dialog>
 
 <script>
@@ -251,18 +301,24 @@ const STD=[['Residencia de obra','RESIDENCIA DE OBRA: '],['Compra de materiales'
 const START=6,END=20,SPAN=END-START;
 const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   pen:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>',
-  trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
+  trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+// Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
+const APP_VERSION='1.1.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
 /* ---------- almacenamiento local (en el teléfono) ---------- */
 const LS='bitacora-actividades:v1';
-// Registros que ya tenías en la versión de Claude; se cargan solo la primera vez.
-const SEED={"2026-11-13":{"date":"2026-11-13","entries":[{"fin":"14:30","id":"tkgdhwe","ini":"10:30","lines":["RESIDENCIA DE OBRA:"],"lugar":"OBRA","proyecto":"CASA CUATRO"}]}};
+// IMPORTANTE: no cambiar LS; es la clave donde viven los registros en el teléfono.
+// Registros y perfil que ya tenías en la versión de Claude; se cargan solo la primera vez.
+const SEED={"2026-11-13":{"date":"2026-11-13","entries":[{"fin":"14:30","id":"tkgdhwe","ini":"10:30","lines":["RESIDENCIA DE OBRA:"],"lugar":"OBRA","proyecto":"CASA CUATRO"}]},"perfil":{"perfil":{"nombre":"Uriel","titulo":""}}};
 function localDb(){
   let store;
   try{const raw=localStorage.getItem(LS);store=raw?JSON.parse(raw):null}catch(e){store=null}
   if(!store||typeof store!=='object'){store=JSON.parse(JSON.stringify(SEED));try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+  // 1.1.0: quien ya tenía la app instalada recibe el perfil que guardó en la versión de Claude.
+  else if(!store.perfil){store.perfil=JSON.parse(JSON.stringify(SEED.perfil));try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
   const subs=[];
   const snap=()=>({docs:Object.keys(store).map(id=>({id,data:()=>store[id]}))});
   const persist=()=>{localStorage.setItem(LS,JSON.stringify(store));subs.forEach(cb=>cb(snap()))};
@@ -502,6 +558,7 @@ $('#bkIn').addEventListener('change',async e=>{
     if(!days||typeof days!=='object')throw new Error('formato');
     // Une el respaldo con lo que ya hay: mismo registro (id) se reemplaza, los demás se suman.
     const cur=JSON.parse(JSON.stringify(db.all()));let n=0;
+    if(days.perfil&&days.perfil.perfil&&typeof days.perfil.perfil==='object')cur.perfil={perfil:{nombre:String(days.perfil.perfil.nombre||''),titulo:String(days.perfil.perfil.titulo||'')}};
     Object.keys(days).forEach(k=>{
       const inc=(days[k]&&Array.isArray(days[k].entries))?days[k].entries:[];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!inc.length)return;
       const map=new Map(((cur[k]&&cur[k].entries)||[]).map(x=>[x.id,x]));inc.forEach(x=>{if(x&&x.id){map.set(x.id,x);n++}});
@@ -511,14 +568,51 @@ $('#bkIn').addEventListener('change',async e=>{
   }catch(err){$('#bkmsg').className='msg m err';$('#bkmsg').textContent='Ese archivo no es un respaldo de la bitácora.'}
 });
 
+/* ---------- módulos y perfil ---------- */
+const TITS=[['','Sin título'],['Arq.','Arq.'],['Ing.','Ing.'],['otro','Otro']];
+let perfil={nombre:'',titulo:''}, pfT='';
+const fullName=(t,n)=>[t,n].map(s=>(s||'').trim()).filter(Boolean).join(' ');
+function paintAv(b,n){n=(n||'').trim();if(n)b.textContent=n[0].toLocaleUpperCase('es-MX');else b.innerHTML=SVG.user}
+function renderAv(){const b=$('#avBtn');paintAv(b,perfil.nombre);b.setAttribute('aria-label',perfil.nombre?'Perfil de '+fullName(perfil.titulo,perfil.nombre):'Crear perfil')}
+const pfTitulo=()=>pfT==='otro'?$('#pfOtro').value.trim():pfT;
+function pfRender(){
+  const c=$('#pfTit');c.innerHTML='';
+  TITS.forEach(([v,l])=>{const b=el('button','q',l);b.type='button';b.setAttribute('aria-pressed',String(pfT===v));
+    b.addEventListener('click',()=>{pfT=v;pfRender();if(v==='otro')$('#pfOtro').focus()});c.append(b)});
+  $('#pfOtro').hidden=pfT!=='otro';
+  const n=$('#pfNom').value;paintAv($('#pfAv'),n);
+  $('#pfPrev').textContent=n.trim()?fullName(pfTitulo(),n):'Sin nombre todavía';
+  $('#pfPrev').style.color=n.trim()?'var(--bone)':'var(--granite)';
+}
+function openPerfil(){
+  $('#pfNom').value=perfil.nombre||'';
+  const t=perfil.titulo||'';pfT=(t===''||t==='Arq.'||t==='Ing.')?t:'otro';$('#pfOtro').value=pfT==='otro'?t:'';
+  $('#pfMsg').textContent='';pfRender();$('#pfSheet').showModal();
+}
+['pfNom','pfOtro'].forEach(i=>$('#'+i).addEventListener('input',pfRender));
+$('#pfSave').addEventListener('click',async()=>{
+  const p={nombre:$('#pfNom').value.trim(),titulo:pfTitulo()};
+  const m=$('#pfMsg');
+  if(!db){m.className='msg m err';m.textContent='No se pudo guardar.';return}
+  $('#pfSave').disabled=true;m.className='msg m';m.textContent='Guardando…';
+  try{await db.collection(base).doc('perfil').set({perfil:p});perfil=p;renderAv();$('#pfSheet').close();toast('Perfil guardado')}
+  catch(e){m.className='msg m err';m.textContent='No se pudo guardar. Intenta de nuevo.'}
+  $('#pfSave').disabled=false;
+});
+$('#avBtn').addEventListener('click',openPerfil);
+$('#modBtn').addEventListener('click',()=>$('#modSheet').showModal());
+$$('dialog.sheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+renderAv();
+$('#ver').textContent='Bitácora Actividades · v'+APP_VERSION;
+
 /* ---------- arranque ---------- */
 function start(){
   resetForm(false);
   try{db=localDb()}catch(e){$('#regList').innerHTML='<div class="state"><b>No se pudo abrir tu bitácora</b>El navegador no permite guardar datos. Revisa que no estés en modo incógnito.</div>';return}
   base='bitacora';
   db.collection(base).onSnapshot(snap=>{
-    docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
-    loaded=true;renderAll();
+    docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:''},v&&v.perfil);return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
+    loaded=true;renderAll();renderAv();
   });
   // Pide al navegador que no borre los datos si el teléfono se queda sin espacio.
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});

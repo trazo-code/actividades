@@ -1,6 +1,7 @@
 // Bitácora Actividades — service worker: guarda la app en el teléfono para que abra sin internet.
-// Si cambias index.html, sube el número de versión para que el teléfono tome la nueva.
-const VERSION = 'bitacora-v1';
+// En cada actualización, VERSION debe coincidir con APP_VERSION de index.html y con CAMBIOS.md,
+// para que el teléfono descargue la versión nueva.
+const VERSION = 'bitacora-1.1.0';
 const APP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
