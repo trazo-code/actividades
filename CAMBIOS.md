@@ -5,6 +5,18 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.5.0] — 2026-12-09
+### Agregado
+- **01 · Lugar y proyecto**: tus combinaciones más usadas (por ejemplo "Obra · Casa Cuatro"). Un toque pone solo lugar y proyecto; no toca horario ni actividades.
+- **Horario con barra arrastrable**: arrastra los círculos de entrada y salida, o toca la escala para mover el extremo más cercano. Avanza de media hora en media hora. También con flechas del teclado.
+- **"Entrada: ahora" / "Salida: ahora"**: la hora actual redondeada a la media hora.
+- **Horario "sin confirmar"**: el horario habitual aparece punteado hasta que lo ajustas. Si guardas sin tocarlo, te lo recuerda y se guarda con un segundo toque.
+- **Actividades recientes** del proyecto elegido, cada una con "+" para agregarla sola.
+
+### Cambiado
+- Los menús de hora y minutos pasan a "Ajuste fino" (plegable).
+- Se quitan "Igual que ayer" y "Jornadas frecuentes": copiaban horario y actividades, que casi siempre cambian.
+
 ## [1.4.0] — 2026-12-08
 ### Agregado
 - **Captura rápida** (sección 01 de Capturar, aparece cuando ya tienes registros):

@@ -171,10 +171,26 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .sec .link{font-family:var(--sans);text-transform:none;font-size:13px;padding:10px 0;margin:-10px 0}
 .subrule{border:0;border-top:1px dashed var(--ash);margin:18px 0 14px}
 .lbl{display:block;margin-bottom:10px}
-.same{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:1px solid var(--acc);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;min-height:56px}
-.same b{display:block;font-weight:400;font-size:16px}.same small{display:block;font-size:13px;color:var(--granite);margin-top:3px}
-.same svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:1.5;flex:none}
-.same:active{background:var(--lift)}
+.panel .ph{display:flex;justify-content:space-between;gap:8px}
+#hState.ok{color:var(--acc)}
+.ruler{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.bar.pend{background:transparent;border:1px dashed var(--granite);box-shadow:none}
+.bar i.hd{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--canvas);border:2px solid var(--acc);cursor:grab;touch-action:none;box-sizing:border-box}
+.bar i.hd::after{content:"";position:absolute;inset:-12px}
+#hdE{left:-11px}#hdS{right:-11px}
+.bar.pend i.hd{border-color:var(--granite)}.bar.bad i.hd{border-color:var(--warn)}
+.bar i.hd:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.total b.pend{color:var(--granite);text-shadow:none}
+.nowbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0 4px}
+.nowbar .btn{padding:6px 8px;height:auto;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nowbar .nowT{font-family:var(--mono);font-size:11px;color:var(--granite)}
+.fine{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;border-bottom:1px dashed var(--ash);border-radius:0;padding:0;min-height:48px;color:var(--stone);cursor:pointer;margin-top:-8px}
+#fineBody .ctl{margin:16px 0 0}
+#lpChips .q{height:44px}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lift)}
+.rec .tx{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+.rec .tx span{font-size:14px;line-height:1.35}.rec .tx small{font-size:12px;color:var(--granite)}
+.rec .add1{width:44px;height:44px;flex:none;border:1px solid var(--ash);border-radius:3px;background:transparent;color:var(--acc);font-size:20px;cursor:pointer}
 /* calendario del mes (Registro) */
 .calh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 6px;text-align:center;color:var(--granite)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -267,9 +283,9 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     <input type="date" id="fecha" class="datein" aria-label="Fecha del registro">
 
     <div id="quick" hidden>
-    <div class="sec" style="margin-top:8px"><span class="n">01</span><span class="t">Captura rápida</span><i class="rule"></i></div>
-    <button class="same" id="sameBtn" type="button"><span><b id="sameTit">Igual que ayer</b><small id="sameSub"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
-    <div id="freqBox"><hr class="subrule"><span class="m lbl">Jornadas frecuentes</span><div class="chips" id="freqChips"></div></div>
+    <div class="sec" style="margin-top:8px"><span class="n">01</span><span class="t">Lugar y proyecto</span><i class="rule"></i></div>
+    <div class="chips" id="lpChips" role="group" aria-label="Lugar y proyecto frecuentes"></div>
+    <p class="note">Pone solo lugar y proyecto. El horario y las actividades los eliges tú.</p>
     </div>
 
     <div id="s-jor"><div class="sec"><span class="n"><span id="nJor">02</span></span><span class="t">Jornada</span><i class="rule"></i></div>
@@ -277,15 +293,19 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
       <button type="button" data-v="OBRA" aria-pressed="true">Obra</button><button type="button" data-v="OFICINA" aria-pressed="false">Oficina</button><button type="button" data-v="CASA" aria-pressed="false">Casa</button>
     </div>
 
-    <div class="panel"><div class="m">Tu jornada</div>
-      <div class="ruler" aria-hidden="true"><div class="ticks" id="ticks"></div><div class="bar" id="bar"><span id="bl"></span></div></div></div>
+    <div class="panel"><div class="ph"><span class="m">Tu jornada</span><span class="m" id="hState">Sin confirmar</span></div>
+      <div class="ruler" id="ruler"><div class="ticks" id="ticks" aria-hidden="true"></div><div class="bar" id="bar"><span id="bl" aria-hidden="true"></span><i class="hd" id="hdE" role="slider" tabindex="0" aria-label="Hora de entrada"></i><i class="hd" id="hdS" role="slider" tabindex="0" aria-label="Hora de salida"></i></div></div></div>
+    <div class="nowbar"><button class="btn" id="nowE" type="button"><span>Entrada: ahora</span><small class="nowT"></small></button><button class="btn" id="nowS" type="button"><span>Salida: ahora</span><small class="nowT"></small></button></div>
 
+    <div class="total"><span class="m">Horas totales</span><b id="tot">—</b></div>
+    <button class="fine" id="fineBtn" type="button" aria-expanded="false" aria-controls="fineBody"><span>Ajuste fino (hora y minutos)</span><span class="m" id="fineLbl">Abrir</span></button>
+    <div id="fineBody" hidden>
     <div class="ctl">
       <div><div class="m">Entrada</div><div class="tri"><select id="eh" aria-label="Hora de entrada"></select><select id="em" aria-label="Minutos de entrada"><option>00</option><option>30</option></select><select id="ea" aria-label="AM o PM de entrada"><option>AM</option><option>PM</option></select></div></div>
       <div><div class="m">Salida</div><div class="tri"><select id="sh" aria-label="Hora de salida"></select><select id="sm" aria-label="Minutos de salida"><option>00</option><option>30</option></select><select id="sa" aria-label="AM o PM de salida"><option>AM</option><option>PM</option></select></div></div>
     </div>
 
-    <div class="total"><span class="m">Horas totales</span><b id="tot">—</b></div>
+    </div>
     </div>
 
     <div class="sec"><span class="n"><span id="nPro">03</span></span><span class="t">Proyecto y actividades</span><i class="rule"></i></div>
@@ -299,6 +319,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
       <div id="lnBox"></div>
       <div class="add"><input type="text" id="addIn" placeholder="Escribe una actividad" aria-label="Nueva actividad" autocomplete="off"><button class="btn" id="addBtn" type="button">Agregar</button></div>
       <div class="sug" id="sug"><hr class="subrule"><span class="m">Conceptos comunes</span><div class="chips" id="sugChips"></div></div>
+      <div class="sug" id="recBox" hidden><hr class="subrule"><span class="m" id="recTit">Actividades recientes</span><div id="recList" style="margin-top:2px"></div></div>
     </div></div></div>
 
     <div class="sec"><span class="n"><span id="nVis">04</span></span><span class="t">Vista previa</span><i class="rule"></i></div>
@@ -424,7 +445,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.5.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -492,6 +513,10 @@ function upd(){
   $('#bl').textContent=bad?'⚠ La salida va después de la entrada':fmt1(d)+' h';
   const pos=(a-START)/SPAN;$('#bl').style.left=pos>0.55?'auto':'0';$('#bl').style.right=pos>0.55?'0':'auto';
   t.textContent=bad?'—':fmt1(d)+' h';t.classList.toggle('bad',bad);
+  bar.classList.toggle('pend',!horaOk&&!bad);t.classList.toggle('pend',!horaOk&&!bad);
+  $('#hState').textContent=horaOk?'Confirmado':'Sin confirmar';$('#hState').classList.toggle('ok',horaOk);
+  [['hdE',s],['hdS',e]].forEach(([id,v])=>{const h=$('#'+id);h.setAttribute('aria-valuemin','0');h.setAttribute('aria-valuemax','23.5');h.setAttribute('aria-valuenow',String(v));h.setAttribute('aria-valuetext',t12(toStr(v)))});
+  $$('.nowT').forEach(x=>x.textContent=t12(toStr(ahora())));
   $('#pe').textContent=g('eh')+':'+g('em')+' '+g('ea');$('#ps').textContent=g('sh')+':'+g('sm')+' '+g('sa');
   $('#ph').textContent=bad?'—':fmt1(d);$('#pl').textContent=lugar;
   const k=g('fecha');
@@ -525,7 +550,7 @@ function renderPrev(){
 }
 function renderLines(focusLast){
   const box=$('#lnBox');box.innerHTML='';
-  if(!lines.length)box.append(el('div','empty','Aún no hay actividades. Escribe una o toca un concepto común.'));
+  if(!lines.length)box.append(el('div','empty','Aún no hay actividades. Escribe una, toca un concepto común o agrega una reciente.'));
   lines.forEach((t,i)=>{
     const row=el('div','ln'),ta=el('textarea');ta.rows=1;ta.value=t;ta.setAttribute('aria-label','Actividad '+(i+1));
     ta.addEventListener('input',()=>{lines[i]=ta.value;grow(ta);renderPrev()});
@@ -538,6 +563,7 @@ function renderLines(focusLast){
   const c=$('#sugChips');c.innerHTML='';
   conceptos().forEach(s=>{if(hasStd(s[1]))return;const b=el('button','q',s[0]);b.type='button';b.addEventListener('click',()=>{lines.push(s[1]);renderLines(true);renderPrev()});c.append(b)});
   $('#sug').hidden=!c.children.length;
+  if(typeof renderRec==='function')renderRec();
 }
 function addLine(){const v=$('#addIn').value.trim();if(!v)return;lines.push(v);$('#addIn').value='';renderLines();renderPrev()}
 $('#addBtn').addEventListener('click',addLine);
@@ -561,20 +587,20 @@ function resetForm(keepDate){
   if(!keepDate)$('#fecha').value=todayKey;
   // Valores inteligentes: lugar y horario más usados en tus últimos 10 registros (si no hay, Obra 9 a 5).
   const d=smartDefaults();
-  lugar=d.lugar;$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===lugar)));
-  setSel('e',d.ini);setSel('s',d.fin);$('#proy').value='';lines=[];say('');clearDup();renderLines();renderPrev();upd();renderQuick();
+  horaOk=false;setLugar(d.lugar);
+  setSel('e',d.ini);setSel('s',d.fin);$('#proy').value='';lines=[];say('');clearDup();renderLines();renderPrev();upd();renderLP();
 }
 function loadEdit(k,id){
   const e=(docs.get(k)||[]).find(x=>x.id===id);if(!e)return;
   editing={k,id};$('#capTitle').textContent='Editar registro';$('#cancelEdit').hidden=false;
   $('#fecha').value=k;lugar=CAT(e.lugar)==='obra'?'OBRA':e.lugar;
   $$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===lugar)));
-  if(e.ini)setSel('e',e.ini);if(e.fin)setSel('s',e.fin);$('#proy').value=e.proyecto||'';
-  lines=linesOf(e).slice();say('');renderLines();renderPrev();upd();setView('cap');
+  if(e.ini)setSel('e',e.ini);if(e.fin)setSel('s',e.fin);$('#proy').value=e.proyecto||'';horaOk=true;clearDup();
+  lines=linesOf(e).slice();say('');renderLines();renderPrev();upd();renderLP();setView('cap');
 }
 /* ---------- captura rápida ---------- */
-let dupOk=null;
-function clearDup(){if(dupOk){dupOk=null;$('#save').textContent='Guardar registro';say('')}}
+let dupOk=null,hrConf=null,horaOk=false;
+function clearDup(){if(dupOk||hrConf){dupOk=null;hrConf=null;$('#save').textContent='Guardar registro';say('')}}
 const todos=()=>{const a=[];docs.forEach((es,k)=>es.forEach(e=>a.push({k,e})));return a.sort((x,y)=>(y.k+(y.e.ini||'')).localeCompare(x.k+(x.e.ini||'')))};
 const lugarDe=e=>e.lugar==='LEVANTAMIENTO'||!['OBRA','OFICINA','CASA'].includes(e.lugar)?'OBRA':e.lugar;
 const moda=arr=>{const m=new Map();arr.forEach(v=>m.set(v,(m.get(v)||0)+1));let b=null,n=0;m.forEach((c,v)=>{if(c>n){b=v;n=c}});return b};
@@ -584,36 +610,61 @@ function smartDefaults(){
   const par=moda(ult.map(x=>x.e.ini+'|'+x.e.fin)).split('|');
   return{lugar:moda(ult.map(x=>lugarDe(x.e))),ini:par[0],fin:par[1]};
 }
-const corto=t=>{let [h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return{t:m?`${h}:${pad(m)}`:`${h}`,ap}};
-const rango=(a,b)=>{const x=corto(a),y=corto(b);return x.ap===y.ap?`${x.t}–${y.t} ${y.ap}`:`${x.t} ${x.ap}–${y.t} ${y.ap}`};
 const cap1=s=>s?s.charAt(0)+s.slice(1).toLocaleLowerCase('es-MX'):s;
-const resumenJ=e=>[cap1(lugarDe(e)),rango(e.ini,e.fin),e.proyecto?e.proyecto.replace(/\S+/g,w=>cap1(w)):''].filter(Boolean).join(' · ');
-function aplicar(e,msg){
-  editing=null;$('#capTitle').textContent='Capturar';$('#cancelEdit').hidden=true;
-  lugar=lugarDe(e);$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===lugar)));
-  setSel('e',e.ini);setSel('s',e.fin);$('#proy').value=e.proyecto||'';lines=linesOf(e).slice();
-  clearDup();renderLines();renderPrev();upd();toast(msg);
-}
-function renderQuick(){
-  const all=todos().filter(x=>x.e.ini&&x.e.fin);$('#quick').hidden=!all.length;
+const titulo=s=>(s||'').replace(/\S+/g,w=>cap1(w));
+function setLugar(v){lugar=v;$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)))}
+
+// 01 · Lugar y proyecto: tus combinaciones más usadas. Solo ponen lugar y proyecto.
+function renderLP(){
+  const all=todos();$('#quick').hidden=!all.length;
   ['nJor','nPro','nVis'].forEach((id,i)=>$('#'+id).textContent=pad(i+(all.length?2:1)));
-  if(!all.length)return;
-  const f=g('fecha')||todayKey,ant=all.find(x=>x.k<f)||all[0];
-  const ayer=key(new Date(dateOf(f).getTime()-864e5));
-  const dd=dateOf(ant.k);
-  $('#sameTit').textContent=ant.k===ayer?'Igual que ayer':ant.k===f?'Igual que el registro de este día':`Igual que el ${DIAS[dd.getDay()].slice(0,3).toLowerCase()} ${dd.getDate()} ${MESES[dd.getMonth()].slice(0,3)}`;
-  $('#sameSub').textContent=resumenJ(ant.e);
-  $('#sameBtn').onclick=()=>aplicar(ant.e,'Datos copiados. Revisa y guarda.');
-  // Jornadas frecuentes: misma combinación de lugar, horario y proyecto usada 2 veces o más.
-  const grupos=new Map();all.forEach(x=>{const c=[lugarDe(x.e),x.e.ini,x.e.fin,x.e.proyecto||''].join('|');if(!grupos.has(c))grupos.set(c,{n:0,e:x.e});grupos.get(c).n++});
-  const yaC=[lugarDe(ant.e),ant.e.ini,ant.e.fin,ant.e.proyecto||''].join('|');
-  const top=[...grupos.entries()].filter(([c,v])=>v.n>=2&&c!==yaC).sort((a,b)=>b[1].n-a[1].n).slice(0,3);
-  $('#freqBox').hidden=!top.length;const F=$('#freqChips');F.innerHTML='';
-  top.forEach(([c,v])=>{const b=el('button','q',resumenJ(v.e));b.type='button';b.setAttribute('aria-label',`Usar jornada frecuente: ${resumenJ(v.e)}, ${v.n} veces`);b.addEventListener('click',()=>aplicar(v.e,'Jornada aplicada. Revisa y guarda.'));F.append(b)});
+  const C=$('#lpChips');C.innerHTML='';if(!all.length)return;
+  const m=new Map();all.forEach(x=>{const c=lugarDe(x.e)+'|'+(x.e.proyecto||'');if(!m.has(c))m.set(c,0);m.set(c,m.get(c)+1)});
+  const P=up(g('proy'));
+  [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([c])=>{
+    const [L,pr]=c.split('|'),lab=cap1(L)+(pr?' · '+titulo(pr):'');
+    const b=el('button','q',lab);b.type='button';b.setAttribute('aria-pressed',String(lugar===L&&P===pr));
+    b.addEventListener('click',()=>{setLugar(L);$('#proy').value=pr;clearDup();upd();renderLP();renderRec()});C.append(b);
+  });
 }
-$('#fecha').addEventListener('input',()=>{renderQuick();clearDup()});
-['eh','em','ea','sh','sm','sa'].forEach(i=>$('#'+i).addEventListener('input',clearDup));
-$('#lugar').addEventListener('click',clearDup);
+
+// 02 · Horario: arrastrar la barra, "ahora" o ajuste fino. Arranca sin confirmar.
+const ahora=()=>{const d=new Date();return Math.min(23.5,Math.round((d.getHours()+d.getMinutes()/60)*2)/2)};
+function fijar(s,f){setSel('e',toStr(s));setSel('s',toStr(f));horaOk=true;clearDup();upd()}
+function setH(p,v){let s=dec('e'),f=dec('s');if(p==='e')s=Math.max(0,Math.min(v,f-0.5));else f=Math.min(23.5,Math.max(v,s+0.5));fijar(s,f)}
+const rul=$('#ruler');let drag=null;
+const xToH=x=>{const r=rul.getBoundingClientRect();return Math.round((START+Math.min(1,Math.max(0,(x-r.left)/r.width))*SPAN)*2)/2};
+rul.addEventListener('pointerdown',ev=>{
+  if(ev.button>0)return;const v=xToH(ev.clientX);
+  drag=ev.target.id==='hdE'?'e':ev.target.id==='hdS'?'s':(Math.abs(v-dec('e'))<=Math.abs(v-dec('s'))?'e':'s');
+  try{rul.setPointerCapture(ev.pointerId)}catch(e){}setH(drag,v);
+});
+rul.addEventListener('pointermove',ev=>{if(drag)setH(drag,xToH(ev.clientX))});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>rul.addEventListener(t,()=>{drag=null}));
+[['hdE','e'],['hdS','s']].forEach(([id,p])=>$('#'+id).addEventListener('keydown',ev=>{
+  const st={ArrowLeft:-0.5,ArrowDown:-0.5,ArrowRight:0.5,ArrowUp:0.5}[ev.key];if(st===undefined)return;ev.preventDefault();setH(p,dec(p)+st)}));
+$('#nowE').addEventListener('click',()=>{const v=ahora();fijar(v,Math.max(dec('s'),Math.min(23.5,v+0.5)))});
+$('#nowS').addEventListener('click',()=>{const v=ahora();fijar(Math.min(dec('e'),Math.max(0,v-0.5)),v)});
+$('#fineBtn').addEventListener('click',()=>{const o=$('#fineBody').hidden;$('#fineBody').hidden=!o;$('#fineBtn').setAttribute('aria-expanded',String(o));$('#fineLbl').textContent=o?'Cerrar':'Abrir'});
+['eh','em','ea','sh','sm','sa'].forEach(i=>$('#'+i).addEventListener('input',()=>{horaOk=true;clearDup();upd()}));
+
+// 03 · Actividades recientes del proyecto elegido (o de todos), para agregar una por una.
+function renderRec(){
+  const P=up(g('proy')),f=g('fecha')||todayKey,ayer=key(new Date(dateOf(f).getTime()-864e5));
+  const ya=new Set(lines.map(t=>t.trim().toLocaleUpperCase('es-MX')));const m=new Map();
+  todos().filter(x=>!P||(x.e.proyecto||'')===P).forEach(x=>linesOf(x.e).forEach(t=>{t=t.trim();const K=t.toLocaleUpperCase('es-MX');
+    if(!t||/:$/.test(t)||ya.has(K))return;if(!m.has(K))m.set(K,{t,k:x.k,n:0});m.get(K).n++}));
+  const top=[...m.values()].slice(0,5);
+  $('#recBox').hidden=!top.length;$('#recTit').textContent='Actividades recientes'+(P?' · '+titulo(P):'');
+  const R=$('#recList');R.innerHTML='';
+  top.forEach(r=>{const d=dateOf(r.k);const cuando=r.k===f?'Este día':r.k===ayer?'Ayer':`${DIAS[d.getDay()].slice(0,3)} ${d.getDate()} ${MESES[d.getMonth()].slice(0,3)}`;
+    const row=el('div','rec'),tx=el('div','tx');tx.append(el('span','',r.t),el('small','',cuando+(r.n>1?` · ${r.n} veces`:'')));
+    const b=el('button','add1','+');b.type='button';b.setAttribute('aria-label','Agregar actividad: '+r.t);
+    b.addEventListener('click',()=>{lines.push(r.t);renderLines();renderPrev()});row.append(tx,b);R.append(row)});
+}
+$('#proy').addEventListener('input',()=>{renderRec();renderLP()});
+$('#fecha').addEventListener('input',()=>{renderRec();clearDup()});
+$('#lugar').addEventListener('click',()=>{clearDup();renderLP()});
 
 async function save(){
   if(saving)return;
@@ -621,6 +672,9 @@ async function save(){
   const ini=toStr(dec('e')),fin=toStr(dec('s'));
   if(mins(fin)<=mins(ini)){say('La salida debe ser después de la entrada.',true);return}
   const entry={id:editing?editing.id:newId(),lugar,ini,fin,proyecto:up(g('proy')),lines:lines.map(t=>t.trim()).filter(Boolean)};
+  // Recordatorio si el horario sigue sin confirmar (se guarda tocando otra vez).
+  const firmaH='h'+k+ini+fin;
+  if(!horaOk&&!editing&&hrConf!==firmaH){hrConf=firmaH;say(`El horario está sin confirmar (${t12(ini)} a ${t12(fin)}). Ajústalo en la barra o toca otra vez para guardarlo así.`,true);$('#save').textContent='Guardar con este horario';return}
   // Aviso si se empalma con otro registro del mismo día (se confirma tocando Guardar otra vez).
   const choque=(docs.get(k)||[]).find(x=>(!editing||x.id!==editing.id)&&x.ini&&x.fin&&mins(ini)<mins(x.fin)&&mins(x.ini)<mins(fin));
   const firma=k+ini+fin;
@@ -864,7 +918,7 @@ function start(){
   db.collection(base).onSnapshot(snap=>{
     docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:''},v&&v.perfil);return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
     const primera=!loaded;loaded=true;renderAll();renderAv();
-    if(primera)resetForm(false);else renderQuick();
+    if(primera)resetForm(false);else{renderLP();renderRec()}
   });
   // Pide al navegador que no borre los datos si el teléfono se queda sin espacio.
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
