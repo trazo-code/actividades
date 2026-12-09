@@ -5,6 +5,15 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.13.0] — 2026-12-09
+### Cambiado
+- **Reporte de obra · Fotos por hoja** (2, 3, 4 o 6) en lugar de chicas, medianas o grandes. Cada hoja lleva ese número de fotos y se llena: la app prueba todas las formas de acomodarlas en renglones (respetando el orden) y elige la que deja las fotos más grandes sin recortarlas, ya sean verticales u horizontales. Antes las fotos salían a una altura fija y dejaban media hoja en blanco.
+- Cada hoja lleva su membrete; si las fotos de un día ocupan varias hojas, el encabezado dice "continúa". Los días sin fotos se juntan en la misma hoja.
+- Las plantillas guardadas con chicas, medianas o grandes pasan a 6, 4 y 3 fotos por hoja.
+
+### Corregido
+- Un error al cerrar rápido la hoja de una foto justo después de escribir.
+
 ## [1.12.1] — 2026-12-09
 ### Agregado
 - **Perfil › Empresa o marca** (opcional): si la escribes, sale en el texto chico del encabezado (en lugar de "Bitácora Actividades"), en el PDF de horas y como "Contratista / empresa" al crear una obra. Si la dejas vacía, no aparece en ningún lado.

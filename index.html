@@ -454,14 +454,16 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   .obd b{font-size:12px;font-weight:500}.obd span{font-family:var(--mono);font-size:8px;text-transform:uppercase;color:var(--p-ink2);text-align:right}
   .obx{font-size:9.5px;color:var(--p-ink2);margin:0 0 8px;line-height:1.45;break-inside:avoid}
   .obx b{font-family:var(--mono);font-weight:400;font-size:8px;text-transform:uppercase;color:var(--p-ink3);margin-right:6px}
-  .orow{display:flex;gap:10px;margin-bottom:10px;break-inside:avoid}
-  .ofig{flex:none}.ofig img{display:block;object-fit:cover;background:var(--p-rule2)}
+  .ohoja{display:flex;flex-direction:column;overflow:hidden}.ohoja+.ohoja{break-before:page}.ohoja.flow{height:auto;overflow:visible}
+  .ofotos{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .orow{flex:none;display:flex;gap:10px;justify-content:center}
+  .ofig{flex:none}.ofig img{display:block;width:100%;height:auto;object-fit:cover;background:var(--p-rule2)}
+  .orow .odest{flex:1;min-width:0;display:block;padding-left:6px}.orow .odest .n{display:block;font-family:var(--mono);font-size:7.5px;color:var(--p-ink3)}
   .oc{display:flex;gap:5px;align-items:baseline;margin-top:3px;font-size:9px;line-height:1.3}
   .oc .n{font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);flex:none}
   .ol2{display:block;font-family:var(--mono);font-size:7.5px;text-transform:uppercase;color:var(--p-ink2);line-height:1.3}
   .odt{display:block;font-size:8.5px;color:var(--p-ink2)}
-  .odest{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px;break-inside:avoid}
-  .odest .tx{padding-top:2px;max-width:40%}.odest .tx .t{font-size:13px;font-weight:500;line-height:1.3;margin:4px 0 6px}
+  .odest .t{font-size:13px;font-weight:500;line-height:1.3;margin:4px 0 6px}
   .odest .tg2{display:inline-block;font-family:var(--mono);font-size:7.5px;text-transform:uppercase;background:var(--p-acc);color:#ffffff;padding:2px 5px;margin-bottom:6px}
 }
 </style>
@@ -619,11 +621,12 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
     <div class="opt" id="rHoja" role="group" aria-label="Tamaño de hoja" style="--n:4"><button type="button" data-v="carta">Carta<small>21.6×27.9</small></button><button type="button" data-v="oficio">Oficio<small>21.6×34</small></button><button type="button" data-v="doble">Doble carta<small>27.9×43.2</small></button><button type="button" data-v="a4">A4<small>21×29.7</small></button></div>
     <div class="opt" id="rOri" role="group" aria-label="Orientación" style="--n:2;margin-top:8px"><button type="button" data-v="h">Horizontal</button><button type="button" data-v="v">Vertical</button></div>
     <div class="sec"><span class="n">04</span><span class="t">Contenido</span><i class="rule"></i></div>
-    <span class="m lbl">Tamaño de las fotos</span>
-    <div class="opt" id="rTam" role="group" aria-label="Tamaño de las fotos" style="--n:3;margin-top:0"><button type="button" data-v="s">Chicas</button><button type="button" data-v="m">Medianas</button><button type="button" data-v="l">Grandes</button></div>
+    <span class="m lbl">Fotos por hoja</span>
+    <div class="opt" id="rTam" role="group" aria-label="Fotos por hoja" style="--n:4;margin-top:0"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button></div>
+    <p class="note" style="margin-top:6px">Cada hoja se llena completa; verticales y horizontales se acomodan solas, sin recortes.</p>
     <div id="rInc" style="margin-top:14px"></div>
     <button class="primary" type="button" id="rPdf" style="margin-top:22px">Guardar PDF</button>
-    <p class="note">Sale con membrete estilo Franja y las fotos acomodadas solas: cada renglón con la misma altura, sin recortes. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
+    <p class="note">Sale con membrete estilo Franja en cada hoja. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
     <div class="msg m" id="rMsg" role="status"></div>
   </section>
 
@@ -813,7 +816,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.12.1', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.13.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1519,14 +1522,15 @@ aplicarCaptura();temaMuestra();
 const OK='bitacora-actividades:obra:v1', MK='bitacora-actividades:modulo';
 const CAMPOS=[['responsable','Responsable'],['propietario','Propietario'],['ubicacion','Ubicación'],['inicio','Inicio de obra'],['contratista','Contratista / empresa'],['licencia','Licencia o folio']];
 const INC=[['memb','Membrete'],['act','Actividades del día'],['fotos','Fotos con descripción, tramo y eje'],['pers','Personal / cuadrilla'],['vis','Visitas'],['notas','Notas del día'],['mat','Material que llegó']];
-const PBASE=[{id:'base-completa',nombre:'Completa',base:true,hoja:'carta',ori:'h',tam:'m',inc:{memb:1,act:1,fotos:1,pers:1,vis:1,notas:1,mat:1}},
-             {id:'base-fotos',nombre:'Solo fotos y avance',base:true,hoja:'carta',ori:'h',tam:'m',inc:{memb:1,act:1,fotos:1,pers:0,vis:0,notas:0,mat:0}}];
+const PBASE=[{id:'base-completa',nombre:'Completa',base:true,hoja:'carta',ori:'h',tam:'4',inc:{memb:1,act:1,fotos:1,pers:1,vis:1,notas:1,mat:1}},
+             {id:'base-fotos',nombre:'Solo fotos y avance',base:true,hoja:'carta',ori:'h',tam:'4',inc:{memb:1,act:1,fotos:1,pers:0,vis:0,notas:0,mat:0}}];
 const ahoraMs=()=>Date.now();
 let OB=(()=>{try{return JSON.parse(localStorage.getItem(OK))}catch(e){return null}})();
 if(!OB||typeof OB!=='object')OB={};
 OB.obras=Array.isArray(OB.obras)?OB.obras:[];OB.partes=OB.partes&&typeof OB.partes==='object'?OB.partes:{};
 OB.plantillas=Array.isArray(OB.plantillas)?OB.plantillas:[];
-OB.rep=Object.assign({plant:'base-completa',per:'mes',hoja:'carta',ori:'h',tam:'m',inc:Object.assign({},PBASE[0].inc)},OB.rep||{});
+OB.rep=Object.assign({plant:'base-completa',per:'mes',hoja:'carta',ori:'h',tam:'4',inc:Object.assign({},PBASE[0].inc)},OB.rep||{});
+{const M={s:'6',m:'4',l:'3'};[OB.rep].concat(OB.plantillas).forEach(x=>{if(M[x.tam])x.tam=M[x.tam]})}
 function obSave(){try{localStorage.setItem(OK,JSON.stringify(OB));return true}catch(e){toast('No hay espacio para guardar');return false}}
 const obra=()=>OB.obras.find(o=>o.id===OB.actual)||OB.obras[0]||null;
 
@@ -1676,7 +1680,7 @@ function abrirFoto(p,f){fotoAct={p,f};
   $('#fotoDesc').value=f.desc;$('#fotoTramo').value=f.tramo;$('#fotoEje').value=f.eje;$('#fotoNivel').value=f.nivel;$('#fotoDet').value=f.detalle;
   [['tramoList','tramo'],['ejeList','eje'],['nivelList','nivel']].forEach(([l,c])=>{$('#'+l).innerHTML='';listaUsados(c).forEach(v=>{const op=el('option');op.value=v;$('#'+l).append(op)})});
   $('#fotoH').textContent='Foto '+pad(p.fotos.indexOf(f)+1);$('#fotoSheet').showModal();$('#fotoSheet').focus()}
-[['fotoDesc','desc'],['fotoTramo','tramo'],['fotoEje','eje'],['fotoNivel','nivel'],['fotoDet','detalle']].forEach(([id,c])=>$('#'+id).addEventListener('input',()=>{if(!fotoAct)return;fotoAct.f[c]=$('#'+id).value;fotoAct.f.mod=ahoraMs();clearTimeout(txT);txT=setTimeout(()=>tocarParte(fotoAct.p),300)}));
+[['fotoDesc','desc'],['fotoTramo','tramo'],['fotoEje','eje'],['fotoNivel','nivel'],['fotoDet','detalle']].forEach(([id,c])=>$('#'+id).addEventListener('input',()=>{if(!fotoAct)return;fotoAct.f[c]=$('#'+id).value;fotoAct.f.mod=ahoraMs();const pp=fotoAct.p;clearTimeout(txT);txT=setTimeout(()=>tocarParte(pp),300)}));
 $('#fotoDest').addEventListener('click',()=>{if(!fotoAct)return;const f=fotoAct.f;f.dest=!f.dest;f.mod=ahoraMs();$('#fotoDest').setAttribute('aria-pressed',String(f.dest));tocarParte(fotoAct.p)});
 $('#fotoSheet').addEventListener('close',()=>{if(fotoAct){tocarParte(fotoAct.p);fotoAct=null;renderParte()}});
 let fotoArm=false;
@@ -1742,7 +1746,7 @@ function renderRep(){
   ps.forEach(p=>{const b=el('div','prow3');b.setAttribute('aria-pressed',String(p.id===R.plant));b.setAttribute('role','button');b.tabIndex=0;
     b.innerHTML='<svg class="ck2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
     const t=el('span'),nb=el('b',null,p.nombre);if(p.base)nb.append(el('span','base','Base'));
-    const qi=INC.filter(([k])=>p.inc[k]&&k!=='memb').length;t.append(nb,el('small',null,`${{carta:'Carta',oficio:'Oficio',doble:'Doble carta',a4:'A4'}[p.hoja]} ${p.ori==='h'?'horizontal':'vertical'} · ${qi===6?'todo':qi+' secciones'}${p.obra?' · solo esta obra':''}`));b.append(t);
+    const qi=INC.filter(([k])=>p.inc[k]&&k!=='memb').length;t.append(nb,el('small',null,`${{carta:'Carta',oficio:'Oficio',doble:'Doble carta',a4:'A4'}[p.hoja]} ${p.ori==='h'?'horizontal':'vertical'} · ${p.tam} por hoja · ${qi===6?'todo':qi+' secciones'}${p.obra?' · solo esta obra':''}`));b.append(t);
     const usar=()=>{R.plant=p.id;Object.assign(R,cfgDe(p));obSave();renderRep()};b.addEventListener('click',usar);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();usar()}});
     if(!p.base){const ed=el('button','link ed','Editar');ed.type='button';ed.addEventListener('click',e=>{e.stopPropagation();abrirPlant(p)});b.append(ed)}
     L.append(b)});
@@ -1768,47 +1772,70 @@ $('#plantBorrar').addEventListener('click',()=>{if(!plantEd)return;if(!plantArm)
 /* ---------- reporte PDF: membrete Franja y acomodo automático de fotos ---------- */
 const HOJAS={carta:[8.5,11],oficio:[8.5,13.4],doble:[11,17],a4:[8.27,11.69]};
 const MARG={t:0.45,b:0.55,l:0.5,r:0.5}; // pulgadas
-// Acomodo automático (renglones justificados): misma altura por renglón, cada foto con su proporción, sin recortes.
-function renglones(fotos,W,h0,gap){
-  const out=[];let row=[],suma=0;
-  const cerrar=(ultimo)=>{if(!row.length)return;const libre=W-gap*(row.length-1);let h=libre/suma;if(ultimo&&h>h0)h=h0;h=Math.min(h,h0*1.35);out.push(row.map(f=>({f,w:Math.floor(f.w/f.h*h),h:Math.floor(h)})));row=[];suma=0};
-  fotos.forEach(f=>{row.push(f);suma+=f.w/f.h;if(suma*h0+gap*(row.length-1)>=W)cerrar(false)});cerrar(true);return out}
+// Fotos por hoja (1.13.0): cada hoja lleva N fotos y se llena completa.
+// Se prueban todas las formas de partir las N fotos en renglones (respetando el orden) y se elige la que deja las fotos más grandes
+// sin recortes; la impresión estira los renglones para ocupar todo el alto (flex), así no quedan espacios en blanco.
+function acomodo(fs,W,Hav,gap,cap){
+  const n=fs.length;let mejor=null;
+  for(let m=0;m<(1<<(n-1));m++){
+    const rows=[[fs[0]]];for(let i=1;i<n;i++){if(m&(1<<(i-1)))rows.push([fs[i]]);else rows[rows.length-1].push(fs[i])}
+    if(rows.some(r=>r.length>1&&r.some(f=>f.dest)))continue;
+    const hs=rows.map(r=>r[0].dest&&r.length===1?(W*0.6)/(r[0].w/r[0].h):(W-gap*(r.length-1))/r.reduce((a,f)=>a+f.w/f.h,0));
+    const fijo=rows.length*cap+(rows.length-1)*gap,suma=hs.reduce((a,b)=>a+b,0),k=Math.min(1,(Hav-fijo)/suma);
+    const area=k*k*rows.reduce((a,r,j)=>a+hs[j]*hs[j]*r.reduce((s,f)=>s+f.w/f.h,0),0);
+    if(!mejor||area>mejor.area*1.02||(area>=mejor.area*0.98&&rows.length<mejor.rows.length))mejor={rows,hs:hs.map(h=>h*k),k,area};
+  }
+  return mejor;
+}
 const Hx=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const porHoja=R=>({s:6,m:4,l:3}[R.tam]||parseInt(R.tam,10)||4);
 async function buildObraRep(){
   const o=obra();if(!o)return 0;const R=OB.rep,[a,z]=rango();
   const dias=Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).map(k=>k.slice(o.id.length+1)).filter(k=>k>=a&&k<=z).sort();
-  const [pw,ph]=HOJAS[R.hoja]||HOJAS.carta,[W_in]=R.ori==='h'?[ph,pw]:[pw,ph];
-  const W=Math.floor((W_in-MARG.l-MARG.r)*96)-4,gap=10,h0={s:120,m:165,l:240}[R.tam]||165;
+  const [pw,ph]=HOJAS[R.hoja]||HOJAS.carta,[W_in,H_in]=R.ori==='h'?[ph,pw]:[pw,ph];
+  const Hh=+(H_in-MARG.t-MARG.b-0.1).toFixed(3); // alto útil de cada hoja, en pulgadas
+  const W=Math.floor((W_in-MARG.l-MARG.r)*96)-4,gap=10,N=porHoja(R);
   const per=rangoTxt();let n=0;
-  // membrete
   const vis=CAMPOS.filter(([k])=>o.ver[k]!==false&&(o.datos[k]||'').trim());
   const logo=(R.inc.memb&&o.logo&&o.verLogo!==false)?await fotoURL(o.logo):'';
   const memb=R.inc.memb?`<div class="obm">${logo?`<span class="lg"><img src="${logo}" alt=""></span>`:'<span></span>'}<div><span class="ol">Bitácora de obra</span><span class="on">${Hx(o.nombre)}</span></div><div class="od">${vis.map(([k,l])=>`<div><span class="ol">${l}</span><span class="ov">${Hx(o.datos[k])}</span></div>`).join('')}</div><div class="onum">${o.numero?`<span class="ol">Bitácora</span><b>${Hx(o.numero)}</b>`:''}<span class="ol" style="color:#d8d4d1">${Hx(per)}</span></div></div><div class="obline"></div>`:'';
-  let body='';
+  const MEMB_PX=R.inc.memb?(vis.length>2?78:66):0;
+  const hojas=[];let flujo='';
+  const cerrarFlujo=()=>{if(flujo){hojas.push(`<section class="ohoja flow">${memb}${flujo}</section>`);flujo=''}};
   for(const k of dias){const p=OB.partes[pKey(o,k)],d=dateOf(k);
     const pres=activos(o).filter(x=>presentes(o,p).includes(x.id));
     const fotos=R.inc.fotos?p.fotos:[],acts=R.inc.act?p.actividades:[],lleg=R.inc.mat?p.llegadas:[];
     const vist=R.inc.vis?p.visitas.trim():'',nota=R.inc.notas?p.notas.trim():'';
     if(!fotos.length&&!acts.length&&!lleg.length&&!vist&&!nota&&!(R.inc.pers&&pres.length))continue;n++;
     const meta=[R.inc.pers&&pres.length?`Cuadrilla ${pres.length}`:'',vist?'Visita: '+vist.split('\n')[0]:''].filter(Boolean).join(' · ');
-    body+=`<div class="obd"><b>${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</b><span>${Hx(meta)}</span></div>`;
-    if(acts.length)body+=`<div class="obx"><b>Actividades</b>${acts.map(Hx).join(' · ')}</div>`;
-    if(R.inc.pers&&pres.length)body+=`<div class="obx"><b>Personal</b>${pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(x.oficio)+')':'')).join(', ')}</div>`;
-    if(lleg.length)body+=`<div class="obx"><b>Material</b>${lleg.map(l=>`${Hx(l.material)} +${Hx(l.cantidad)} ${Hx(l.unidad)}${l.proveedor?' · '+Hx(l.proveedor):''}`).join('; ')}</div>`;
-    if(vist&&vist.includes('\n'))body+=`<div class="obx"><b>Visitas</b>${Hx(vist).replace(/\n/g,' · ')}</div>`;
-    if(nota)body+=`<div class="obx"><b>Notas</b>${Hx(nota).replace(/\n/g,'<br>')}</div>`;
-    // fotos: las destacadas en su propio renglón; las demás, en renglones justificados (respetando el orden)
-    const urls=await Promise.all(fotos.map(f=>fotoURL(f.id)));const num=new Map(fotos.map((f,i)=>[f.id,i+1]));
-    const cap=f=>`<div class="oc"><span class="n">${pad(num.get(f.id))}</span><span>${Hx(f.desc||'')}${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</span></div>`;
-    let tramo=[];const orden=fotos.filter(f=>f.dest).concat(fotos.filter(f=>!f.dest));
-    const vaciar=()=>{renglones(tramo,W,h0,gap).forEach(rw=>{body+=`<div class="orow" style="gap:${(gap/W*100).toFixed(3)}%">`+rw.map(({f,w,h})=>`<div class="ofig" style="width:${(w/W*100).toFixed(3)}%"><img src="${urls[fotos.indexOf(f)]}" style="width:100%;aspect-ratio:${w}/${h};height:auto" alt="">${cap(f)}</div>`).join('')+'</div>'});tramo=[]};
-    orden.forEach(f=>{if(!f.dest){tramo.push(f);return}vaciar();
-      const hd=Math.min(h0*1.6,Math.floor(W*0.58*f.h/f.w)),wd=Math.floor(hd*f.w/f.h);
-      body+=`<div class="odest"><img src="${urls[fotos.indexOf(f)]}" style="width:${(wd/W*100).toFixed(3)}%;aspect-ratio:${wd}/${hd};height:auto;object-fit:cover;display:block" alt=""><div class="tx"><span class="tg2">Destacada</span><span class="n" style="font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);display:block">${pad(num.get(f.id))}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt" style="margin-top:6px">${Hx(f.detalle)}</span>`:''}</div></div>`});
-    vaciar();
+    const fecha=`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+    let ex='',lin=0;const add=(t,h)=>{ex+=`<div class="obx"><b>${t}</b>${h}</div>`;lin+=Math.ceil(h.replace(/<[^>]+>/g,'').length/170)};
+    if(acts.length)add('Actividades',acts.map(Hx).join(' · '));
+    if(R.inc.pers&&pres.length)add('Personal',pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(x.oficio)+')':'')).join(', '));
+    if(lleg.length)add('Material',lleg.map(l=>`${Hx(l.material)} +${Hx(l.cantidad)} ${Hx(l.unidad)}${l.proveedor?' · '+Hx(l.proveedor):''}`).join('; '));
+    if(vist&&vist.includes('\n'))add('Visitas',Hx(vist).replace(/\n/g,' · '));
+    if(nota){add('Notas',Hx(nota).replace(/\n/g,'<br>'));lin+=(nota.match(/\n/g)||[]).length}
+    const cab=c=>`<div class="obd"><b>${fecha}${c?' · continúa':''}</b><span>${Hx(meta)}</span></div>`;
+    if(!fotos.length){flujo+=cab(false)+ex;continue}
+    cerrarFlujo();
+    const urls=await Promise.all(fotos.map(f=>fotoURL(f.id)));const idx=new Map(fotos.map((f,i)=>[f.id,i]));
+    // la destacada abre las fotos del día
+    const orden=fotos.filter(f=>f.dest).concat(fotos.filter(f=>!f.dest));
+    for(let c=0;c<orden.length;c+=N){
+      const grupo=orden.slice(c,c+N),extras=c===0?ex:'';
+      const Hav=Hh*96-MEMB_PX-40-(c===0?lin*15+ex.split('class="obx"').length*8:0)-6;
+      const hayUb=grupo.some(f=>ubic(f)||f.detalle),cap=hayUb?30:18;
+      const L=acomodo(grupo.map(f=>({f,w:f.w||4,h:f.h||3,dest:f.dest})),W,Hav,gap,cap);
+      const capt=f=>`<div class="oc"><span class="n">${pad(idx.get(f.id)+1)}</span><span>${Hx(f.desc||'')}${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</span></div>`;
+      const filas=L.rows.map((r,j)=>{const h=L.hs[j];
+        if(r[0].dest&&r.length===1){const f=r[0].f,wd=h*(r[0].w/r[0].h);
+          return `<div class="orow"><div class="ofig" style="width:${(wd/W*100).toFixed(2)}%"><div class="im"><img src="${urls[idx.get(f.id)]}" style="aspect-ratio:${r[0].w}/${r[0].h}" alt=""></div></div><div class="odest"><span class="tg2">Destacada</span><span class="n">${pad(idx.get(f.id)+1)}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</div></div>`}
+        return `<div class="orow" style="gap:${(gap/W*100).toFixed(2)}%">`+r.map(x=>`<div class="ofig" style="width:${(h*x.w/x.h/W*100).toFixed(2)}%"><div class="im"><img src="${urls[idx.get(x.f.id)]}" style="aspect-ratio:${x.w}/${x.h}" alt=""></div>${capt(x.f)}</div>`).join('')+'</div>'}).join('');
+      hojas.push(`<section class="ohoja" style="height:${Hh}in">${memb}${cab(c>0)}${extras}<div class="ofotos">${filas}</div></section>`);
+    }
   }
-  $('#rep').innerHTML=`<table class="obt"><thead><tr><td>${memb}</td></tr></thead><tbody><tr><td>${body}</td></tr></tbody></table>`;
-  // tamaño de hoja y pie con número de hoja
+  cerrarFlujo();
+  $('#rep').innerHTML=hojas.join('');
   let st=$('#obPage');if(!st){st=document.createElement('style');st.id='obPage';document.head.append(st)}
   const sz=R.ori==='h'?`${ph}in ${pw}in`:`${pw}in ${ph}in`,pie=`${o.nombre}${o.numero?' · Bitácora '+o.numero:''} · ${per}`.replace(/"/g,"'");
   st.textContent=`@page{size:${sz};margin:${MARG.t}in ${MARG.r}in ${MARG.b}in ${MARG.l}in;@bottom-left{content:"${pie}";font:8px 'Geist Mono',ui-monospace,monospace;color:#6f6865;text-transform:uppercase}@bottom-right{content:"Hoja " counter(page) " de " counter(pages);font:8px 'Geist Mono',ui-monospace,monospace;color:#6f6865}}`;
