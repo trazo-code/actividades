@@ -215,7 +215,7 @@ dialog.sheet:focus{outline:none}
 .d-tip rect{fill:var(--bone)}.d-tip text{fill:var(--canvas);text-anchor:middle}
 #dTipT{font-size:16px}#dTipL{font-family:var(--mono);font-size:10px}
 .tbox .p1{color:var(--acc)}
-/* calendario del mes (Registro) */
+/* calendario del mes (pestaña Calendario) */
 .calh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 6px;text-align:center;color:var(--granite)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cd{min-height:52px;border-radius:6px;border:1px solid transparent;background:var(--lift);color:var(--stone);padding:6px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;font-family:var(--mono);letter-spacing:-0.02em;min-width:0}
@@ -418,10 +418,10 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
   </section>
 
   <section id="s-reg" class="screen" hidden>
-    <h1>Registro</h1>
+    <h1>Calendario</h1>
     <p class="sub" style="margin-bottom:12px">Tu mes de un vistazo. Toca un día para ver, editar o capturar.</p>
     <div class="mnav" data-mnav><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><span class="m mname"></span><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div>
-    <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Calendario</span><i class="rule"></i></div>
+    <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Días del mes</span><i class="rule"></i></div>
     <div class="calh m" aria-hidden="true" style="margin-top:0"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
     <div class="cal" id="cal" role="group" aria-label="Calendario del mes. Toca un día para ver sus registros."></div>
     <div class="calleg m" aria-hidden="true"><span><i class="cd falta"></i>Faltó</span><span><i class="cd l1"></i>&lt;4 h</span><span><i class="cd l2"></i>4–7.5 h</span><span><i class="cd l3"></i>8 h o más</span></div>
@@ -461,7 +461,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 
 <nav class="tabs" id="nav" aria-label="Secciones">
   <button class="tab" data-view="cap" aria-current="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Capturar</button>
-  <button class="tab" data-view="reg" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Registro</button>
+  <button class="tab" data-view="reg" aria-current="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</button>
   <button class="tab" data-view="res" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Resumen</button>
 </nav>
 <div class="toast" id="toast" hidden></div>
@@ -534,7 +534,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.10.0';
+const APP_VERSION='1.10.1';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 

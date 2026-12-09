@@ -5,6 +5,10 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.10.1] — 2026-12-09
+### Cambiado
+- La pestaña **Registro** se llama ahora **Calendario**, con ícono de calendario; así no se confunde con el módulo "Registro de actividades". Su primera sección pasa a "01 Días del mes".
+
 ## [1.10.0] — 2026-12-09
 ### Cambiado
 - El módulo **Horario** se llama ahora **Registro de actividades** (encabezado y hoja de Módulos).
