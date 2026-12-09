@@ -133,6 +133,8 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .primary:hover{border-color:var(--granite)}.primary:active{background:var(--ash)}.primary[disabled]{opacity:.5}
 .ghost{width:100%;height:48px;font-size:14px;background:transparent;border:1px solid var(--ash);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .ghost:hover{border-color:var(--granite)}
+.ghost.warnb{color:var(--warn);border-color:var(--warn)}
+dialog.sheet:focus{outline:none}
 .msg{min-height:14px;text-align:center;margin-top:12px;color:var(--acc)}
 .msg.err{color:var(--warn)}
 .msg.err:not(:empty)::before{content:"⚠ "}
@@ -178,7 +180,6 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .hrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
 .hact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #fineBody .ctl{margin:16px 0 0}
-#lpChips .q{height:44px}
 .rec{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lift)}
 .rec .tx{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
 .rec .tx span{font-size:14px;line-height:1.35}.rec .tx small{font-size:12px;color:var(--granite)}
@@ -343,8 +344,8 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 
 <div class="app">
   <div class="top">
-    <button class="modbtn" id="modBtn" type="button" aria-haspopup="dialog" aria-label="Cambiar de módulo. Módulo actual: Horario">
-      <span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span>Horario<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
+    <button class="modbtn" id="modBtn" type="button" aria-haspopup="dialog" aria-label="Cambiar de módulo. Módulo actual: Registro de actividades">
+      <span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span>Registro de actividades<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
     </button>
     <button class="av" id="avBtn" type="button" aria-haspopup="dialog" aria-label="Crear perfil"></button>
   </div>
@@ -353,13 +354,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     <h1 id="capTitle">Capturar</h1>
     <input type="date" id="fecha" class="datein" aria-label="Fecha del registro">
 
-    <div id="quick" hidden>
-    <div class="sec" style="margin-top:8px"><span class="n">01</span><span class="t">Lugar y proyecto</span><i class="rule"></i></div>
-    <div class="chips" id="lpChips" role="group" aria-label="Lugar y proyecto frecuentes"></div>
-    <p class="note">Pone solo lugar y proyecto. El horario y las actividades los eliges tú.</p>
-    </div>
-
-    <div id="s-jor"><div class="sec"><span class="n"><span id="nJor">02</span></span><span class="t">Jornada</span><i class="rule"></i></div>
+    <div id="s-jor"><div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Jornada</span><i class="rule"></i></div>
     <div class="seg" id="lugar" role="group" aria-label="Lugar">
       <button type="button" data-v="OBRA" aria-pressed="true">Obra</button><button type="button" data-v="OFICINA" aria-pressed="false">Oficina</button><button type="button" data-v="CASA" aria-pressed="false">Casa</button>
     </div>
@@ -387,7 +382,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     </div>
     </div>
 
-    <div class="sec"><span class="n"><span id="nPro">03</span></span><span class="t">Proyecto y actividades</span><i class="rule"></i></div>
+    <div class="sec"><span class="n">02</span><span class="t">Proyecto y actividades</span><i class="rule"></i></div>
     <div class="field"><label class="m" for="proy">Proyecto</label><input type="text" id="proy" list="proyList" placeholder="Casa Cuatro" autocomplete="off"><datalist id="proyList"></datalist><div class="chips" id="proyChips" style="margin-top:10px"></div></div>
 
     <button class="acc" id="accBtn" type="button" aria-expanded="false" aria-controls="accBody">
@@ -401,7 +396,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
       <div class="sug" id="recBox" hidden><hr class="subrule"><span class="m" id="recTit">Actividades recientes</span><div id="recList" style="margin-top:2px"></div></div>
     </div></div></div>
 
-    <div class="sec"><span class="n"><span id="nVis">04</span></span><span class="t">Vista previa</span><i class="rule"></i></div>
+    <div class="sec"><span class="n">03</span><span class="t">Vista previa</span><i class="rule"></i></div>
     <div class="bone" style="margin-top:0">
       <div class="bh"><span class="m"><span class="dot"></span>Así quedará en tu tabla</span><span class="m">Pestaña URIEL</span></div>
       <div class="bd" id="pDia">—</div>
@@ -418,7 +413,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 
     <button class="primary" id="save" type="button">Guardar registro</button>
     <div class="msg m" id="msg" role="status"></div>
-    <button class="ghost" id="ayerBtn" type="button" hidden style="margin-top:12px"></button>
+    <button class="ghost warnb" id="ayerBtn" type="button" hidden style="margin-top:12px"></button>
     <div style="text-align:center"><button class="link" id="cancelEdit" type="button" hidden>Cancelar edición</button></div>
   </section>
 
@@ -474,13 +469,13 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
   <div class="sh"><h2 id="modH">Módulos</h2><button class="link" type="button" data-close>Cerrar</button></div>
   <button class="modrow" type="button" data-close aria-current="true">
     <span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-    <span><b>Horario</b><small>Jornadas, horas y actividades</small></span>
+    <span><b>Registro de actividades</b><small>Jornadas, horas y actividades</small></span>
     <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
   </button>
   <p class="note">Aquí aparecerán los demás módulos cuando se agreguen.</p>
 </dialog>
 
-<dialog id="pfSheet" class="sheet" aria-labelledby="pfH">
+<dialog id="pfSheet" class="sheet" aria-labelledby="pfH" tabindex="-1">
   <div class="sh"><h2 id="pfH">Perfil</h2><span class="m">Opcional</span></div>
   <div class="field"><label class="m" for="pfNom">Nombre</label><input type="text" id="pfNom" placeholder="Tu nombre" autocomplete="name"></div>
   <div class="field"><span class="m">Título</span><div class="chips" id="pfTit" role="group" aria-label="Título"></div>
@@ -539,7 +534,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.9.1';
+const APP_VERSION='1.10.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -709,7 +704,7 @@ function resetForm(keepDate){
   // Valores inteligentes: lugar y horario más usados en tus últimos 10 registros (si no hay, Obra 9 a 5).
   const d=smartDefaults();
   horaOk=false;setLugar(d.lugar);
-  setSel('e',d.ini);setSel('s',d.fin);$('#proy').value='';lines=[];say('');clearDup();renderLines();renderPrev();upd();renderLP();
+  setSel('e',d.ini);setSel('s',d.fin);$('#proy').value='';lines=[];say('');clearDup();renderLines();renderPrev();upd();
 }
 function loadEdit(k,id){
   const e=(docs.get(k)||[]).find(x=>x.id===id);if(!e)return;
@@ -717,7 +712,7 @@ function loadEdit(k,id){
   $('#fecha').value=k;lugar=CAT(e.lugar)==='obra'?'OBRA':e.lugar;
   $$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===lugar)));
   if(e.ini)setSel('e',e.ini);if(e.fin)setSel('s',e.fin);$('#proy').value=e.proyecto||'';horaOk=true;clearDup();
-  lines=linesOf(e).slice();say('');renderLines();renderPrev();upd();renderLP();setView('cap');
+  lines=linesOf(e).slice();say('');renderLines();renderPrev();upd();setView('cap');
 }
 /* ---------- captura rápida ---------- */
 let dupOk=null,hrConf=null,ayerOk=null,horaOk=false;
@@ -735,21 +730,7 @@ const cap1=s=>s?s.charAt(0)+s.slice(1).toLocaleLowerCase('es-MX'):s;
 const titulo=s=>(s||'').replace(/\S+/g,w=>cap1(w));
 function setLugar(v){lugar=v;$$('#lugar button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)))}
 
-// 01 · Lugar y proyecto: tus combinaciones más usadas. Solo ponen lugar y proyecto.
-function renderLP(){
-  const all=todos();$('#quick').hidden=!all.length;
-  ['nJor','nPro','nVis'].forEach((id,i)=>$('#'+id).textContent=pad(i+(all.length?2:1)));
-  const C=$('#lpChips');C.innerHTML='';if(!all.length)return;
-  const m=new Map();all.forEach(x=>{const c=lugarDe(x.e)+'|'+(x.e.proyecto||'');if(!m.has(c))m.set(c,0);m.set(c,m.get(c)+1)});
-  const P=up(g('proy'));
-  [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([c])=>{
-    const [L,pr]=c.split('|'),lab=cap1(L)+(pr?' · '+titulo(pr):'');
-    const b=el('button','q',lab);b.type='button';b.setAttribute('aria-pressed',String(lugar===L&&P===pr));
-    b.addEventListener('click',()=>{setLugar(L);$('#proy').value=pr;clearDup();upd();renderLP();renderRec()});C.append(b);
-  });
-}
-
-// 02 · Horario en el reloj de 24 h: toca o arrastra E y S. Arranca sin confirmar.
+// 01 · Horario en el reloj de 24 h: toca o arrastra E y S. Arranca sin confirmar.
 const ahora=()=>{const d=new Date();return (Math.round((d.getHours()+d.getMinutes()/60)*2)/2)%24};
 const dial=$('#dial');let drag=null,tipT=null,ultV=null;
 function dPos(ev){const r=dial.getBoundingClientRect(),x=(ev.clientX-r.left)*300/r.width-DC,y=(ev.clientY-r.top)*300/r.height-DC;return{x,y,dist:Math.hypot(x,y)}}
@@ -819,9 +800,9 @@ function renderRec(){
     const b=el('button','add1','+');b.type='button';b.setAttribute('aria-label','Agregar actividad: '+r.t);
     b.addEventListener('click',()=>{lines.push(r.t);renderLines();renderPrev()});row.append(tx,b);R.append(row)});
 }
-$('#proy').addEventListener('input',()=>{renderRec();renderLP()});
+$('#proy').addEventListener('input',renderRec);
 $('#fecha').addEventListener('input',()=>{renderRec();clearDup()});
-$('#lugar').addEventListener('click',()=>{clearDup();renderLP()});
+$('#lugar').addEventListener('click',clearDup);
 
 async function save(){
   if(saving)return;
@@ -862,7 +843,7 @@ async function save(){
   saving=false;$('#save').disabled=false;renderAll();
 }
 $('#save').addEventListener('click',save);
-$('#ayerBtn').addEventListener('click',ev=>{const k=ev.currentTarget.dataset.k;$('#fecha').value=k;clearDup();renderRec();upd();say(`Fecha cambiada a ${fechaLarga(k)}. Revisa y guarda.`)});
+$('#ayerBtn').addEventListener('click',ev=>{const k=ev.currentTarget.dataset.k;$('#fecha').value=k;clearDup();renderRec();upd();say(`Fecha cambiada a ${fechaLarga(k)}. Revisa y guarda.`,true)});
 $('#cancelEdit').addEventListener('click',()=>{resetForm(false);setView('reg')});
 
 /* ---------- registro: calendario del mes ---------- */
@@ -1088,6 +1069,8 @@ function openPerfil(){
   $('#pfNom').value=perfil.nombre||'';
   const t=perfil.titulo||'';pfT=(t===''||t==='Arq.'||t==='Ing.')?t:'otro';$('#pfOtro').value=pfT==='otro'?t:'';
   $('#pfMsg').textContent='';pfRender();$('#pfSheet').showModal();
+  // El teléfono enfoca el primer campo y abre el teclado; dejar el foco en la hoja para que se vea completa.
+  const nb=document.activeElement;if(nb&&nb.id==='pfNom'){nb.blur();$('#pfSheet').focus()}
 }
 ['pfNom','pfOtro'].forEach(i=>$('#'+i).addEventListener('input',pfRender));
 $('#pfSave').addEventListener('click',async()=>{
@@ -1142,7 +1125,7 @@ function start(){
   db.collection(base).onSnapshot(snap=>{
     docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:''},v&&v.perfil);return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
     const primera=!loaded;loaded=true;renderAll();renderAv();
-    if(primera)resetForm(false);else{renderLP();renderRec()}
+    if(primera)resetForm(false);else renderRec()
   });
   // Pide al navegador que no borre los datos si el teléfono se queda sin espacio.
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});

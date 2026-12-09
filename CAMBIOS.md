@@ -5,6 +5,15 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.10.0] — 2026-12-09
+### Cambiado
+- El módulo **Horario** se llama ahora **Registro de actividades** (encabezado y hoja de Módulos).
+- Se quita la sección **Lugar y proyecto** de Capturar: se resolvía igual con los botones Obra / Oficina / Casa y las sugerencias de proyecto. Las secciones quedan 01 Jornada, 02 Proyecto y actividades, 03 Vista previa.
+- El botón "Sí, empezó ayer" y el mensaje "Fecha cambiada" usan el naranja de avisos.
+
+### Corregido
+- Al abrir **Perfil** ya no se abre solo el teclado (tapaba la opción Tema).
+
 ## [1.9.1] — 2026-12-09
 ### Corregido
 - **Captura de madrugada**: si la jornada pasa de medianoche, la fecha es hoy y ya es de madrugada (antes de la entrada y hasta 3 h después de la salida), avisa al guardar y ofrece "Sí, empezó ayer · [fecha]" para cambiar la fecha. Tocar "Guardar en hoy" la deja como estaba. Evita que una jornada de 6 PM a 2 AM capturada a las 2:30 AM quede en el día siguiente.
