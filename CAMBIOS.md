@@ -5,6 +5,11 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.9.1] — 2026-12-09
+### Corregido
+- **Captura de madrugada**: si la jornada pasa de medianoche, la fecha es hoy y ya es de madrugada (antes de la entrada y hasta 3 h después de la salida), avisa al guardar y ofrece "Sí, empezó ayer · [fecha]" para cambiar la fecha. Tocar "Guardar en hoy" la deja como estaba. Evita que una jornada de 6 PM a 2 AM capturada a las 2:30 AM quede en el día siguiente.
+- **Empalme entre días**: el aviso de empalme ahora revisa también la jornada nocturna del día anterior (y la del día siguiente). Una jornada que empieza justo a la hora en que terminó la anterior no se marca como empalme.
+
 ## [1.9.0] — 2026-12-09
 ### Agregado
 - **Reporte PDF del mes** (Resumen → Pasar a tu tabla): hojas tamaño carta con fondo blanco, sin importar el tema de la app.

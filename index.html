@@ -418,6 +418,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 
     <button class="primary" id="save" type="button">Guardar registro</button>
     <div class="msg m" id="msg" role="status"></div>
+    <button class="ghost" id="ayerBtn" type="button" hidden style="margin-top:12px"></button>
     <div style="text-align:center"><button class="link" id="cancelEdit" type="button" hidden>Cancelar edición</button></div>
   </section>
 
@@ -538,7 +539,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -719,8 +720,8 @@ function loadEdit(k,id){
   lines=linesOf(e).slice();say('');renderLines();renderPrev();upd();renderLP();setView('cap');
 }
 /* ---------- captura rápida ---------- */
-let dupOk=null,hrConf=null,horaOk=false;
-function clearDup(){if(dupOk||hrConf){dupOk=null;hrConf=null;$('#save').textContent='Guardar registro';say('')}}
+let dupOk=null,hrConf=null,ayerOk=null,horaOk=false;
+function clearDup(){$('#ayerBtn').hidden=true;if(dupOk||hrConf||ayerOk){dupOk=null;hrConf=null;ayerOk=null;$('#save').textContent='Guardar registro';say('')}}
 const todos=()=>{const a=[];docs.forEach((es,k)=>es.forEach(e=>a.push({k,e})));return a.sort((x,y)=>(y.k+(y.e.ini||'')).localeCompare(x.k+(x.e.ini||'')))};
 const lugarDe=e=>e.lugar==='LEVANTAMIENTO'||!['OBRA','OFICINA','CASA'].includes(e.lugar)?'OBRA':e.lugar;
 const moda=arr=>{const m=new Map();arr.forEach(v=>m.set(v,(m.get(v)||0)+1));let b=null,n=0;m.forEach((c,v)=>{if(c>n){b=v;n=c}});return b};
@@ -831,11 +832,25 @@ async function save(){
   // Recordatorio si el horario sigue sin confirmar (se guarda tocando otra vez).
   const firmaH='h'+k+ini+fin;
   if(!horaOk&&!editing&&hrConf!==firmaH){hrConf=firmaH;say(`El horario está sin confirmar (${t12(ini)} a ${t12(fin)}). Ajústalo en el reloj o toca otra vez para guardarlo así.`,true);$('#save').textContent='Guardar con este horario';return}
-  // Aviso si se empalma con otro registro del mismo día (se confirma tocando Guardar otra vez).
+  // Captura de madrugada: la jornada pasa de medianoche, la fecha es hoy y aún no llega la entrada.
+  // Lo más probable es que empezó ayer: ofrecer cambiar la fecha (o tocar Guardar otra vez para dejarla).
+  const hoyK=key(new Date()),ya=new Date(),nm=ya.getHours()*60+ya.getMinutes();
+  const firmaA='a'+k+ini+fin;
+  if(!editing&&k===hoyK&&mins(fin)<=mins(ini)&&nm<mins(ini)&&nm<=mins(fin)+180&&ayerOk!==firmaA){
+    ayerOk=firmaA;const ayerK=key(new Date(dateOf(k).getTime()-864e5));
+    say(`Esta jornada pasa de medianoche y ya es de madrugada. Si empezó ayer, cambia la fecha; se guarda en el día en que empezó. Toca otra vez Guardar para dejarla en hoy.`,true);
+    const b=$('#ayerBtn');b.textContent=`Sí, empezó ayer · ${fechaLarga(ayerK)}`;b.dataset.k=ayerK;b.hidden=false;
+    $('#save').textContent='Guardar en hoy';return}
+  // Aviso si se empalma con otro registro del mismo día o con una jornada que cruza la medianoche
+  // desde el día anterior (o hacia el siguiente). Se confirma tocando Guardar otra vez.
   const iv=(a,b)=>{const p=mins(a);let f=mins(b);if(f<=p)f+=1440;return[p,f]},[a1,a2]=iv(ini,fin);
-  const choque=(docs.get(k)||[]).find(x=>{if((editing&&x.id===editing.id)||!x.ini||!x.fin)return false;const [b1,b2]=iv(x.ini,x.fin);return a1<b2&&b1<a2});
+  const dk=n=>key(new Date(dateOf(k).getTime()+n*864e5));
+  let choque=null,cK=k;
+  for(const [n,off] of [[0,0],[-1,-1440],[1,1440]]){const kk=n?dk(n):k;
+    const c=(docs.get(kk)||[]).find(x=>{if((editing&&x.id===editing.id)||!x.ini||!x.fin)return false;const [b1,b2]=iv(x.ini,x.fin);return a1<b2+off&&b1+off<a2});
+    if(c){choque=c;cK=kk;break}}
   const firma=k+ini+fin;
-  if(choque&&dupOk!==firma){dupOk=firma;say(`Se empalma con tu registro del ${fechaLarga(k)} de ${t12(choque.ini)} a ${t12(choque.fin)}. Toca otra vez para guardarlo de todos modos.`,true);$('#save').textContent='Guardar de todos modos';return}
+  if(choque&&dupOk!==firma){dupOk=firma;const fin1=mins(choque.fin)<=mins(choque.ini)?' (+1)':'';say(`Se empalma con tu registro del ${fechaLarga(cK)} de ${t12(choque.ini)} a ${t12(choque.fin)}${fin1}. Toca otra vez para guardarlo de todos modos.`,true);$('#save').textContent='Guardar de todos modos';return}
   saving=true;$('#save').disabled=true;say('Guardando…');
   try{
     if(editing&&editing.k!==k)await writeDay(editing.k,(docs.get(editing.k)||[]).filter(x=>x.id!==editing.id));
@@ -847,6 +862,7 @@ async function save(){
   saving=false;$('#save').disabled=false;renderAll();
 }
 $('#save').addEventListener('click',save);
+$('#ayerBtn').addEventListener('click',ev=>{const k=ev.currentTarget.dataset.k;$('#fecha').value=k;clearDup();renderRec();upd();say(`Fecha cambiada a ${fechaLarga(k)}. Revisa y guarda.`)});
 $('#cancelEdit').addEventListener('click',()=>{resetForm(false);setView('reg')});
 
 /* ---------- registro: calendario del mes ---------- */
