@@ -521,7 +521,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 
     <div class="sec"><span class="n">03</span><span class="t">Vista previa</span><i class="rule"></i></div>
     <div class="bone" style="margin-top:0">
-      <div class="bh"><span class="m"><span class="dot"></span>Así quedará en tu tabla</span><span class="m">Pestaña URIEL</span></div>
+      <div class="bh"><span class="m"><span class="dot"></span>Así quedará en tu tabla</span><span class="m" id="pTab"></span></div>
       <div class="bd" id="pDia">—</div>
       <div class="m bsub" id="pMes"></div>
       <dl class="kv">
@@ -679,6 +679,8 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   <div class="field"><label class="m" for="pfNom">Nombre</label><input type="text" id="pfNom" placeholder="Tu nombre" autocomplete="name"></div>
   <div class="field"><span class="m">Título</span><div class="chips" id="pfTit" role="group" aria-label="Título"></div>
     <input type="text" id="pfOtro" placeholder="Escribe tu título, ej. Lic. o Mtro." aria-label="Título personalizado" style="margin-top:10px" hidden></div>
+  <div class="field"><label class="m" for="pfEmp">Empresa o marca</label><input type="text" id="pfEmp" placeholder="Opcional · vacío no aparece" autocomplete="organization">
+    <div class="m" style="margin-top:6px;color:var(--granite);text-transform:none;letter-spacing:0">Sale arriba del nombre del módulo y en los PDF. Déjalo vacío para quitarlo.</div></div>
   <div class="pfprev"><span class="av" id="pfAv" aria-hidden="true"></span><span id="pfPrev"></span></div>
   <button class="primary" id="pfSave" type="button">Guardar perfil</button>
   <div class="msg m" id="pfMsg" role="status"></div>
@@ -811,7 +813,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.12.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.12.1', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -827,7 +829,7 @@ let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', edit
 const LS='bitacora-actividades:v1';
 // IMPORTANTE: no cambiar LS; es la clave donde viven los registros en el teléfono.
 // Registros y perfil que ya tenías en la versión de Claude; se cargan solo la primera vez.
-const SEED={"2026-11-13":{"date":"2026-11-13","entries":[{"fin":"14:30","id":"tkgdhwe","ini":"10:30","lines":["RESIDENCIA DE OBRA:"],"lugar":"OBRA","proyecto":"CASA CUATRO"}]},"perfil":{"perfil":{"nombre":"Uriel","titulo":""}}};
+const SEED={perfil:{perfil:{nombre:'',titulo:'',empresa:''}}}; // instalación nueva: vacía (antes traía datos de ejemplo de Uriel)
 function localDb(){
   let store;
   try{const raw=localStorage.getItem(LS);store=raw?JSON.parse(raw):null}catch(e){store=null}
@@ -1359,7 +1361,7 @@ function buildRep(){
   let filas='';ks.forEach(k=>{const es=[...(docs.get(k)||[])].sort((a,b)=>(a.ini||'').localeCompare(b.ini||''));es.forEach(e=>{
     filas+=`<tr><td class="mo">${dmy(k)}</td><td>${DIAS[dateOf(k).getDay()].slice(0,3)}</td><td>${tit(lugarDe(e))}</td><td>${e.ini?hora(e.ini):'—'}</td><td>${e.fin?hora(e.fin):'—'}${cruza(e)?' <span class="nx">(+1)</span>':''}</td><td class="r mo">${dur(e)?durExp(hrs(dur(e))):'—'}</td><td>${e.proyecto?H(tit(e.proyecto)):'—'}</td><td class="act">${linesOf(e).map(H).join('<br>')||'—'}</td></tr>`})});
   const hoy=dateOf(todayKey);
-  $('#rep').innerHTML=`<section class="rp-hoja1">${head('Pestaña URIEL · TM_ACTIVIDADES')}
+  $('#rep').innerHTML=`<section class="rp-hoja1">${head([perfil.empresa,'Registro de actividades'].filter(Boolean).join(' · '))}
 ${sec('01','Indicadores')}<div class="rp-tiles"><div><span>Horas del mes</span><b class="rp-acc">${durExp(total)}</b></div><div><span>Días trabajados</span><b>${dias.size}</b></div><div><span>Promedio diario</span><b>${dias.size?durExp(total/dias.size):'—'}</b></div><div><span>Días sin registro</span><b>${falta}</b></div></div>
 <div class="rp-lug">${lugs.map(k=>`<i style="flex:${lugH[k]};background:${LC[k]}"></i>`).join('')}</div><div class="rp-leg">${lugs.map(k=>`<span><i style="background:${LC[k]}"></i>${tit(k)} · ${durExp(lugH[k])} h</span>`).join('')}</div>
 ${sec('02','Calendario')}<div class="rp-cal">${cal}</div>
@@ -1402,7 +1404,7 @@ $('#bkIn').addEventListener('change',async e=>{
     if(!days||typeof days!=='object')throw new Error('formato');
     // Une el respaldo con lo que ya hay: mismo registro (id) se reemplaza, los demás se suman.
     const cur=JSON.parse(JSON.stringify(db.all()));let n=0;
-    if(days.perfil&&days.perfil.perfil&&typeof days.perfil.perfil==='object')cur.perfil={perfil:{nombre:String(days.perfil.perfil.nombre||''),titulo:String(days.perfil.perfil.titulo||'')}};
+    if(days.perfil&&days.perfil.perfil&&typeof days.perfil.perfil==='object')cur.perfil={perfil:{nombre:String(days.perfil.perfil.nombre||''),titulo:String(days.perfil.perfil.titulo||''),empresa:String(days.perfil.perfil.empresa||'')}};
     Object.keys(days).forEach(k=>{
       const inc=(days[k]&&Array.isArray(days[k].entries))?days[k].entries:[];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!inc.length)return;
       const map=new Map(((cur[k]&&cur[k].entries)||[]).map(x=>[x.id,x]));inc.forEach(x=>{if(x&&x.id){map.set(x.id,x);n++}});
@@ -1414,7 +1416,9 @@ $('#bkIn').addEventListener('change',async e=>{
 
 /* ---------- módulos y perfil ---------- */
 const TITS=[['','Sin título'],['Arq.','Arq.'],['Ing.','Ing.'],['otro','Otro']];
-let perfil={nombre:'',titulo:''}, pfT='';
+let perfil={nombre:'',titulo:'',empresa:''}, pfT='';
+// Texto chico del encabezado y de los PDF: la empresa o marca del perfil; si está vacía, el nombre de la app.
+function renderMarca(){const e=(perfil.empresa||'').trim();$('.mt').textContent=e||'Bitácora Actividades';const t=$('#pTab');if(t){t.textContent=perfil.nombre?'Pestaña '+perfil.nombre.toUpperCase():'';}}
 const fullName=(t,n)=>[t,n].map(s=>(s||'').trim()).filter(Boolean).join(' ');
 function paintAv(b,n){n=(n||'').trim();if(n)b.textContent=n[0].toLocaleUpperCase('es-MX');else b.innerHTML=SVG.user}
 function renderAv(){const b=$('#avBtn');paintAv(b,perfil.nombre);b.setAttribute('aria-label',perfil.nombre?'Perfil de '+fullName(perfil.titulo,perfil.nombre):'Crear perfil')}
@@ -1429,7 +1433,7 @@ function pfRender(){
   $('#pfPrev').style.color=n.trim()?'var(--bone)':'var(--granite)';
 }
 function openPerfil(){
-  $('#pfNom').value=perfil.nombre||'';
+  $('#pfNom').value=perfil.nombre||'';$('#pfEmp').value=perfil.empresa||'';
   const t=perfil.titulo||'';pfT=(t===''||t==='Arq.'||t==='Ing.')?t:'otro';$('#pfOtro').value=pfT==='otro'?t:'';
   $('#pfMsg').textContent='';pfRender();$('#pfSheet').showModal();
   // El teléfono enfoca el primer campo y abre el teclado; dejar el foco en la hoja para que se vea completa.
@@ -1437,18 +1441,18 @@ function openPerfil(){
 }
 ['pfNom','pfOtro'].forEach(i=>$('#'+i).addEventListener('input',pfRender));
 $('#pfSave').addEventListener('click',async()=>{
-  const p={nombre:$('#pfNom').value.trim(),titulo:pfTitulo()};
+  const p={nombre:$('#pfNom').value.trim(),titulo:pfTitulo(),empresa:$('#pfEmp').value.trim()};
   const m=$('#pfMsg');
   if(!db){m.className='msg m err';m.textContent='No se pudo guardar.';return}
   $('#pfSave').disabled=true;m.className='msg m';m.textContent='Guardando…';
-  try{await db.collection(base).doc('perfil').set({perfil:p});perfil=p;renderAv();irA('pfSheet','ajSheet');toast('Perfil guardado')}
+  try{await db.collection(base).doc('perfil').set({perfil:p});perfil=p;renderAv();renderMarca();irA('pfSheet','ajSheet');toast('Perfil guardado')}
   catch(e){m.className='msg m err';m.textContent='No se pudo guardar. Intenta de nuevo.'}
   $('#pfSave').disabled=false;
 });
 $('#avBtn').addEventListener('click',openAjustes);
 $('#modBtn').addEventListener('click',()=>$('#modSheet').showModal());
 $$('dialog.sheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
-renderAv();
+renderAv();renderMarca();
 
 /* ---------- tema (se guarda aparte de los registros) ---------- */
 const TK='bitacora-actividades:tema';
@@ -1567,7 +1571,7 @@ $$('#modSheet [data-mod]').forEach(b=>b.addEventListener('click',()=>{$('#modShe
 /* ---------- obras ---------- */
 function nuevaObra(nombre){
   const o={id:newId(),nombre:nombre.trim(),datos:{},ver:{},logo:null,verLogo:true,numero:'1',personal:[],creado:ahoraMs(),mod:ahoraMs(),autor:perfil.nombre||''};
-  CAMPOS.forEach(([k])=>{o.datos[k]='';o.ver[k]=true});if(perfil.nombre)o.datos.responsable=fullName(perfil.titulo,perfil.nombre);
+  CAMPOS.forEach(([k])=>{o.datos[k]='';o.ver[k]=true});if(perfil.nombre)o.datos.responsable=fullName(perfil.titulo,perfil.nombre);if(perfil.empresa)o.datos.contratista=perfil.empresa;
   OB.obras.push(o);OB.actual=o.id;obSave();return o;
 }
 function tocarObra(o){o.mod=ahoraMs();obSave()}
@@ -1797,10 +1801,10 @@ async function buildObraRep(){
     const urls=await Promise.all(fotos.map(f=>fotoURL(f.id)));const num=new Map(fotos.map((f,i)=>[f.id,i+1]));
     const cap=f=>`<div class="oc"><span class="n">${pad(num.get(f.id))}</span><span>${Hx(f.desc||'')}${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</span></div>`;
     let tramo=[];const orden=fotos.filter(f=>f.dest).concat(fotos.filter(f=>!f.dest));
-    const vaciar=()=>{renglones(tramo,W,h0,gap).forEach(rw=>{body+='<div class="orow">'+rw.map(({f,w,h})=>`<div class="ofig" style="width:${w}px"><img src="${urls[fotos.indexOf(f)]}" style="width:${w}px;height:${h}px" alt="">${cap(f)}</div>`).join('')+'</div>'});tramo=[]};
+    const vaciar=()=>{renglones(tramo,W,h0,gap).forEach(rw=>{body+=`<div class="orow" style="gap:${(gap/W*100).toFixed(3)}%">`+rw.map(({f,w,h})=>`<div class="ofig" style="width:${(w/W*100).toFixed(3)}%"><img src="${urls[fotos.indexOf(f)]}" style="width:100%;aspect-ratio:${w}/${h};height:auto" alt="">${cap(f)}</div>`).join('')+'</div>'});tramo=[]};
     orden.forEach(f=>{if(!f.dest){tramo.push(f);return}vaciar();
       const hd=Math.min(h0*1.6,Math.floor(W*0.58*f.h/f.w)),wd=Math.floor(hd*f.w/f.h);
-      body+=`<div class="odest"><img src="${urls[fotos.indexOf(f)]}" style="width:${wd}px;height:${hd}px;object-fit:cover;display:block" alt=""><div class="tx"><span class="tg2">Destacada</span><span class="n" style="font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);display:block">${pad(num.get(f.id))}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt" style="margin-top:6px">${Hx(f.detalle)}</span>`:''}</div></div>`});
+      body+=`<div class="odest"><img src="${urls[fotos.indexOf(f)]}" style="width:${(wd/W*100).toFixed(3)}%;aspect-ratio:${wd}/${hd};height:auto;object-fit:cover;display:block" alt=""><div class="tx"><span class="tg2">Destacada</span><span class="n" style="font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);display:block">${pad(num.get(f.id))}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt" style="margin-top:6px">${Hx(f.detalle)}</span>`:''}</div></div>`});
     vaciar();
   }
   $('#rep').innerHTML=`<table class="obt"><thead><tr><td>${memb}</td></tr></thead><tbody><tr><td>${body}</td></tr></tbody></table>`;
@@ -1849,7 +1853,7 @@ function start(){
   try{db=localDb()}catch(e){$('#regList').innerHTML='<div class="state"><b>No se pudo abrir tu bitácora</b>El navegador no permite guardar datos. Revisa que no estés en modo incógnito.</div>';resetForm(false);return}
   base='bitacora';
   db.collection(base).onSnapshot(snap=>{
-    docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:''},v&&v.perfil);return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
+    docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:'',empresa:''},v&&v.perfil);renderMarca();return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
     const primera=!loaded;loaded=true;renderAll();renderAv();
     if(primera)resetForm(false);else renderRec()
   });

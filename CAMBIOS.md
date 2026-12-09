@@ -5,6 +5,15 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.12.1] — 2026-12-09
+### Agregado
+- **Perfil › Empresa o marca** (opcional): si la escribes, sale en el texto chico del encabezado (en lugar de "Bitácora Actividades"), en el PDF de horas y como "Contratista / empresa" al crear una obra. Si la dejas vacía, no aparece en ningún lado.
+
+### Corregido
+- **Ya no se cargan datos de ejemplo en instalaciones nuevas**: antes cualquier persona nueva empezaba con el perfil "Uriel" y un registro de CASA CUATRO. Tus datos actuales no cambian.
+- Se quitaron textos fijos de uso personal: "Pestaña URIEL · TM_ACTIVIDADES" en el PDF de horas (ahora dice tu empresa, si la pusiste, y "Registro de actividades") y "Pestaña URIEL" en la vista previa de Capturar (ahora usa el nombre de tu perfil).
+- **Reporte de obra**: el ancho de las fotos ahora se calcula como porcentaje de la hoja, así el acomodo sale igual aunque el teléfono escale la impresión.
+
 ## [1.12.0] — 2026-12-09
 ### Agregado
 - **Módulo nuevo: Bitácora de obra** (primera parte). Se elige en el selector de módulos del encabezado; la app recuerda el último módulo usado. Pestañas **Parte · Reporte · Obra**.
