@@ -6,7 +6,8 @@ Ideas aprobadas o propuestas que quedaron en espera. Al retomar una, pasarla a u
 - **Nombre de marca o empresa** en el encabezado: el texto chico "BITÁCORA ACTIVIDADES" arriba del nombre del módulo solo es la etiqueta de la app (no hace nada). Ahí irá el nombre de la marca o empresa cuando se defina.
 
 ## En boceto
-- **Perfil por pestañas**: el círculo del perfil abre una hoja con renglones Perfil, Tema e Información; cada uno abre su propia hoja. Información: quién la hace, con qué versión de Claude se hizo y versión de la app (boceto v16).
+- **Ajustes (v17)**: el círculo del perfil abre "Ajustes" con renglones Perfil, Tema, Horas e Información; cada uno abre su hoja con "‹ Ajustes". Información: app y versión, 01 Créditos (Uriel; programación Claude Opus 5.5), 02 Tus datos. Sin Novedades.
+- **Horas (v18)**: paso del reloj (30/15/10/5 min) y hora exacta escrita en Entrada/Salida; formato de hora 12 h / 24 h; horas totales en la app (decimal, h:mm, texto) y al exportar/PDF (igual, decimal, h:mm); 1 o 2 decimales (cálculo con minutos exactos, redondeo solo al mostrar); semana desde lunes o domingo. Valores de inicio = como funciona hoy. Redondeo por intervalos queda para después.
 
 ## Lista de ideas por hacer
 - **"Continuar desde [hora de salida]"**: botón para empezar un registro justo donde terminó la jornada nocturna del día anterior (los avisos de fecha y empalme ya quedaron en v1.9.1).
