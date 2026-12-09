@@ -182,9 +182,24 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .bar i.hd:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
 .total b.pend{color:var(--granite);text-shadow:none}
 .nowbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0 4px}
-.nowbar .btn{padding:6px 8px;height:auto;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.nowbar .nowT{font-family:var(--mono);font-size:11px;color:var(--granite)}
-.fine{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;border-bottom:1px dashed var(--ash);border-radius:0;padding:0;min-height:48px;color:var(--stone);cursor:pointer;margin-top:-8px}
+.tbox{height:auto;min-height:66px;padding:10px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;text-align:left}
+.tbox small{color:var(--stone)}.tbox b{font-weight:400;font-size:22px;letter-spacing:-0.5px;line-height:1}
+.tbox.pend b{color:var(--granite)}
+/* indicador al arrastrar: valor flotante sobre el dedo + línea guía */
+.tip{position:absolute;bottom:60px;transform:translateX(-50%);background:var(--bone);color:var(--canvas);border-radius:6px;padding:7px 11px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;white-space:nowrap;z-index:3}
+.tip b{font-weight:500;font-size:18px;line-height:1}.tip small{font-family:var(--mono);font-size:10px;letter-spacing:-0.02em;text-transform:uppercase;line-height:1}
+.tip::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--bone)}
+.guide{position:absolute;top:-4px;bottom:18px;width:1px;margin-left:-0.5px;background:var(--bone);pointer-events:none;z-index:2}
+.ruler.drag #bl{opacity:0}
+.bar i.hd{transition:transform .12s}.ruler.drag .bar i.hd.act{transform:scale(1.35)}
+/* hoja para escribir la hora */
+.hprev{font-size:40px;letter-spacing:-1px;line-height:1;margin:0 0 20px}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.hgrid button,.seg2 button{height:48px;background:transparent;border:1px solid var(--ash);border-radius:3px;cursor:pointer;font-size:16px}
+.hgrid button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--bone);color:var(--canvas);border-color:var(--bone)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.hact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #fineBody .ctl{margin:16px 0 0}
 #lpChips .q{height:44px}
 .rec{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lift)}
@@ -294,11 +309,10 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     </div>
 
     <div class="panel"><div class="ph"><span class="m">Tu jornada</span><span class="m" id="hState">Sin confirmar</span></div>
-      <div class="ruler" id="ruler"><div class="ticks" id="ticks" aria-hidden="true"></div><div class="bar" id="bar"><span id="bl" aria-hidden="true"></span><i class="hd" id="hdE" role="slider" tabindex="0" aria-label="Hora de entrada"></i><i class="hd" id="hdS" role="slider" tabindex="0" aria-label="Hora de salida"></i></div></div></div>
-    <div class="nowbar"><button class="btn" id="nowE" type="button"><span>Entrada: ahora</span><small class="nowT"></small></button><button class="btn" id="nowS" type="button"><span>Salida: ahora</span><small class="nowT"></small></button></div>
+      <div class="ruler" id="ruler"><div class="tip" id="tip" hidden aria-hidden="true"><b id="tipT"></b><small id="tipL"></small></div><i class="guide" id="guide" hidden></i><div class="ticks" id="ticks" aria-hidden="true"></div><div class="bar" id="bar"><span id="bl" aria-hidden="true"></span><i class="hd" id="hdE" role="slider" tabindex="0" aria-label="Hora de entrada"></i><i class="hd" id="hdS" role="slider" tabindex="0" aria-label="Hora de salida"></i></div></div></div>
+    <div class="nowbar"><button class="btn tbox" id="boxE" type="button" aria-haspopup="dialog"><small class="m">Entrada</small><b id="boxEt"></b></button><button class="btn tbox" id="boxS" type="button" aria-haspopup="dialog"><small class="m">Salida</small><b id="boxSt"></b></button></div>
 
     <div class="total"><span class="m">Horas totales</span><b id="tot">—</b></div>
-    <button class="fine" id="fineBtn" type="button" aria-expanded="false" aria-controls="fineBody"><span>Ajuste fino (hora y minutos)</span><span class="m" id="fineLbl">Abrir</span></button>
     <div id="fineBody" hidden>
     <div class="ctl">
       <div><div class="m">Entrada</div><div class="tri"><select id="eh" aria-label="Hora de entrada"></select><select id="em" aria-label="Minutos de entrada"><option>00</option><option>30</option></select><select id="ea" aria-label="AM o PM de entrada"><option>AM</option><option>PM</option></select></div></div>
@@ -428,6 +442,18 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
   <p class="note">El tema solo cambia cómo se ve la app; tus registros no se tocan. El naranja queda fijo para avisos.</p>
 </dialog>
 
+<dialog id="hSheet" class="sheet" aria-labelledby="hSheetT">
+  <div class="sh"><h2 id="hSheetT">Hora de entrada</h2><button class="link" type="button" data-close>Cancelar</button></div>
+  <div class="hprev" id="hPrev" aria-live="polite"></div>
+  <span class="m lbl">Hora</span>
+  <div class="hgrid" id="hGrid" role="group" aria-label="Hora"></div>
+  <div class="hrow">
+    <div><span class="m lbl">Minutos</span><div class="seg2" id="hMin" role="group" aria-label="Minutos"><button type="button" data-v="00">:00</button><button type="button" data-v="30">:30</button></div></div>
+    <div><span class="m lbl">Turno</span><div class="seg2" id="hAp" role="group" aria-label="AM o PM"><button type="button" data-v="AM">AM</button><button type="button" data-v="PM">PM</button></div></div>
+  </div>
+  <div class="hact"><button class="ghost" id="hNow" type="button"></button><button class="primary" id="hOk" type="button">Listo</button></div>
+</dialog>
+
 <dialog id="dlg"><div style="display:flex;justify-content:space-between;align-items:center"><span class="m" style="color:var(--bone)">Copia manual</span><button class="link" id="dlgClose" type="button">Cerrar</button></div><textarea id="dlgText" readonly aria-label="Tabla para copiar"></textarea></dialog>
 
 <script>
@@ -445,7 +471,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.6.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -516,7 +542,7 @@ function upd(){
   bar.classList.toggle('pend',!horaOk&&!bad);t.classList.toggle('pend',!horaOk&&!bad);
   $('#hState').textContent=horaOk?'Confirmado':'Sin confirmar';$('#hState').classList.toggle('ok',horaOk);
   [['hdE',s],['hdS',e]].forEach(([id,v])=>{const h=$('#'+id);h.setAttribute('aria-valuemin','0');h.setAttribute('aria-valuemax','23.5');h.setAttribute('aria-valuenow',String(v));h.setAttribute('aria-valuetext',t12(toStr(v)))});
-  $$('.nowT').forEach(x=>x.textContent=t12(toStr(ahora())));
+  $('#boxEt').textContent=t12(toStr(s));$('#boxSt').textContent=t12(toStr(e));$$('.tbox').forEach(x=>x.classList.toggle('pend',!horaOk));
   $('#pe').textContent=g('eh')+':'+g('em')+' '+g('ea');$('#ps').textContent=g('sh')+':'+g('sm')+' '+g('sa');
   $('#ph').textContent=bad?'—':fmt1(d);$('#pl').textContent=lugar;
   const k=g('fecha');
@@ -634,18 +660,45 @@ function fijar(s,f){setSel('e',toStr(s));setSel('s',toStr(f));horaOk=true;clearD
 function setH(p,v){let s=dec('e'),f=dec('s');if(p==='e')s=Math.max(0,Math.min(v,f-0.5));else f=Math.min(23.5,Math.max(v,s+0.5));fijar(s,f)}
 const rul=$('#ruler');let drag=null;
 const xToH=x=>{const r=rul.getBoundingClientRect();return Math.round((START+Math.min(1,Math.max(0,(x-r.left)/r.width))*SPAN)*2)/2};
+// Indicador: mientras arrastras aparece la hora sobre tu dedo, una línea guía y una vibración leve cada media hora.
+let tipT=null,ultV=null;
+function showTip(p){
+  const v=dec(p),pct=(clamp(v)-START)/SPAN*100;clearTimeout(tipT);
+  $('#tip').hidden=false;$('#guide').hidden=false;
+  $('#tip').style.left=Math.min(86,Math.max(14,pct))+'%';$('#guide').style.left=pct+'%';
+  $('#tipT').textContent=t12(toStr(v));$('#tipL').textContent=(p==='e'?'Entrada':'Salida')+' · '+fmt1(Math.max(0,dec('s')-dec('e')))+' h';
+  $('#hdE').classList.toggle('act',p==='e');$('#hdS').classList.toggle('act',p==='s');
+  if(ultV!==null&&ultV!==v&&navigator.vibrate)try{navigator.vibrate(6)}catch(e){}ultV=v;
+}
+function hideTip(ms){clearTimeout(tipT);tipT=setTimeout(()=>{$('#tip').hidden=true;$('#guide').hidden=true;rul.classList.remove('drag');ultV=null},ms)}
 rul.addEventListener('pointerdown',ev=>{
   if(ev.button>0)return;const v=xToH(ev.clientX);
   drag=ev.target.id==='hdE'?'e':ev.target.id==='hdS'?'s':(Math.abs(v-dec('e'))<=Math.abs(v-dec('s'))?'e':'s');
-  try{rul.setPointerCapture(ev.pointerId)}catch(e){}setH(drag,v);
+  try{rul.setPointerCapture(ev.pointerId)}catch(e){}rul.classList.add('drag');ultV=null;setH(drag,v);showTip(drag);
 });
-rul.addEventListener('pointermove',ev=>{if(drag)setH(drag,xToH(ev.clientX))});
-['pointerup','pointercancel','lostpointercapture'].forEach(t=>rul.addEventListener(t,()=>{drag=null}));
+rul.addEventListener('pointermove',ev=>{if(drag){setH(drag,xToH(ev.clientX));showTip(drag)}});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>rul.addEventListener(t,()=>{if(drag)hideTip(700);drag=null}));
 [['hdE','e'],['hdS','s']].forEach(([id,p])=>$('#'+id).addEventListener('keydown',ev=>{
-  const st={ArrowLeft:-0.5,ArrowDown:-0.5,ArrowRight:0.5,ArrowUp:0.5}[ev.key];if(st===undefined)return;ev.preventDefault();setH(p,dec(p)+st)}));
-$('#nowE').addEventListener('click',()=>{const v=ahora();fijar(v,Math.max(dec('s'),Math.min(23.5,v+0.5)))});
-$('#nowS').addEventListener('click',()=>{const v=ahora();fijar(Math.min(dec('e'),Math.max(0,v-0.5)),v)});
-$('#fineBtn').addEventListener('click',()=>{const o=$('#fineBody').hidden;$('#fineBody').hidden=!o;$('#fineBtn').setAttribute('aria-expanded',String(o));$('#fineLbl').textContent=o?'Cerrar':'Abrir'});
+  const st={ArrowLeft:-0.5,ArrowDown:-0.5,ArrowRight:0.5,ArrowUp:0.5}[ev.key];if(st===undefined)return;ev.preventDefault();setH(p,dec(p)+st);rul.classList.add('drag');showTip(p);hideTip(900)}));
+
+// Recuadros de entrada y salida: escribir la hora a mano (solo :00 o :30, como tu tabla).
+let hP='e',hT={h:'9',m:'00',ap:'AM'};
+const hVal=()=>(parseInt(hT.h,10)%12)+(hT.ap==='PM'?12:0)+(hT.m==='30'?0.5:0);
+function hRender(){
+  $('#hSheetT').textContent=hP==='e'?'Hora de entrada':'Hora de salida';
+  $('#hPrev').textContent=t12(toStr(hVal()));
+  const G=$('#hGrid');G.innerHTML='';
+  ['1','2','3','4','5','6','7','8','9','10','11','12'].forEach(h=>{const b=el('button','',h);b.type='button';b.setAttribute('aria-pressed',String(hT.h===h));b.addEventListener('click',()=>{hT.h=h;hRender()});G.append(b)});
+  $$('#hMin button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===hT.m)));
+  $$('#hAp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===hT.ap)));
+  $('#hNow').textContent='Ahora · '+t12(toStr(ahora()));
+}
+function hOpen(p){hP=p;hT={h:g(p+'h'),m:g(p+'m'),ap:g(p+'a')};hRender();$('#hSheet').showModal()}
+$('#boxE').addEventListener('click',()=>hOpen('e'));$('#boxS').addEventListener('click',()=>hOpen('s'));
+$('#hMin').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){hT.m=b.dataset.v;hRender()}});
+$('#hAp').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){hT.ap=b.dataset.v;hRender()}});
+$('#hNow').addEventListener('click',()=>{const v=ahora(),t=toStr(v);let [H,M]=t.split(':').map(Number);hT={h:String(H%12||12),m:M?'30':'00',ap:H>=12?'PM':'AM'};hRender()});
+$('#hOk').addEventListener('click',()=>{setSel(hP,toStr(hVal()));horaOk=true;clearDup();upd();$('#hSheet').close()});
 ['eh','em','ea','sh','sm','sa'].forEach(i=>$('#'+i).addEventListener('input',()=>{horaOk=true;clearDup();upd()}));
 
 // 03 · Actividades recientes del proyecto elegido (o de todos), para agregar una por una.

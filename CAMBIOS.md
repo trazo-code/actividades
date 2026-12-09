@@ -5,6 +5,14 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.6.0] — 2026-12-09
+### Agregado
+- **Indicador al arrastrar**: mientras mueves el dedo sobre la barra aparece la hora arriba del dedo (con las horas totales), una línea guía vertical, el círculo activo se agranda y el teléfono vibra levemente en cada media hora.
+- **Recuadros de Entrada y Salida** debajo de la barra: muestran la hora y, al tocarlos, abren una hoja para ponerla a mano (horas 1–12, :00 o :30, AM/PM y botón "Ahora").
+
+### Cambiado
+- Se quitan los botones "Entrada: ahora" / "Salida: ahora" (ahora "Ahora" está dentro de la hoja) y el "Ajuste fino".
+
 ## [1.5.0] — 2026-12-09
 ### Agregado
 - **01 · Lugar y proyecto**: tus combinaciones más usadas (por ejemplo "Obra · Casa Cuatro"). Un toque pone solo lugar y proyecto; no toca horario ni actividades.
