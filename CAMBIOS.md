@@ -5,6 +5,32 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.11.0] — 2026-12-09
+### Agregado
+- **Ajustes** (al tocar el círculo del perfil): tu nombre arriba y cuatro renglones que abren su propia hoja, cada una con "‹ Ajustes" para regresar (boceto v17).
+  - **Perfil**: nombre y título, como antes.
+  - **Tema**: apariencia, color de acento y estilo de ficha, como antes.
+  - **Horas** (nuevo, boceto v21).
+  - **Información**: versión y fecha de la app, créditos (idea, diseño y pruebas: Uriel; programación: Claude Opus 5.5 · Anthropic; bocetos) y dónde viven tus datos.
+- **Ajustes › Horas**:
+  - **Cómo marcar el horario**: Reloj de mano (como hasta ahora) o Ruedas (Hora : Minutos : Turno directo en Capturar, en lugar del reloj).
+  - **Paso** del reloj y de las ruedas: 30, 15, 10 o 5 minutos.
+  - **Formato de hora**: 12 h (9:20 PM) o 24 h (21:20). Con 24 h desaparece la rueda de Turno.
+  - **Horas totales en la app**: decimal (6.33) o h:mm (6:20).
+  - **Horas totales al exportar y en el PDF**: igual que la app, decimal o h:mm. La ficha "Así quedará en tu tabla" usa este formato.
+  - **La semana empieza en** lunes o domingo (calendario, semanas y PDF).
+  - Se guardan aparte de los registros y se incluyen en el respaldo.
+- **Minuto exacto**: al tocar el recuadro de Entrada o Salida se abre una hoja con ruedas que trae la hora marcada; al tocar el número del centro se escribe el minuto exacto (ej. 9:17) con el teclado numérico. Al dar Listo, el círculo se mueve solo en el reloj.
+
+### Cambiado
+- Las horas se calculan con los minutos exactos y se redondean solo al mostrar (hasta 2 decimales: 20 min = 0.33).
+- Los recuadros de Entrada y Salida llevan un lápiz para indicar que se pueden tocar.
+- Las hojas largas se desplazan si no caben en la pantalla.
+- El número de versión al final de Resumen tiene más contraste.
+
+### Sin cambios
+- Con los valores de inicio la app funciona igual que antes: reloj de mano, cada 30 min, 12 h y horas en decimal. Tus registros no cambian de formato.
+
 ## [1.10.1] — 2026-12-09
 ### Cambiado
 - La pestaña **Registro** se llama ahora **Calendario**, con ícono de calendario; así no se confunde con el módulo "Registro de actividades". Su primera sección pasa a "01 Días del mes".
