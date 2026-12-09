@@ -289,6 +289,54 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 .modrow .chev{width:18px;height:18px;stroke:var(--granite);fill:none;stroke-width:1.5;margin-left:auto;flex:none}
 .ver{text-align:center;margin-top:32px;color:var(--graphite);text-transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- reporte PDF (1.9.0): solo existe al imprimir; papel blanco sin importar el tema ---------- */
+:root{--p-paper:#ffffff;--p-ink:#141210;--p-ink2:#5c5552;--p-ink3:#6f6865;--p-rule:#d8d4d1;--p-rule2:#ebe7e3;--p-acc:#3d7a32}
+:root[data-acento=azul]{--p-acc:#25609e} :root[data-acento=ambar]{--p-acc:#855600} :root[data-acento=lila]{--p-acc:#6a44a3} :root[data-acento=rojo]{--p-acc:#c0102c}
+:root{--p-l1:color-mix(in srgb,var(--p-acc) 16%,var(--p-paper));--p-l2:color-mix(in srgb,var(--p-acc) 38%,var(--p-paper));--p-mid:color-mix(in srgb,var(--p-acc) 55%,var(--p-paper))}
+#rep{display:none}
+@page{size:letter portrait;margin:0.6in 0.65in 0.7in;
+  @bottom-left{content:"Bitácora Actividades · reporte mensual";font:9px 'Geist Mono',ui-monospace,monospace;color:#6f6865}
+  @bottom-right{content:"Hoja " counter(page) " de " counter(pages);font:9px 'Geist Mono',ui-monospace,monospace;color:#6f6865}}
+@media print{
+  :root,:root[data-modo]{--canvas:var(--p-paper);color-scheme:light}
+  html,body{background:var(--p-paper)!important;color:var(--p-ink)!important}
+  body>*:not(#rep){display:none!important}
+  #rep{display:block;font-family:var(--sans);font-size:11px;line-height:1.4;color:var(--p-ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rp-hoja2{break-before:page}
+  .rp-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--p-ink)}
+  .rp-head .k{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--p-ink2);display:block;margin-bottom:6px}
+  .rp-head h1{margin:0;font-size:26px;font-weight:400;letter-spacing:-.6px;line-height:1}
+  .rp-head .who{text-align:right;font-size:13px}.rp-head .who .k{margin:6px 0 0}
+  .rp-sec{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--p-ink2);break-after:avoid}
+  .rp-sec .n{color:var(--p-ink3)}.rp-sec i{flex:1;height:1px;background:var(--p-rule)}
+  .rp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .rp-tiles div{border:1px solid var(--p-rule);padding:9px 11px}
+  .rp-tiles span{display:block;font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--p-ink2);margin-bottom:8px}
+  .rp-tiles b{font-weight:400;font-size:22px;letter-spacing:-.6px;line-height:1}.rp-tiles .rp-acc{color:var(--p-acc)}
+  .rp-lug{display:flex;gap:2px;margin-top:10px;height:11px}.rp-lug i{display:block}
+  .rp-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:10px;color:var(--p-ink2)}
+  .rp-leg span{display:flex;align-items:center;gap:5px}.rp-leg i{display:inline-block;width:10px;height:10px}
+  .rp-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;break-inside:avoid}
+  .rp-cal .h{font-family:var(--mono);font-size:9px;color:var(--p-ink2);text-align:center}
+  .rp-cal .d{height:34px;box-sizing:border-box;border:1px solid var(--p-rule2);padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--p-ink3)}
+  .rp-cal .d b{font-weight:400;align-self:flex-end}
+  .rp-cal .l1{background:var(--p-l1);border-color:transparent;color:var(--p-ink)}.rp-cal .l2{background:var(--p-l2);border-color:transparent;color:var(--p-ink)}
+  .rp-cal .l3{background:var(--p-acc);border-color:transparent;color:var(--p-paper)}.rp-cal .falta{border:1px dashed var(--p-ink3)}
+  .rp-bars{break-inside:avoid}
+  .rp-bar{display:grid;grid-template-columns:150px minmax(0,1fr) 50px;gap:10px;align-items:center;padding:3px 0;font-size:11px}
+  .rp-bar .t{background:var(--p-rule2);height:9px;position:relative}.rp-bar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--p-acc)}
+  .rp-bar.pr .t i{background:var(--p-mid)}.rp-bar .v{text-align:right;font-family:var(--mono)}.rp-bar .nm{color:var(--p-ink2)}
+  .rp-tab{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}
+  .rp-tab thead{display:table-header-group}.rp-tab tfoot{display:table-row-group}
+  .rp-tab th{text-align:left;font-family:var(--mono);font-weight:400;font-size:9px;text-transform:uppercase;color:var(--p-ink2);padding:6px 5px;border-bottom:1.5px solid var(--p-ink)}
+  .rp-tab td{padding:6px 5px;border-bottom:1px solid var(--p-rule2);vertical-align:top;overflow-wrap:anywhere}
+  .rp-tab tr{break-inside:avoid}.rp-tab .r{text-align:right}.rp-tab .mo{font-family:var(--mono)}.rp-tab .nx{color:var(--p-acc)}
+  .rp-tab .act{color:var(--p-ink2);line-height:1.35}
+  .rp-tab .tot td{border-top:1.5px solid var(--p-ink);border-bottom:0;font-family:var(--mono);text-transform:uppercase;padding-top:8px}
+  .rp-tab .tot .r{color:var(--p-acc)}
+  .rp-gen{margin-top:14px;font-family:var(--mono);font-size:9px;color:var(--p-ink3)}
+}
 </style>
 </head>
 <body>
@@ -400,7 +448,8 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 <div class="sec"><span class="n">03</span><span class="t">Horas por proyecto</span><i class="rule"></i></div>
     <div id="projBox" style="margin-top:4px"></div>
 <div class="sec"><span class="n">04</span><span class="t">Pasar a tu tabla</span><i class="rule"></i></div>
-    <div style="display:grid;gap:8px"><button class="ghost" id="copy" type="button">Copiar tabla</button><button class="ghost" id="csv" type="button">Descargar CSV</button></div>
+    <div style="display:grid;gap:8px"><button class="ghost" id="copy" type="button">Copiar tabla</button><button class="ghost" id="csv" type="button">Descargar CSV</button><button class="ghost" id="pdf" type="button">Reporte PDF del mes</button></div>
+    <p class="note">El reporte sale en hojas carta con fondo blanco. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
     <div class="msg m" id="exmsg" role="status"></div>
 
 <div class="sec"><span class="n">05</span><span class="t">Respaldo</span><i class="rule"></i></div>
@@ -471,6 +520,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
   <div class="hact"><button class="ghost" id="hNow" type="button"></button><button class="primary" id="hOk" type="button">Listo</button></div>
 </dialog>
 
+<div id="rep" aria-hidden="true"></div>
 <dialog id="dlg"><div style="display:flex;justify-content:space-between;align-items:center"><span class="m" style="color:var(--bone)">Copia manual</span><button class="link" id="dlgClose" type="button">Cerrar</button></div><textarea id="dlgText" readonly aria-label="Tabla para copiar"></textarea></dialog>
 
 <script>
@@ -488,7 +538,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.9.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -926,6 +976,57 @@ async function csv(){
   const res=await shareOrDownload(`actividades-${ym}.csv`,text,'text/csv');
   $('#exmsg').textContent=res==='cancel'?'Cancelado.':'Archivo listo.';
 }
+
+/* ---------- reporte PDF del mes (1.9.0) ---------- */
+const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tit=s=>s.toLocaleLowerCase('es-MX').replace(/(^|[\s(\/-])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('es-MX'));
+function buildRep(){
+  const ks=monthKeys(),[y,mo]=ym.split('-').map(Number),mes=`${MESES[mo-1][0].toUpperCase()+MESES[mo-1].slice(1)} ${y}`;
+  const lugH={OBRA:0,OFICINA:0,CASA:0},proj=new Map();let total=0,n=0;const dias=new Set();
+  ks.forEach(k=>(docs.get(k)||[]).forEach(e=>{const h=hrs(dur(e));total+=h;n++;dias.add(k);lugH[lugarDe(e)]=(lugH[lugarDe(e)]||0)+h;const p=e.proyecto||'Sin proyecto';proj.set(p,(proj.get(p)||0)+h)}));
+  let falta=0;ks.forEach(k=>{const w=dateOf(k).getDay();if(k<=todayKey&&w!==0&&w!==6&&!(docs.get(k)||[]).length)falta++});
+  const nom=perfil.nombre?fullName(perfil.titulo,perfil.nombre):'';
+  const head=sub=>`<div class="rp-head"><div><span class="k">Bitácora Actividades · Reporte mensual</span><h1>${mes}</h1></div><div class="who">${H(nom)}<span class="k">${sub}</span></div></div>`;
+  const sec=(num,t)=>`<div class="rp-sec"><span class="n">${num}</span><span>${t}</span><i></i></div>`;
+  const LC={OBRA:'var(--p-acc)',OFICINA:'var(--p-mid)',CASA:'var(--p-l2)'};
+  const lugs=Object.keys(lugH).filter(k=>lugH[k]>0);
+  let cal='LMMJVSD'.split('').map(d=>`<span class="h">${d}</span>`).join('')+'<span></span>'.repeat((dateOf(ks[0]).getDay()+6)%7);
+  ks.forEach(k=>{const w=dateOf(k).getDay(),h=dayHours(k),es=(docs.get(k)||[]).length,hab=k<=todayKey&&w!==0&&w!==6;
+    const c=es?'l'+Math.max(1,nivel(h)):hab?'falta':'';cal+=`<span class="d ${c}"><span>${dateOf(k).getDate()}</span><b>${es?fmtH(h)+' h':hab?'—':''}</b></span>`});
+  const sem=[];ks.forEach(k=>{if(!sem.length||dateOf(k).getDay()===1)sem.push([]);sem[sem.length-1].push(k)});
+  const st=sem.map(w=>w.reduce((a,k)=>a+dayHours(k),0)),smx=Math.max(1,...st);
+  const semH=sem.map((w,i)=>`<div class="rp-bar"><span class="nm">Semana ${i+1} · ${dateOf(w[0]).getDate()}–${dateOf(w[w.length-1]).getDate()} ${MESES[mo-1].slice(0,3)}</span><span class="t"><i style="width:${(st[i]/smx*100).toFixed(1)}%"></i></span><span class="v">${st[i]?fmtH(st[i])+' h':'—'}</span></div>`).join('');
+  const pr=[...proj.entries()].sort((a,b)=>b[1]-a[1]),pmx=Math.max(1,...pr.map(x=>x[1]));
+  const prH=pr.map(([p,h])=>`<div class="rp-bar pr"><span>${H(p==='Sin proyecto'?p:tit(p))}</span><span class="t"><i style="width:${(h/pmx*100).toFixed(1)}%"></i></span><span class="v">${fmtH(h)} h</span></div>`).join('');
+  let filas='';ks.forEach(k=>{const es=[...(docs.get(k)||[])].sort((a,b)=>(a.ini||'').localeCompare(b.ini||''));es.forEach(e=>{
+    filas+=`<tr><td class="mo">${dmy(k)}</td><td>${DIAS[dateOf(k).getDay()].slice(0,3)}</td><td>${tit(lugarDe(e))}</td><td>${e.ini?t12(e.ini):'—'}</td><td>${e.fin?t12(e.fin):'—'}${cruza(e)?' <span class="nx">(+1)</span>':''}</td><td class="r mo">${dur(e)?fmtH(hrs(dur(e))):'—'}</td><td>${e.proyecto?H(tit(e.proyecto)):'—'}</td><td class="act">${linesOf(e).map(H).join('<br>')||'—'}</td></tr>`})});
+  const hoy=dateOf(todayKey);
+  $('#rep').innerHTML=`<section class="rp-hoja1">${head('Pestaña URIEL · TM_ACTIVIDADES')}
+${sec('01','Indicadores')}<div class="rp-tiles"><div><span>Horas del mes</span><b class="rp-acc">${fmtH(total)}</b></div><div><span>Días trabajados</span><b>${dias.size}</b></div><div><span>Promedio diario</span><b>${dias.size?fmt1(total/dias.size):'—'}</b></div><div><span>Días sin registro</span><b>${falta}</b></div></div>
+<div class="rp-lug">${lugs.map(k=>`<i style="flex:${lugH[k]};background:${LC[k]}"></i>`).join('')}</div><div class="rp-leg">${lugs.map(k=>`<span><i style="background:${LC[k]}"></i>${tit(k)} · ${fmtH(lugH[k])} h</span>`).join('')}</div>
+${sec('02','Calendario')}<div class="rp-cal">${cal}</div>
+<div class="rp-leg"><span><i style="border:1px dashed var(--p-ink3)"></i>Faltó</span><span><i style="background:var(--p-l1)"></i>Menos de 4 h</span><span><i style="background:var(--p-l2)"></i>4 a 7.5 h</span><span><i style="background:var(--p-acc)"></i>8 h o más</span></div>
+${sec('03','Horas por semana · lunes a domingo')}<div class="rp-bars">${semH}</div>
+${sec('04','Horas por proyecto')}<div class="rp-bars">${prH}</div></section>
+<section class="rp-hoja2">${head('Detalle de jornadas')}
+${sec('05',`Detalle de jornadas · ${n} ${n===1?'registro':'registros'}`)}
+<table class="rp-tab"><colgroup><col style="width:62px"><col style="width:32px"><col style="width:50px"><col style="width:60px"><col style="width:76px"><col style="width:38px"><col style="width:90px"><col></colgroup>
+<thead><tr><th>Fecha</th><th>Día</th><th>Lugar</th><th>Inicio</th><th>Fin</th><th class="r">Horas</th><th>Proyecto</th><th>Actividades</th></tr></thead>
+<tbody>${filas}<tr class="tot"><td colspan="5">Total del mes</td><td class="r">${fmtH(total)}</td><td colspan="2"></td></tr></tbody></table>
+<div class="rp-gen">Generado el ${hoy.getDate()} ${MESES[hoy.getMonth()].slice(0,3)} ${hoy.getFullYear()} · Bitácora Actividades v${APP_VERSION}</div></section>`;
+  return n;
+}
+let tituloApp=document.title;
+function pdf(){
+  const n=buildRep();if(!n){$('#exmsg').textContent='No hay registros este mes.';$('#rep').innerHTML='';return}
+  const [y,mo]=ym.split('-').map(Number);tituloApp=document.title;
+  document.title=`Reporte actividades ${MESES[mo-1]} ${y}`; // nombre sugerido del PDF
+  $('#exmsg').textContent='';window.print();
+}
+// Si imprimen desde el menú del navegador, también sale el reporte del mes que se ve en pantalla.
+window.addEventListener('beforeprint',()=>{if(!$('#rep').innerHTML)buildRep()});
+window.addEventListener('afterprint',()=>{document.title=tituloApp;$('#rep').innerHTML=''});
+$('#pdf').addEventListener('click',pdf);
 $('#copy').addEventListener('click',copyTable);$('#csv').addEventListener('click',csv);$('#dlgClose').addEventListener('click',()=>$('#dlg').close());
 
 /* ---------- respaldo ---------- */

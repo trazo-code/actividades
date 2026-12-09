@@ -5,6 +5,14 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.9.0] — 2026-12-09
+### Agregado
+- **Reporte PDF del mes** (Resumen → Pasar a tu tabla): hojas tamaño carta con fondo blanco, sin importar el tema de la app.
+  - Hoja 1: indicadores, horas por lugar, calendario del mes (días hábiles sin registro punteados), horas por semana y por proyecto.
+  - Hojas siguientes: detalle de jornadas, una fila por registro en orden de fecha y hora, con (+1) en las que pasan de medianoche, y total del mes.
+  - Encabezado de la tabla repetido en cada hoja, filas que no se parten entre hojas y pie con "Hoja X de Y".
+  - El PDF se sugiere con el nombre "Reporte actividades [mes] [año]". Si el mes no tiene registros, avisa y no imprime.
+
 ## [1.8.0] — 2026-12-09
 ### Cambiado
 - **Reloj como reloj de mano** (12 horas): el 12 arriba, el 3 a la derecha, el 6 abajo y el 9 a la izquierda, con los números 3, 6, 9 y 12 más grandes. Cada hora mide el doble que en el reloj de 24 h, más fácil de atinarle con el dedo.
