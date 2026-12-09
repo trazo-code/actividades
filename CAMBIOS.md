@@ -5,6 +5,11 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.11.2] — 2026-12-09
+### Corregido
+- **Hoja de hora (al tocar Entrada o Salida)**: la rueda de minutos ahora muestra todos los minutos, de 00 a 59, sin importar el paso. Antes seguía el paso de Ajustes › Horas (con 30 min solo salían 00 y 30). El paso sigue aplicando al arrastrar en el reloj y a la opción Ruedas de Capturar.
+- El botón "Ahora" de esa hoja pone el minuto exacto.
+
 ## [1.11.1] — 2026-12-09
 ### Corregido
 - **Abre al instante sin internet o con señal débil.** Antes la app intentaba descargar la página primero y solo usaba la copia guardada cuando la red fallaba; con wifi sin internet o poca señal se quedaba esperando varios segundos. Ahora abre con la copia guardada y se actualiza en segundo plano.

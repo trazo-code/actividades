@@ -548,7 +548,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   <div class="sh"><h2 id="hSheetT">Hora de entrada</h2><button class="link" type="button" data-close>Cancelar</button></div>
   <div class="hprev" id="hPrev" aria-live="polite"></div>
   <div class="wheels" id="hWheels"></div>
-  <p class="note" style="margin:0 0 18px">Desliza cada rueda. Toca el número del centro para escribir el minuto exacto.</p>
+  <p class="note" style="margin:0 0 18px">Desliza cada rueda; los minutos van de uno en uno. También puedes tocar el número del centro y escribirlo.</p>
   <div class="hact"><button class="ghost" id="hNow" type="button"></button><button class="primary" id="hOk" type="button">Listo</button></div>
 </dialog>
 
@@ -610,7 +610,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.11.1', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.11.2', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -860,12 +860,14 @@ dial.addEventListener('pointermove',ev=>{if(!drag)return;const c=dec(drag);let d
 /* ---------- ruedas: Hora : Minutos : Turno (como el temporizador del reloj del teléfono) ----------
    Se deslizan y se acomodan solas en cada número. Los minutos siguen el paso de Ajustes › Horas;
    al tocar el número del centro se escribe el minuto (o la hora) exacto con el teclado numérico. */
-function Ruedas(root,rh,onChange){
+// exacto: la rueda de minutos muestra todos (00 a 59); si no, sigue el paso de Ajustes › Horas.
+function Ruedas(root,rh,onChange,exacto){
   let v=0,cols=[];const W={get:()=>v};
+  const paso=()=>exacto?1:HS.paso;
   const h24=()=>HS.hora==='24';
   function lists(){
     const hs=h24()?Array.from({length:24},(_,i)=>pad(i)):['12','1','2','3','4','5','6','7','8','9','10','11'];
-    const ms=[];for(let m=0;m<60;m+=HS.paso)ms.push(m);const mm=v%60;if(!ms.includes(mm)){ms.push(mm);ms.sort((a,b)=>a-b)}
+    const ms=[];for(let m=0;m<60;m+=paso())ms.push(m);const mm=v%60;if(!ms.includes(mm)){ms.push(mm);ms.sort((a,b)=>a-b)}
     return {hs,ms};
   }
   const idxH=()=>h24()?Math.floor(v/60):Math.floor(v/60)%12;
@@ -898,7 +900,7 @@ function Ruedas(root,rh,onChange){
   }
   function elegir(d,j){if(j===d.idx)return;d.idx=j;const n=calc(d,j);if(n===v)return;v=n;
     if(navigator.vibrate)try{navigator.vibrate(5)}catch(e){}
-    if(d.k==='m'&&d.vals.length!==Math.ceil(60/HS.paso))build();onChange(v)}
+    if(d.k==='m'&&d.vals.length!==Math.ceil(60/paso()))build();onChange(v)}
   // Escribir el número exacto (teclado numérico) sobre la rueda.
   function escribir(d,c){
     if(d.k==='ap'){elegir(d,d.idx?0:1);c.scrollTo({top:d.idx*rh,behavior:'smooth'});return}
@@ -925,13 +927,14 @@ function hRender(){
   $('#hSheetT').textContent=hP==='e'?'Hora de entrada':'Hora de salida';
   const nx=hP==='s'?hV<T.e:hV>T.s;
   $('#hPrev').textContent=hora(toHM(hV))+(nx?(hP==='s'?' · +1 día':' · sale al día siguiente'):'');
-  $('#hNow').textContent='Ahora · '+hora(toStr(ahora()));
+  $('#hNow').textContent='Ahora · '+hora(toHM(ahoraExacto()));
 }
-const wH=Ruedas($('#hWheels'),52,n=>{hV=n;hRender()});
+const wH=Ruedas($('#hWheels'),52,n=>{hV=n;hRender()},true);
+const ahoraExacto=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 // Las ruedas se acomodan cuando ya se ven (con la hoja abierta).
 function hOpen(p){hideTip(0);hP=p;hV=T[p];hRender();$('#hSheet').showModal();$('#hSheet').focus();wH.set(hV);wH.rebuild()}
 $('#boxE').addEventListener('click',()=>hOpen('e'));$('#boxS').addEventListener('click',()=>hOpen('s'));
-$('#hNow').addEventListener('click',()=>{hV=Math.round(ahora()*60);wH.set(hV);hRender()});
+$('#hNow').addEventListener('click',()=>{hV=ahoraExacto();wH.set(hV);hRender()});
 $('#hOk').addEventListener('click',()=>{const a=document.activeElement;if(a&&a.classList.contains('winp'))a.blur();
   if(hV===T[hP==='e'?'s':'e']){$('#hPrev').textContent='Entrada y salida no pueden ser iguales';return}
   T[hP]=hV;horaOk=true;clearDup();upd();$('#hSheet').close()});
