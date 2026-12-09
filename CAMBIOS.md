@@ -5,6 +5,14 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.11.1] — 2026-12-09
+### Corregido
+- **Abre al instante sin internet o con señal débil.** Antes la app intentaba descargar la página primero y solo usaba la copia guardada cuando la red fallaba; con wifi sin internet o poca señal se quedaba esperando varios segundos. Ahora abre con la copia guardada y se actualiza en segundo plano.
+- **La tipografía ya no frena la apertura**: la app se dibuja de inmediato con la letra del sistema y cambia a Geist cuando carga. Las tipografías se guardan en una caja aparte que ya no se borra en cada versión.
+
+### Agregado
+- Aviso **"Hay una versión nueva de la app · Actualizar"** cuando se descarga una actualización, para recargar cuando convenga (sin interrumpir lo que estás capturando).
+
 ## [1.11.0] — 2026-12-09
 ### Agregado
 - **Ajustes** (al tocar el círculo del perfil): tu nombre arriba y cuatro renglones que abren su propia hoja, cada una con "‹ Ajustes" para regresar (boceto v17).

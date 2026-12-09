@@ -19,7 +19,8 @@ var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute(
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<!-- Tipografía sin bloquear: la app se dibuja de inmediato con la letra del sistema y cambia a Geist cuando carga. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Concepto: tablero oscuro tipo terminal (guía Factory). Una columna pensada para el teléfono, con tres pestañas inferiores.
    Colores por función (tokens). El tema se elige en Perfil → Tema y se aplica con atributos en <html>:
@@ -258,6 +259,8 @@ dialog.sheet:focus{outline:none}
 .tab{background:transparent;border:0;border-top:1px solid transparent;border-radius:0;height:56px;color:var(--granite);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;margin-top:-1px;cursor:pointer}
 .tab[aria-current=true]{color:var(--bone);border-top-color:var(--bone)}
 .tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);max-width:448px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--lift);border:1px solid var(--acc);border-radius:10px;padding:10px 12px 10px 16px;z-index:21;font-size:14px}
+.updbar button{background:var(--bone);color:var(--ink);border:0;border-radius:3px;height:36px;padding:0 14px;cursor:pointer;flex:none}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:3px;font-size:14px;z-index:20}
 dialog{background:var(--lift);color:var(--bone);border:1px solid var(--ash);border-radius:10px;max-width:min(520px,92vw);padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -505,6 +508,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   <button class="tab" data-view="res" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Resumen</button>
 </nav>
 <div class="toast" id="toast" hidden></div>
+<div class="updbar" id="updBar" role="status" hidden><span>Hay una versión nueva de la app.</span><button type="button" id="updBtn">Actualizar</button></div>
 <dialog id="modSheet" class="sheet" aria-labelledby="modH">
   <div class="sh"><h2 id="modH">Módulos</h2><button class="link" type="button" data-close>Cerrar</button></div>
   <button class="modrow" type="button" data-close aria-current="true">
@@ -606,7 +610,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.11.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.11.1', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1309,7 +1313,13 @@ function start(){
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 start();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// La app abre con la copia guardada; si llega una versión nueva, avisa para recargar cuando convenga.
+if('serviceWorker' in navigator){
+  let habia=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(habia)$('#updBar').hidden=false;habia=true});
+  $('#updBtn').addEventListener('click',()=>location.reload());
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 })();
 </script>
 </body>
