@@ -5,6 +5,17 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.7.0] — 2026-12-09
+### Agregado
+- **Reloj de 24 horas** en Jornada (reemplaza la barra): 12 a. arriba, franjas de Mañana, Tarde y Noche, y las horas totales al centro. Toca o arrastra **E** (entrada) y **S** (salida); avanza de media hora en media hora, con etiqueta de la hora, círculo activo más grande y vibración leve. También con flechas del teclado.
+- **Jornadas que cruzan la medianoche**: si la salida es antes que la entrada, termina al día siguiente. Se marca "+1 día" en el recuadro de Salida, "(+1)" en la ficha y en Registro, y las horas se calculan bien (8:00 PM a 2:00 AM = 6 h). Todo queda en una sola fila, el día en que empezó.
+- El aviso de empalme también detecta choques que cruzan la medianoche.
+
+### Cambiado
+- Horario sin confirmar: el arco se ve punteado en gris hasta que lo tocas.
+- En el teléfono, arrastrar sobre el anillo no desplaza la pantalla; el centro y fuera del anillo sí.
+- Solo se rechaza una jornada con entrada y salida a la misma hora.
+
 ## [1.6.0] — 2026-12-09
 ### Agregado
 - **Indicador al arrastrar**: mientras mueves el dedo sobre la barra aparece la hora arriba del dedo (con las horas totales), una línea guía vertical, el círculo activo se agranda y el teléfono vibra levemente en cada media hora.
