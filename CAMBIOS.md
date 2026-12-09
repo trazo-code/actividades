@@ -5,6 +5,16 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.8.0] — 2026-12-09
+### Cambiado
+- **Reloj como reloj de mano** (12 horas): el 12 arriba, el 3 a la derecha, el 6 abajo y el 9 a la izquierda, con los números 3, 6, 9 y 12 más grandes. Cada hora mide el doble que en el reloj de 24 h, más fácil de atinarle con el dedo.
+- Al arrastrar **E** o **S** y pasar por el 12, cambia solo de AM a PM (o al revés), como una manecilla. Al tocar un número, se mueve el círculo más cercano y conserva su AM/PM.
+- Cada círculo muestra su **AM/PM** afuera del reloj; al centro, las horas totales y la franja en palabras ("mañana → tarde") y "+1 día" si termina al día siguiente.
+- Jornadas de más de 12 h: el anillo se completa y un arco interior muestra la segunda vuelta.
+
+### Agregado
+- **Resalte de la hora marcada**: el número donde queda cada círculo se rellena con el color de acento; en media hora (ej. 9:30) se pinta el número y la marca de la media hora. En gris mientras el horario está sin confirmar.
+
 ## [1.7.0] — 2026-12-09
 ### Agregado
 - **Reloj de 24 horas** en Jornada (reemplaza la barra): 12 a. arriba, franjas de Mañana, Tarde y Noche, y las horas totales al centro. Toca o arrastra **E** (entrada) y **S** (salida); avanza de media hora en media hora, con etiqueta de la hora, círculo activo más grande y vibración leve. También con flechas del teclado.

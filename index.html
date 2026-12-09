@@ -184,14 +184,19 @@ select,textarea,input[type=text]{background:var(--lift);border:1px solid var(--a
 .rec .tx span{font-size:14px;line-height:1.35}.rec .tx small{font-size:12px;color:var(--granite)}
 .rec .add1{width:44px;height:44px;flex:none;border:1px solid var(--ash);border-radius:3px;background:transparent;color:var(--acc);font-size:20px;cursor:pointer}
 /* reloj de 24 h (Jornada) */
-:root{--band-m:#1d1b17;--band-t:#1a1817;--band-n:#15161d}
-:root[data-modo=light]{--band-m:#efe9de;--band-t:#ebe6e1;--band-n:#e1e4ec}
 .dial{display:block;width:100%;max-width:300px;margin:6px auto 0;user-select:none;-webkit-user-select:none;cursor:pointer;overflow:visible}
-.d-band{fill:none;stroke-width:24}
-.d-bl{font-family:var(--mono);font-size:10px;fill:var(--granite);letter-spacing:-0.02em}
-.d-tk{stroke:var(--ash);stroke-width:1}.d-tk.big{stroke:var(--granite)}
-.d-lb{font-family:var(--mono);font-size:11px;fill:var(--stone)}
-.d-mid{stroke:var(--bone);stroke-dasharray:2 2}
+.d-track{fill:none;stroke:var(--lift);stroke-width:24}
+.d-tk{stroke:var(--ash);stroke-width:1}.d-tk.full{stroke:var(--granite)}.d-tk.big{stroke:var(--stone)}
+.d-tk.on{stroke:var(--acc);stroke-width:3}.dial.pend .d-tk.on{stroke:var(--stone)}
+.d-num{font-size:12px;fill:var(--granite);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.d-num.q{font-size:16px;fill:var(--bone)}
+.d-nbg{fill:transparent;pointer-events:none}
+.d-nbg.on{fill:var(--acc)}.d-num.on{fill:var(--canvas)}.d-num.half{fill:var(--acc)}
+.dial.pend .d-nbg.on{fill:var(--graphite)}.dial.pend .d-num.on{fill:var(--bone)}.dial.pend .d-num.half{fill:var(--bone)}
+.d-ap{font-family:var(--mono);font-size:10px;fill:var(--acc);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dial.pend .d-ap{fill:var(--granite)}
+.d-arc2{fill:none;stroke:var(--acc);stroke-width:22}.d-arc3{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round}
+.dial.pend .d-arc2,.dial.pend .d-arc3,.dial.bad .d-arc2,.dial.bad .d-arc3{stroke:var(--granite)}
 .d-arc{fill:none;stroke:var(--acc);stroke-width:22;stroke-linecap:round}
 .d-arcp{fill:none;stroke:var(--granite);stroke-width:22;stroke-dasharray:2 6}
 .dial.pend .d-arc,.dial:not(.pend) .d-arcp,.dial.bad .d-arc{display:none}
@@ -312,12 +317,14 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
     </div>
 
     <div class="panel"><div class="ph"><span class="m">Tu jornada</span><span class="m" id="hState">Sin confirmar</span></div>
-      <svg id="dial" class="dial" viewBox="0 0 300 300" role="group" aria-label="Reloj de 24 horas. Toca o arrastra la entrada (E) y la salida (S).">
-        <g id="dBands" aria-hidden="true"></g><g id="dTicks" aria-hidden="true"></g>
-        <path id="dArcP" class="d-arcp"></path><path id="dArc" class="d-arc"></path>
+      <svg id="dial" class="dial" viewBox="0 0 300 300" role="group" aria-label="Reloj. Toca o arrastra la entrada (E) y la salida (S); al pasar por el 12 cambia entre AM y PM.">
+        <circle class="d-track" cx="150" cy="150" r="104" aria-hidden="true"></circle><g id="dTicks" aria-hidden="true"></g>
+        <path id="dArcP" class="d-arcp"></path><path id="dArc" class="d-arc"></path><path id="dArc2" class="d-arc2"></path><path id="dArc3" class="d-arc3"></path>
+        <g id="dNums" aria-hidden="true"></g>
         <g id="gE" class="d-h" tabindex="0" role="slider" aria-label="Hora de entrada"><circle class="d-hit" r="26"></circle><circle class="d-k"></circle><text class="d-kt" x="0" y="0">E</text></g>
         <g id="gS" class="d-h" tabindex="0" role="slider" aria-label="Hora de salida"><circle class="d-hit" r="26"></circle><circle class="d-k"></circle><text class="d-kt" x="0" y="0">S</text></g>
-        <text id="dH" class="d-cH" x="150" y="140" aria-hidden="true"></text><text id="dR" class="d-cR" x="150" y="166" aria-hidden="true"></text><text id="dP" class="d-cP" x="150" y="186" aria-hidden="true"></text>
+        <text id="apE" class="d-ap" aria-hidden="true"></text><text id="apS" class="d-ap" aria-hidden="true"></text>
+        <text id="dH" class="d-cH" x="150" y="140" aria-hidden="true"></text><text id="dR" class="d-cP" x="150" y="166" aria-hidden="true"></text><text id="dP" class="d-cP" x="150" y="184" aria-hidden="true"></text>
         <g id="dTip" class="d-tip" style="display:none" aria-hidden="true"><rect id="dTipR" width="108" height="40" rx="6"></rect><text id="dTipT"></text><text id="dTipL"></text></g>
       </svg></div>
     <div class="nowbar"><button class="btn tbox" id="boxE" type="button" aria-haspopup="dialog"><small class="m">Entrada</small><b id="boxEt"></b></button><button class="btn tbox" id="boxS" type="button" aria-haspopup="dialog"><small class="m">Salida <span class="p1" id="p1"></span></small><b id="boxSt"></b></button></div>
@@ -481,7 +488,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.8.0';
 const now=new Date(), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, todayKey=key(now);
 let db=null, base='', docs=new Map(), ym=todayKey.slice(0,7), lugar='OBRA', editing=null, lines=[], loaded=false, saving=false;
 
@@ -540,32 +547,42 @@ const toStr=d=>`${pad(Math.floor(d))}:${d%1?'30':'00'}`;
 function setSel(p,t){let [hh,mm]=t.split(':').map(Number);let r=Math.round(mm/30)*30;if(r===60){r=0;hh=(hh+1)%24}
   $('#'+p+'a').value=hh>=12?'PM':'AM';$('#'+p+'h').value=String(hh%12||12);$('#'+p+'m').value=r?'30':'00'}
 function labHour(h){const s=h>=12?'p':'a';let x=h%12;if(x===0)x=12;return x+s}
-/* reloj de 24 h: 0:00 arriba, en el sentido de las manecillas */
+/* reloj de mano (12 h): el 12 arriba, el 3 a la derecha. Cada posición vale AM y PM;
+   al arrastrar una manecilla y pasar por el 12 cambia de AM a PM (o al revés). */
 const DC=150,DR=104,NS='http://www.w3.org/2000/svg';
-const dpt=(h,r)=>{const a=(h/24*360-90)*Math.PI/180;return[DC+r*Math.cos(a),DC+r*Math.sin(a)]};
-const darc=(a,b,r)=>{const ln=(((b-a)%24)+24)%24||24,p1=dpt(a,r),p2=dpt(a+ln-0.0001,r);return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 ${ln>12?1:0} 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`};
+const dpt=(h,r)=>{const a=((((h%12)+12)%12)/12*360-90)*Math.PI/180;return[DC+r*Math.cos(a),DC+r*Math.sin(a)]};
+const darc=(a,len,r)=>{if(len<=0)return '';const p1=dpt(a,r),p2=dpt(a+len-0.0001,r);return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 ${len>6?1:0} 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`};
+const franja=h=>{h=((h%24)+24)%24;return h>=6&&h<12?'mañana':h>=12&&h<19?'tarde':'noche'};
 function sv(tag,at,par){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);par.appendChild(n);return n}
+const dTk=[],dNum=[],dBg=[];
 (function(){
-  const B=$('#dBands');
-  [[19,6,'--band-n','NOCHE'],[6,12,'--band-m','MAÑANA'],[12,19,'--band-t','TARDE']].forEach(([a,b,v,l])=>{
-    const pth=sv('path',{d:darc(a,b,DR),class:'d-band'},B);pth.style.stroke=`var(${v})`;
-    const mid=(a+((((b-a)%24)+24)%24)/2)%24,q=dpt(mid,DR-30);
-    sv('text',{x:q[0].toFixed(1),y:q[1].toFixed(1),class:'d-bl','text-anchor':'middle','dominant-baseline':'central'},B).textContent=l});
-  const T=$('#dTicks');
-  for(let h=0;h<24;h+=0.5){const big=h%3===0,a=dpt(h,DR+15),b=dpt(h,DR+(big?23:18));sv('line',{x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),class:'d-tk'+(big?' big':'')},T)}
-  [[0,'12a'],[6,'6a'],[12,'12p'],[18,'6p']].forEach(([h,l])=>{const q=dpt(h,DR+34);sv('text',{x:q[0].toFixed(1),y:q[1].toFixed(1),class:'d-lb','text-anchor':'middle','dominant-baseline':'central'},T).textContent=l});
-  const m=dpt(0,DR);sv('line',{x1:m[0],y1:m[1]-15,x2:m[0],y2:m[1]+15,class:'d-mid'},T);
+  const T=$('#dTicks'),N=$('#dNums');
+  for(let i=0;i<24;i++){const h=i/2,big=h%3===0,full=h%1===0,a=dpt(h,DR+15),b=dpt(h,DR+(big?24:full?20:17));
+    dTk[i]=sv('line',{x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),class:'d-tk'+(full?' full':'')+(big?' big':'')},T)}
+  for(let n=1;n<=12;n++){const q=dpt(n,DR-34);
+    dBg[n]=sv('circle',{cx:q[0].toFixed(1),cy:q[1].toFixed(1),r:n%3===0?15:13,class:'d-nbg'},N);
+    dNum[n]=sv('text',{x:q[0].toFixed(1),y:q[1].toFixed(1),class:'d-num'+(n%3===0?' q':'')},N);dNum[n].textContent=n}
 })();
+// Resalta el número (y la marca de media hora) donde quedó cada manecilla.
+function marcarHoras(vals){
+  dTk.forEach(t=>t.classList.remove('on'));for(let n=1;n<=12;n++){dBg[n].classList.remove('on');dNum[n].classList.remove('on','half')}
+  vals.forEach(v=>{const h12=((v%12)+12)%12,n=Math.floor(h12)||12;
+    if(h12%1===0){dBg[n].classList.add('on');dNum[n].classList.add('on')}else{dNum[n].classList.add('half');dTk[Math.round(h12*2)%24].classList.add('on')}});
+}
 const clamp=v=>Math.min(END,Math.max(START,v));
 
 function upd(){
   const s=dec('e'),e=dec('s'),d=((e-s)+24)%24,bad=d===0,nx=e<s,t=$('#tot'),D=$('#dial');
-  $('#dArc').setAttribute('d',darc(s,e,DR));$('#dArcP').setAttribute('d',darc(s,e,DR));
+  const L=d||24;
+  $('#dArc').setAttribute('d',darc(s,Math.min(L,12),DR));$('#dArcP').setAttribute('d',darc(s,Math.min(L,12),DR));
+  $('#dArc2').setAttribute('d',L>12?darc(s,12,DR):'');$('#dArc3').setAttribute('d',L>12?darc(s,L-12,DR-20):'');
   [['gE',s],['gS',e]].forEach(([id,v])=>{const q=dpt(v,DR),h=$('#'+id);h.setAttribute('transform',`translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})`);
+    const ap=dpt(v,DR+42),t=$(id==='gE'?'#apE':'#apS');t.setAttribute('x',ap[0].toFixed(1));t.setAttribute('y',ap[1].toFixed(1));t.textContent=v>=12?'PM':'AM';
     h.setAttribute('aria-valuemin','0');h.setAttribute('aria-valuemax','23.5');h.setAttribute('aria-valuenow',String(v));h.setAttribute('aria-valuetext',t12(toStr(v))+(id==='gS'&&nx?', día siguiente':''))});
   D.classList.toggle('pend',!horaOk&&!bad);D.classList.toggle('bad',bad);
-  $('#dH').textContent=bad?'—':fmt1(d)+' h';$('#dR').textContent=t12(toStr(s))+' – '+t12(toStr(e));
-  $('#dP').textContent=bad?'Entrada y salida iguales':nx?'termina al día siguiente':'';
+  $('#dH').textContent=bad?'—':fmt1(d)+' h';
+  const f1=franja(s),f2=franja(e);marcarHoras([s,e]);
+  $('#dR').textContent=bad?'':(f1===f2?f1:f1+' → '+f2);$('#dP').textContent=bad?'Entrada y salida iguales':nx?'+1 día':'';
   t.textContent=bad?'—':fmt1(d)+' h';t.classList.toggle('bad',bad);t.classList.toggle('pend',!horaOk&&!bad);
   $('#hState').textContent=horaOk?'Confirmado':'Sin confirmar';$('#hState').classList.toggle('ok',horaOk);
   $('#boxEt').textContent=t12(toStr(s));$('#boxSt').textContent=t12(toStr(e));$('#p1').textContent=nx?'+1 día':'';
@@ -685,7 +702,11 @@ function renderLP(){
 const ahora=()=>{const d=new Date();return (Math.round((d.getHours()+d.getMinutes()/60)*2)/2)%24};
 const dial=$('#dial');let drag=null,tipT=null,ultV=null;
 function dPos(ev){const r=dial.getBoundingClientRect(),x=(ev.clientX-r.left)*300/r.width-DC,y=(ev.clientY-r.top)*300/r.height-DC;return{x,y,dist:Math.hypot(x,y)}}
-const dHora=q=>{let a=Math.atan2(q.x,-q.y)*180/Math.PI;if(a<0)a+=360;return (Math.round(a/15*2)/2)%24};
+// Posición en la carátula de 12 h (0 a 11.5, de media en media hora).
+const dHora=q=>{let a=Math.atan2(q.x,-q.y)*180/Math.PI;if(a<0)a+=360;return (Math.round(a/30*2)/2)%12};
+const d24=(a,b)=>{const x=Math.abs(a-b)%24;return Math.min(x,24-x)};
+// Toque: de las dos horas posibles (AM/PM) elige la más cercana a donde estaba esa manecilla.
+const conMitad=(pos,c)=>{const a=pos+(c>=12?12:0),b=a>=12?a-12:a+12;return d24(a,c)<=d24(b,c)?a:b};
 const enAnillo=q=>q.dist>=DR-44&&q.dist<=DR+46;
 function setH(p,v){v=((v%24)+24)%24;const otra=dec(p==='e'?'s':'e');if(v===otra||v===dec(p))return;setSel(p,toStr(v));horaOk=true;clearDup();upd()}
 // Indicador: la hora aparece sobre el reloj (no bajo el dedo), el círculo activo crece y vibra cada media hora.
@@ -703,11 +724,12 @@ function hideTip(ms){clearTimeout(tipT);tipT=setTimeout(()=>{$('#dTip').style.di
 dial.addEventListener('touchstart',ev=>{const t=ev.touches[0];if(t&&(ev.target.closest('.d-h')||enAnillo(dPos(t))))ev.preventDefault()},{passive:false});
 dial.addEventListener('pointerdown',ev=>{
   if(ev.button>0)return;const q=dPos(ev),gr=ev.target.closest('.d-h');if(!gr&&!enAnillo(q))return;
-  const v=dHora(q),de=Math.min(Math.abs(v-dec('e')),24-Math.abs(v-dec('e'))),ds=Math.min(Math.abs(v-dec('s')),24-Math.abs(v-dec('s')));
-  drag=gr?(gr.id==='gE'?'e':'s'):(de<=ds?'e':'s');
-  try{dial.setPointerCapture(ev.pointerId)}catch(e){}ultV=null;setH(drag,v);showTip(drag);
+  const pos=dHora(q),d12=v=>{const x=Math.abs(pos-(v%12))%12;return Math.min(x,12-x)};
+  drag=gr?(gr.id==='gE'?'e':'s'):(d12(dec('e'))<=d12(dec('s'))?'e':'s');
+  try{dial.setPointerCapture(ev.pointerId)}catch(e){}ultV=null;setH(drag,conMitad(pos,dec(drag)));showTip(drag);
 });
-dial.addEventListener('pointermove',ev=>{if(drag){setH(drag,dHora(dPos(ev)));showTip(drag)}});
+// Arrastre continuo como manecilla: al cruzar el 12 suma o resta 12 h (cambia AM/PM).
+dial.addEventListener('pointermove',ev=>{if(!drag)return;const c=dec(drag);let dl=dHora(dPos(ev))-(c%12);if(dl>6)dl-=12;if(dl<=-6)dl+=12;if(dl){setH(drag,c+dl);showTip(drag)}});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>dial.addEventListener(t,()=>{if(drag)hideTip(700);drag=null}));
 [['gE','e'],['gS','s']].forEach(([id,p])=>$('#'+id).addEventListener('keydown',ev=>{
   const st={ArrowLeft:-0.5,ArrowDown:-0.5,ArrowRight:0.5,ArrowUp:0.5}[ev.key];if(st===undefined)return;ev.preventDefault();setH(p,dec(p)+st);showTip(p);hideTip(900)}));
