@@ -335,6 +335,62 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 .winp{position:absolute;top:50%;height:var(--rh);transform:translateY(-50%);background:var(--canvas);color:var(--bone);border:2px solid var(--acc);border-radius:6px;text-align:center;font-size:calc(var(--rh) * .62);padding:0;z-index:2}
 .rwbox{padding:12px 12px 2px;margin-bottom:10px}.rwbox .wheels{margin:6px 0 8px}
 .rwh{color:var(--granite)}
+
+/* ---------- módulo Bitácora de obra (pantallas) ---------- */
+.obbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.obsel{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--ash);border-radius:3px;height:44px;padding:0 12px;cursor:pointer;max-width:100%;min-width:0}
+.obsel .m{color:var(--granite)}.obsel b{font-weight:400;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obsel svg{width:16px;height:16px;stroke:var(--granite);fill:none;stroke-width:1.5;flex:none}
+.ob2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ob2 .field{margin-bottom:16px}
+.pers{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--lift);padding:8px 0;text-align:left;cursor:pointer;min-height:52px}
+.pers .ck{width:24px;height:24px;border:1px solid var(--graphite);border-radius:3px;flex:none;display:flex;align-items:center;justify-content:center}
+.pers .ck svg{width:16px;height:16px;stroke:var(--canvas);fill:none;stroke-width:2;visibility:hidden}
+.pers[aria-pressed=true] .ck{background:var(--acc);border-color:var(--acc)}.pers[aria-pressed=true] .ck svg{visibility:visible}
+.pers b{font-weight:400;font-size:15px;display:block}.pers small{font-size:12px;color:var(--granite)}
+.pers[aria-pressed=false] b{color:var(--granite)}
+.pers .fal{margin-left:auto;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--granite)}
+.oli{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--lift);padding:6px 0;font-size:14px;min-height:48px}
+.oli span{flex:1;overflow-wrap:anywhere;line-height:1.4}.oli .q2{color:var(--acc);white-space:nowrap;flex:none}
+.field textarea{height:auto;min-height:60px;padding:10px;line-height:1.45;resize:vertical;font-family:inherit;font-size:14px;margin-top:0}
+.ofoto{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--lift);align-items:start}
+.ofoto .th{width:96px;height:72px;border-radius:4px;background:var(--lift);border:1px solid var(--ash);cursor:pointer;padding:0;overflow:hidden;position:relative}
+.ofoto .th img{width:100%;height:100%;object-fit:cover;display:block}
+.ofoto .th i{position:absolute;top:4px;left:4px;background:var(--acc);color:var(--canvas);font-style:normal;font-family:var(--mono);font-size:9px;padding:2px 4px;border-radius:2px;text-transform:uppercase}
+.ofoto .tx{cursor:pointer;min-width:0}.ofoto .tx b{font-weight:400;font-size:14px;display:block;line-height:1.35;overflow-wrap:anywhere}
+.ofoto .tx b.vac{color:var(--granite)}
+.ofoto .tx small{display:block;font-family:var(--mono);font-size:11px;color:var(--stone);text-transform:uppercase;margin-top:4px;line-height:1.3}
+.ofoto .tx small.aviso{color:var(--warn);text-transform:none;font-family:var(--sans);font-size:12px}
+.ofoto .mv{display:flex;flex-direction:column}
+.ofoto .mv .ic{margin:0}
+.obfile{display:flex;align-items:center;justify-content:center;margin-top:14px;cursor:pointer}
+.oblogo{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:6px}
+.logobox{width:72px;height:48px;border:1px dashed var(--graphite);border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--canvas);font-family:var(--mono);font-size:10px;color:var(--granite)}
+.logobox img{max-width:100%;max-height:100%;display:block}
+.oblogo b{display:block;font-weight:400}.oblogo small{display:block;font-size:12px;color:var(--granite)}
+.oblogo .btn{height:36px;font-size:13px}
+.ojo{position:relative;width:40px;height:40px;border:1px solid var(--ash);border-radius:3px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ojo svg{width:18px;height:18px;stroke:var(--granite);fill:none;stroke-width:1.5}
+.ojo[aria-pressed=true] svg{stroke:var(--acc)}
+.ojo[aria-pressed=false]::after{content:"";position:absolute;width:22px;height:1.5px;background:var(--granite);transform:rotate(-45deg)}
+.dato{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:8px 0 10px;border-bottom:1px dashed var(--ash)}
+.dato label{display:block;margin-bottom:6px}
+.dato input{background:transparent;border:0;border-bottom:1px solid var(--ash);border-radius:0;padding:0;height:36px}
+.tg{width:40px;height:24px;border-radius:12px;background:var(--ash);position:relative;flex:none;display:block}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--granite);transition:left .15s}
+[aria-pressed=true]>.tg{background:var(--acc)}[aria-pressed=true]>.tg::after{left:19px;background:var(--canvas)}
+.destbtn{width:100%;display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;background:transparent;border:1px solid var(--ash);border-radius:8px;padding:12px 14px;cursor:pointer;margin-top:14px}
+.destbtn[aria-pressed=true]{border-color:var(--acc)}.destbtn b{display:block;font-weight:400;font-size:15px}.destbtn small{display:block;font-size:12px;color:var(--granite);margin-top:3px}
+.fotoprev{width:100%;max-height:240px;object-fit:contain;border-radius:6px;background:var(--canvas);display:block}
+.inc{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:9px 0;font-size:14px;cursor:pointer;color:var(--granite);text-align:left}
+.inc[aria-pressed=true]{color:var(--bone)}
+.prow3{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--ash);padding:12px 14px;cursor:pointer;text-align:left}
+.prow3:last-child{border-bottom:0}
+.prow3 .ck2{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:1.8;flex:none;visibility:hidden}
+.prow3[aria-pressed=true] .ck2{visibility:visible}
+.prow3 b{display:flex;align-items:center;gap:8px;font-weight:400;font-size:15px}.prow3 small{display:block;font-size:12px;color:var(--granite);margin-top:3px}
+.prow3 .base{font-family:var(--mono);font-size:10px;color:var(--granite);border:1px solid var(--ash);border-radius:2px;padding:2px 5px;text-transform:uppercase}
+.prow3 .ed{margin-left:auto;flex:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---------- reporte PDF (1.9.0): solo existe al imprimir; papel blanco sin importar el tema ---------- */
@@ -348,7 +404,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 @media print{
   :root,:root[data-modo]{--canvas:var(--p-paper);color-scheme:light}
   html,body{background:var(--p-paper)!important;color:var(--p-ink)!important}
-  body>*:not(#rep){display:none!important}
+  body>*:not(#rep){display:none!important}html,body{padding:0!important;margin:0!important;min-height:0!important;height:auto!important}
   #rep{display:block;font-family:var(--sans);font-size:11px;line-height:1.4;color:var(--p-ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rp-hoja2{break-before:page}
   .rp-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:2px solid var(--p-ink)}
@@ -383,6 +439,30 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   .rp-tab .tot td{border-top:1.5px solid var(--p-ink);border-bottom:0;font-family:var(--mono);text-transform:uppercase;padding-top:8px}
   .rp-tab .tot .r{color:var(--p-acc)}
   .rp-gen{margin-top:14px;font-family:var(--mono);font-size:9px;color:var(--p-ink3)}
+  /* reporte de Bitácora de obra (1.12.0): estilo B · Franja */
+  #rep .obt{width:100%;border-collapse:collapse}#rep .obt>thead>tr>td,#rep .obt>tbody>tr>td{padding:0}
+  .obm{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--p-ink);color:#ffffff;padding:10px 14px;border-radius:2px}
+  .obm .lg{background:#ffffff;border-radius:2px;padding:3px;display:flex;align-items:center;justify-content:center;height:40px;max-width:110px}.obm .lg img{max-height:34px;max-width:104px;display:block}
+  .obm .ol{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:#a39c97;line-height:1.2}
+  .obm .ov{display:block;font-size:10px;line-height:1.3;color:#ffffff}
+  .obm .on{font-size:17px;font-weight:500;line-height:1.15;color:#ffffff;white-space:nowrap}
+  .obm .od{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:5px 22px;border-left:1px solid #4d4947;padding-left:14px;min-width:0}
+  .obm .od:empty{border:0}
+  .obm .onum{text-align:right;white-space:nowrap}.obm .onum b{display:block;font-size:17px;font-weight:500;line-height:1.1}
+  .obline{height:2px;background:var(--p-acc);margin:3px 0 4px}
+  .obd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1.5px solid var(--p-ink);border-bottom:1px solid var(--p-rule);padding:5px 0;margin:12px 0 8px;break-after:avoid}
+  .obd b{font-size:12px;font-weight:500}.obd span{font-family:var(--mono);font-size:8px;text-transform:uppercase;color:var(--p-ink2);text-align:right}
+  .obx{font-size:9.5px;color:var(--p-ink2);margin:0 0 8px;line-height:1.45;break-inside:avoid}
+  .obx b{font-family:var(--mono);font-weight:400;font-size:8px;text-transform:uppercase;color:var(--p-ink3);margin-right:6px}
+  .orow{display:flex;gap:10px;margin-bottom:10px;break-inside:avoid}
+  .ofig{flex:none}.ofig img{display:block;object-fit:cover;background:var(--p-rule2)}
+  .oc{display:flex;gap:5px;align-items:baseline;margin-top:3px;font-size:9px;line-height:1.3}
+  .oc .n{font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);flex:none}
+  .ol2{display:block;font-family:var(--mono);font-size:7.5px;text-transform:uppercase;color:var(--p-ink2);line-height:1.3}
+  .odt{display:block;font-size:8.5px;color:var(--p-ink2)}
+  .odest{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px;break-inside:avoid}
+  .odest .tx{padding-top:2px;max-width:40%}.odest .tx .t{font-size:13px;font-weight:500;line-height:1.3;margin:4px 0 6px}
+  .odest .tg2{display:inline-block;font-family:var(--mono);font-size:7.5px;text-transform:uppercase;background:var(--p-acc);color:#ffffff;padding:2px 5px;margin-bottom:6px}
 }
 </style>
 </head>
@@ -391,7 +471,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 <div class="app">
   <div class="top">
     <button class="modbtn" id="modBtn" type="button" aria-haspopup="dialog" aria-label="Cambiar de módulo. Módulo actual: Registro de actividades">
-      <span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span>Registro de actividades<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
+      <span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span><span id="modName">Registro de actividades</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
     </button>
     <button class="av" id="avBtn" type="button" aria-haspopup="dialog" aria-label="Crear perfil"></button>
   </div>
@@ -500,6 +580,70 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
     <div class="msg m" id="bkmsg" role="status"></div>
     <div class="m ver" id="ver"></div>
   </section>
+
+  <!-- ===== Módulo Bitácora de obra ===== -->
+  <section id="s-oparte" class="screen" hidden>
+    <h1>Parte del día</h1>
+    <div class="obbar"><button class="obsel" type="button" data-obsel aria-haspopup="dialog"><span class="m">Obra</span><b data-obnom>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><input type="date" id="oFecha" class="datein" aria-label="Fecha del parte" style="margin:0"></div>
+    <div id="oVacia" class="state" hidden><b>Aún no tienes obras</b>Crea una para empezar su bitácora.<br><button class="primary" type="button" data-obnueva style="margin-top:16px">Crear obra</button></div>
+    <div id="oParteBody">
+    <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Personal</span><i class="rule"></i><span class="m" id="oPersN" style="color:var(--acc)"></span></div>
+    <div id="oPers"></div>
+    <div class="ob2"><button class="ghost" type="button" id="oTodos">Todos presentes</button><button class="ghost" type="button" id="oPersAdd">+ Persona</button></div>
+    <div class="sec"><span class="n">02</span><span class="t">Actividades</span><i class="rule"></i></div>
+    <div id="oActs"></div>
+    <div class="add"><input type="text" id="oActIn" placeholder="Escribe una actividad" aria-label="Nueva actividad" autocomplete="off"><button class="btn" id="oActAdd" type="button">Agregar</button></div>
+    <div class="sec"><span class="n">03</span><span class="t">Material que llega</span><i class="rule"></i><button class="link" type="button" id="oLlegAdd">+ Llegada</button></div>
+    <div id="oLlegs"></div>
+    <div class="sec"><span class="n">04</span><span class="t">Visitas y notas</span><i class="rule"></i></div>
+    <div class="field"><label class="m" for="oVis">Visitas</label><textarea id="oVis" rows="2" placeholder="Ej. Supervisión, propietario"></textarea></div>
+    <div class="field"><label class="m" for="oNotas">Notas del día</label><textarea id="oNotas" rows="3" placeholder="Pendientes, incidentes, acuerdos…"></textarea></div>
+    <div class="sec"><span class="n">05</span><span class="t">Fotos</span><i class="rule"></i><span class="m" id="oFotosN"></span></div>
+    <p class="note" style="margin:-4px 0 12px">Sugerencia: toma tus fotos en 3:4, la proporción normal de la cámara. Así entran completas en el reporte, de pie o acostadas.</p>
+    <div id="oFotos"></div>
+    <label class="primary obfile" for="oFotoIn">+ Agregar fotos<input type="file" id="oFotoIn" accept="image/*" multiple hidden></label>
+    <div class="msg m" id="oFotoMsg" role="status"></div>
+    </div>
+  </section>
+
+  <section id="s-orep" class="screen" hidden>
+    <h1>Reporte</h1>
+    <div class="obbar"><button class="obsel" type="button" data-obsel aria-haspopup="dialog"><span class="m">Obra</span><b data-obnom>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Periodo</span><i class="rule"></i></div>
+    <div class="opt" id="rPer" role="group" aria-label="Periodo" style="--n:3"><button type="button" data-v="dia">Día</button><button type="button" data-v="semana">Semana</button><button type="button" data-v="mes">Mes</button></div>
+    <div class="obbar" style="margin-top:12px"><input type="date" id="rFecha" class="datein" aria-label="Fecha de referencia" style="margin:0"><span class="m" id="rRango" style="color:var(--bone)"></span></div>
+    <div class="sec"><span class="n">02</span><span class="t">Plantilla</span><i class="rule"></i><span class="m" id="rCambios" style="color:var(--warn)"></span></div>
+    <div class="ajlist" id="rPlant"></div>
+    <div class="ob2" style="margin-top:10px;grid-template-columns:1fr"><button class="ghost" type="button" id="rPlantGuardar">+ Guardar como plantilla</button><button class="ghost" type="button" id="rPlantAct" hidden>Actualizar plantilla</button></div>
+    <div class="sec"><span class="n">03</span><span class="t">Hoja</span><i class="rule"></i></div>
+    <div class="opt" id="rHoja" role="group" aria-label="Tamaño de hoja" style="--n:4"><button type="button" data-v="carta">Carta<small>21.6×27.9</small></button><button type="button" data-v="oficio">Oficio<small>21.6×34</small></button><button type="button" data-v="doble">Doble carta<small>27.9×43.2</small></button><button type="button" data-v="a4">A4<small>21×29.7</small></button></div>
+    <div class="opt" id="rOri" role="group" aria-label="Orientación" style="--n:2;margin-top:8px"><button type="button" data-v="h">Horizontal</button><button type="button" data-v="v">Vertical</button></div>
+    <div class="sec"><span class="n">04</span><span class="t">Contenido</span><i class="rule"></i></div>
+    <span class="m lbl">Tamaño de las fotos</span>
+    <div class="opt" id="rTam" role="group" aria-label="Tamaño de las fotos" style="--n:3;margin-top:0"><button type="button" data-v="s">Chicas</button><button type="button" data-v="m">Medianas</button><button type="button" data-v="l">Grandes</button></div>
+    <div id="rInc" style="margin-top:14px"></div>
+    <button class="primary" type="button" id="rPdf" style="margin-top:22px">Guardar PDF</button>
+    <p class="note">Sale con membrete estilo Franja y las fotos acomodadas solas: cada renglón con la misma altura, sin recortes. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
+    <div class="msg m" id="rMsg" role="status"></div>
+  </section>
+
+  <section id="s-oobra" class="screen" hidden>
+    <h1>Obra</h1>
+    <div class="obbar"><button class="obsel" type="button" data-obsel aria-haspopup="dialog"><span class="m">Obra</span><b data-obnom>—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div id="oObraBody">
+    <div class="field" style="margin-top:22px"><label class="m" for="oNom">Nombre de la obra</label><input type="text" id="oNom" autocomplete="off"></div>
+    <div class="sec"><span class="n">01</span><span class="t">Membrete</span><i class="rule"></i><span class="m">Mostrar</span></div>
+    <div class="oblogo"><span class="logobox" id="oLogo"></span><div><b>Logo</b><small>PNG o JPG</small><span class="ob2" style="margin-top:8px"><label class="btn" for="oLogoIn" style="display:flex;align-items:center;cursor:pointer">Subir<input type="file" id="oLogoIn" accept="image/*" hidden></label><button class="btn" type="button" id="oLogoQuitar">Quitar</button></span></div><button class="ojo" type="button" id="oLogoVer" aria-label="Mostrar logo en el membrete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div id="oDatos"></div>
+    <div class="field" style="margin-top:16px"><label class="m" for="oNum">Número de bitácora</label><input type="text" id="oNum" inputmode="numeric" autocomplete="off" style="width:120px"></div>
+    <p class="note" style="margin-top:-8px">Lo vacío no aparece. El ojo decide qué sale impreso; lo oculto se guarda pero no se imprime.</p>
+    <div class="sec"><span class="n">02</span><span class="t">Personal</span><i class="rule"></i><button class="link" type="button" id="oCatAdd">+ Persona</button></div>
+    <div id="oCat"></div>
+    <div class="sec"><span class="n">03</span><span class="t">Obras</span><i class="rule"></i></div>
+    <div class="ob2"><button class="ghost" type="button" data-obnueva>+ Nueva obra</button><button class="ghost warnb" type="button" id="oBorrar">Borrar esta obra</button></div>
+    <p class="note">El respaldo (en Registro de actividades › Resumen) incluye tus obras y sus fotos.</p>
+    </div>
+  </section>
 </div>
 
 <nav class="tabs" id="nav" aria-label="Secciones">
@@ -507,16 +651,26 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   <button class="tab" data-view="reg" aria-current="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</button>
   <button class="tab" data-view="res" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Resumen</button>
 </nav>
+<nav class="tabs" id="navObra" aria-label="Secciones de la bitácora de obra" hidden>
+  <button class="tab" data-oview="oparte" aria-current="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Parte</button>
+  <button class="tab" data-oview="orep" aria-current="false"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M8 14h8v6H8z"/></svg>Reporte</button>
+  <button class="tab" data-oview="oobra" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3M10 8V5h4v3"/></svg>Obra</button>
+</nav>
 <div class="toast" id="toast" hidden></div>
 <div class="updbar" id="updBar" role="status" hidden><span>Hay una versión nueva de la app.</span><button type="button" id="updBtn">Actualizar</button></div>
 <dialog id="modSheet" class="sheet" aria-labelledby="modH">
   <div class="sh"><h2 id="modH">Módulos</h2><button class="link" type="button" data-close>Cerrar</button></div>
-  <button class="modrow" type="button" data-close aria-current="true">
+  <button class="modrow" type="button" data-mod="horas">
     <span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
     <span><b>Registro de actividades</b><small>Jornadas, horas y actividades</small></span>
     <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
   </button>
-  <p class="note">Aquí aparecerán los demás módulos cuando se agreguen.</p>
+  <button class="modrow" type="button" data-mod="obra" style="margin-top:10px">
+    <span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3M10 8V5h4v3"/></svg></span>
+    <span><b>Bitácora de obra</b><small>Parte diario, fotos y reporte con membrete</small></span>
+    <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+  </button>
+  <p class="note">Cada módulo guarda lo suyo.</p>
 </dialog>
 
 <dialog id="pfSheet" class="sheet" aria-labelledby="pfH" tabindex="-1">
@@ -592,6 +746,53 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   <p class="note" style="margin:0">Se guardan solo en este teléfono y la app funciona sin internet. Haz respaldos desde Resumen.</p>
 </dialog>
 
+<dialog id="obListSheet" class="sheet" aria-labelledby="obListH" tabindex="-1">
+  <div class="sh"><h2 id="obListH">Obras</h2><button class="link" type="button" data-close>Cerrar</button></div>
+  <div class="ajlist" id="obList"></div>
+  <button class="ghost" type="button" data-obnueva style="margin-top:12px">+ Nueva obra</button>
+</dialog>
+
+<dialog id="obNuevaSheet" class="sheet" aria-labelledby="obNuevaH" tabindex="-1">
+  <div class="sh"><h2 id="obNuevaH">Nueva obra</h2><button class="link" type="button" data-close>Cancelar</button></div>
+  <div class="field"><label class="m" for="obNuevaNom">Nombre de la obra</label><input type="text" id="obNuevaNom" placeholder="Ej. Casa Cuatro" autocomplete="off"></div>
+  <button class="primary" type="button" id="obNuevaOk">Crear obra</button>
+</dialog>
+
+<dialog id="persSheet" class="sheet" aria-labelledby="persH" tabindex="-1">
+  <div class="sh"><h2 id="persH">Persona</h2><button class="link" type="button" data-close>Cancelar</button></div>
+  <div class="field"><label class="m" for="persNom">Nombre</label><input type="text" id="persNom" autocomplete="off"></div>
+  <div class="field"><label class="m" for="persOf">Oficio o puesto</label><input type="text" id="persOf" list="persOfList" placeholder="Ej. Oficial albañil" autocomplete="off"><datalist id="persOfList"><option>Oficial albañil</option><option>Ayudante</option><option>Fierrero</option><option>Carpintero</option><option>Plomero</option><option>Electricista</option><option>Pintor</option><option>Herrero</option></datalist></div>
+  <button class="primary" type="button" id="persOk">Agregar al personal</button>
+</dialog>
+
+<dialog id="llegSheet" class="sheet" aria-labelledby="llegH" tabindex="-1">
+  <div class="sh"><h2 id="llegH">Llegada de material</h2><button class="link" type="button" data-close>Cancelar</button></div>
+  <div class="field"><label class="m" for="llegMat">Material</label><input type="text" id="llegMat" list="llegMatList" placeholder="Ej. Cemento gris 50 kg" autocomplete="off"><datalist id="llegMatList"></datalist></div>
+  <div class="ob2"><div class="field"><label class="m" for="llegCant">Cantidad</label><input type="text" id="llegCant" inputmode="decimal" autocomplete="off"></div><div class="field"><label class="m" for="llegUni">Unidad</label><input type="text" id="llegUni" list="llegUniList" placeholder="bultos" autocomplete="off"><datalist id="llegUniList"><option>bultos</option><option>pzas</option><option>m³</option><option>m²</option><option>ml</option><option>kg</option><option>ton</option><option>lts</option><option>rollos</option><option>cajas</option></datalist></div></div>
+  <div class="field"><label class="m" for="llegProv">Proveedor (opcional)</label><input type="text" id="llegProv" list="llegProvList" autocomplete="off"><datalist id="llegProvList"></datalist></div>
+  <button class="primary" type="button" id="llegOk">Guardar llegada</button>
+</dialog>
+
+<dialog id="fotoSheet" class="sheet" aria-labelledby="fotoH" tabindex="-1">
+  <div class="sh"><h2 id="fotoH">Foto</h2><button class="link" type="button" data-close>Listo</button></div>
+  <img id="fotoImg" class="fotoprev" alt="">
+  <button class="destbtn" type="button" id="fotoDest" aria-pressed="false"><span><b>Foto destacada</b><small>Ocupa su propio renglón en el reporte, más grande y con la descripción al lado.</small></span><i class="tg" aria-hidden="true"></i></button>
+  <div class="field" style="margin-top:16px"><label class="m" for="fotoDesc">Descripción general</label><textarea id="fotoDesc" rows="2" placeholder="Ej. Colado de losa de entrepiso"></textarea></div>
+  <div class="ob2"><div class="field"><label class="m" for="fotoTramo">Tramo</label><input type="text" id="fotoTramo" list="tramoList" placeholder="B–C" autocomplete="off"><datalist id="tramoList"></datalist></div><div class="field"><label class="m" for="fotoEje">Eje</label><input type="text" id="fotoEje" list="ejeList" placeholder="3–4" autocomplete="off"><datalist id="ejeList"></datalist></div></div>
+  <div class="field"><label class="m" for="fotoNivel">Nivel o zona (opcional)</label><input type="text" id="fotoNivel" list="nivelList" placeholder="Planta alta" autocomplete="off"><datalist id="nivelList"></datalist></div>
+  <div class="field"><label class="m" for="fotoDet">Detalle técnico (opcional)</label><input type="text" id="fotoDet" placeholder="f'c 250 kg/cm², varilla 3/8&quot;" autocomplete="off"></div>
+  <button class="ghost warnb" type="button" id="fotoBorrar">Quitar foto</button>
+</dialog>
+
+<dialog id="plantSheet" class="sheet" aria-labelledby="plantH" tabindex="-1">
+  <div class="sh"><h2 id="plantH">Guardar plantilla</h2><button class="link" type="button" data-close>Cancelar</button></div>
+  <div class="field"><label class="m" for="plantNom">Nombre</label><input type="text" id="plantNom" placeholder="Ej. Avance mensual" autocomplete="off"></div>
+  <div class="chips" id="plantIdeas" style="margin:-8px 0 18px"></div>
+  <div class="field"><span class="m">Dónde usarla</span><div class="opt" id="plantAlc" role="group" aria-label="Dónde usarla" style="--n:2"><button type="button" data-v="obra">Solo esta obra</button><button type="button" data-v="todas">Todas mis obras</button></div></div>
+  <button class="primary" type="button" id="plantOk">Guardar plantilla</button>
+  <div style="text-align:center;margin-top:10px" id="plantBorrarBox" hidden><button class="link" type="button" id="plantBorrar" style="color:var(--warn)">Borrar esta plantilla</button></div>
+</dialog>
+
 <div id="rep" aria-hidden="true"></div>
 <dialog id="dlg"><div style="display:flex;justify-content:space-between;align-items:center"><span class="m" style="color:var(--bone)">Copia manual</span><button class="link" id="dlgClose" type="button">Cerrar</button></div><textarea id="dlgText" readonly aria-label="Tabla para copiar"></textarea></dialog>
 
@@ -610,7 +811,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.11.2', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.12.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1188,7 +1389,9 @@ $('#copy').addEventListener('click',copyTable);$('#csv').addEventListener('click
 
 /* ---------- respaldo ---------- */
 $('#bkOut').addEventListener('click',async()=>{
-  const text=JSON.stringify({app:'bitacora-actividades',version:1,exported:new Date().toISOString(),days:db.all(),tema:tema,horas:HS},null,1);
+  $('#bkmsg').textContent='Preparando respaldo…';
+  const obraR=await obraRespaldo().catch(()=>null);
+  const text=JSON.stringify({app:'bitacora-actividades',version:1,exported:new Date().toISOString(),days:db.all(),tema:tema,horas:HS,obra:obraR},null,1);
   const res=await shareOrDownload(`bitacora-respaldo-${todayKey}.json`,text,'application/json');
   $('#bkmsg').textContent=res==='cancel'?'Cancelado.':'Respaldo listo.';
 });
@@ -1205,7 +1408,7 @@ $('#bkIn').addEventListener('change',async e=>{
       const map=new Map(((cur[k]&&cur[k].entries)||[]).map(x=>[x.id,x]));inc.forEach(x=>{if(x&&x.id){map.set(x.id,x);n++}});
       cur[k]={date:k,entries:[...map.values()].sort((a,b)=>(a.ini||'99:99').localeCompare(b.ini||'99:99'))};
     });
-    db.replace(cur);if(data.tema&&typeof data.tema==='object'&&typeof setTema==='function')setTema(data.tema);if(data.horas&&typeof data.horas==='object')setHoras(data.horas);$('#bkmsg').className='msg m';$('#bkmsg').textContent=n+' registros importados.';
+    db.replace(cur);if(data.tema&&typeof data.tema==='object'&&typeof setTema==='function')setTema(data.tema);if(data.horas&&typeof data.horas==='object')setHoras(data.horas);if(data.obra)await obraImportar(data.obra);$('#bkmsg').className='msg m';$('#bkmsg').textContent=n+' registros importados.';
   }catch(err){$('#bkmsg').className='msg m err';$('#bkmsg').textContent='Ese archivo no es un respaldo de la bitácora.'}
 });
 
@@ -1302,6 +1505,344 @@ function setHoras(c){HS=cleanHoras(Object.assign({},HS,c));try{localStorage.setI
 Object.entries(HOPT).forEach(([id,k])=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHoras({[k]:b.dataset.v})}));
 function temaMuestra(){$('#tmPe').textContent=hora('09:00');$('#tmPh').textContent=durExp(8)}
 aplicarCaptura();temaMuestra();
+
+/* =====================================================================
+   MÓDULO BITÁCORA DE OBRA (1.12.0)
+   Datos en localStorage['bitacora-actividades:obra:v1'] (aparte de los registros de horas, LS no se toca).
+   Fotos comprimidas en IndexedDB 'bitacora-fotos' (el localStorage no alcanza para imágenes).
+   Cada obra, parte y foto lleva id y "mod" (fecha de cambio) para poder sincronizar en el futuro.
+   ===================================================================== */
+const OK='bitacora-actividades:obra:v1', MK='bitacora-actividades:modulo';
+const CAMPOS=[['responsable','Responsable'],['propietario','Propietario'],['ubicacion','Ubicación'],['inicio','Inicio de obra'],['contratista','Contratista / empresa'],['licencia','Licencia o folio']];
+const INC=[['memb','Membrete'],['act','Actividades del día'],['fotos','Fotos con descripción, tramo y eje'],['pers','Personal / cuadrilla'],['vis','Visitas'],['notas','Notas del día'],['mat','Material que llegó']];
+const PBASE=[{id:'base-completa',nombre:'Completa',base:true,hoja:'carta',ori:'h',tam:'m',inc:{memb:1,act:1,fotos:1,pers:1,vis:1,notas:1,mat:1}},
+             {id:'base-fotos',nombre:'Solo fotos y avance',base:true,hoja:'carta',ori:'h',tam:'m',inc:{memb:1,act:1,fotos:1,pers:0,vis:0,notas:0,mat:0}}];
+const ahoraMs=()=>Date.now();
+let OB=(()=>{try{return JSON.parse(localStorage.getItem(OK))}catch(e){return null}})();
+if(!OB||typeof OB!=='object')OB={};
+OB.obras=Array.isArray(OB.obras)?OB.obras:[];OB.partes=OB.partes&&typeof OB.partes==='object'?OB.partes:{};
+OB.plantillas=Array.isArray(OB.plantillas)?OB.plantillas:[];
+OB.rep=Object.assign({plant:'base-completa',per:'mes',hoja:'carta',ori:'h',tam:'m',inc:Object.assign({},PBASE[0].inc)},OB.rep||{});
+function obSave(){try{localStorage.setItem(OK,JSON.stringify(OB));return true}catch(e){toast('No hay espacio para guardar');return false}}
+const obra=()=>OB.obras.find(o=>o.id===OB.actual)||OB.obras[0]||null;
+
+/* ---------- fotos en IndexedDB ---------- */
+const IDB={db:null,
+  open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);if(!window.indexedDB)return rej(new Error('sin IndexedDB'));
+    const q=indexedDB.open('bitacora-fotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{this.db=q.result;res(this.db)};q.onerror=()=>rej(q.error)})},
+  async tx(modo,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f',modo),st=t.objectStore('f');let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
+  put(id,b){return this.tx('readwrite',st=>st.put(b,id))},
+  get(id){return this.tx('readonly',st=>st.get(id))},
+  del(id){return this.tx('readwrite',st=>st.delete(id))}};
+const urlCache=new Map();
+async function fotoURL(id){if(!id)return '';if(urlCache.has(id))return urlCache.get(id);const b=await IDB.get(id).catch(()=>null);if(!b)return '';const u=URL.createObjectURL(b);urlCache.set(id,u);return u}
+function fotoQuitarURL(id){const u=urlCache.get(id);if(u){URL.revokeObjectURL(u);urlCache.delete(id)}}
+// Reduce la foto (lado mayor 1600 px, JPEG) respetando la orientación de la cámara.
+async function comprimir(file,max){
+  max=max||1600;let src=null,w,h;
+  try{src=await createImageBitmap(file,{imageOrientation:'from-image'});w=src.width;h=src.height}
+  catch(e){src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)});w=src.naturalWidth;h=src.naturalHeight}
+  const k=Math.min(1,max/Math.max(w,h)),cw=Math.round(w*k),ch=Math.round(h*k);
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');x.drawImage(src,0,0,cw,ch);
+  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.82));return{blob,w:cw,h:ch};
+}
+
+/* ---------- módulo actual y navegación ---------- */
+let modulo=(()=>{try{return localStorage.getItem(MK)==='obra'?'obra':'horas'}catch(e){return 'horas'}})(), oView='oparte';
+function setModulo(m){
+  modulo=m;try{localStorage.setItem(MK,m)}catch(e){}
+  const ob=m==='obra';
+  ['cap','reg','res'].forEach(k=>{if(ob)$('#s-'+k).hidden=true});
+  ['oparte','orep','oobra'].forEach(k=>{if(!ob)$('#s-'+k).hidden=true});
+  $('#nav').hidden=ob;$('#navObra').hidden=!ob;
+  $('#modName').textContent=ob?'Bitácora de obra':'Registro de actividades';
+  $('#modBtn').setAttribute('aria-label','Cambiar de módulo. Módulo actual: '+(ob?'Bitácora de obra':'Registro de actividades'));
+  $$('#modSheet [data-mod]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.mod===m)));
+  if(ob)setOView(oView);else setView('cap');
+}
+function setOView(v){oView=v;['oparte','orep','oobra'].forEach(k=>$('#s-'+k).hidden=(k!==v));$$('#navObra button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.oview===v)));window.scrollTo({top:0});renderObra()}
+$$('#navObra button').forEach(b=>b.addEventListener('click',()=>setOView(b.dataset.oview)));
+$$('#modSheet [data-mod]').forEach(b=>b.addEventListener('click',()=>{$('#modSheet').close();setModulo(b.dataset.mod)}));
+
+/* ---------- obras ---------- */
+function nuevaObra(nombre){
+  const o={id:newId(),nombre:nombre.trim(),datos:{},ver:{},logo:null,verLogo:true,numero:'1',personal:[],creado:ahoraMs(),mod:ahoraMs(),autor:perfil.nombre||''};
+  CAMPOS.forEach(([k])=>{o.datos[k]='';o.ver[k]=true});if(perfil.nombre)o.datos.responsable=fullName(perfil.titulo,perfil.nombre);
+  OB.obras.push(o);OB.actual=o.id;obSave();return o;
+}
+function tocarObra(o){o.mod=ahoraMs();obSave()}
+$$('[data-obsel]').forEach(b=>b.addEventListener('click',()=>{renderObList();$('#obListSheet').showModal()}));
+$$('[data-obnueva]').forEach(b=>b.addEventListener('click',()=>{const d=b.closest('dialog');if(d)d.close();$('#obNuevaNom').value='';$('#obNuevaSheet').showModal();$('#obNuevaSheet').focus()}));
+$('#obNuevaOk').addEventListener('click',()=>{const n=$('#obNuevaNom').value.trim();if(!n){$('#obNuevaNom').focus();return}nuevaObra(n);$('#obNuevaSheet').close();toast('Obra creada');renderObra()});
+function renderObList(){
+  const L=$('#obList');L.innerHTML='';
+  if(!OB.obras.length){L.append(el('div','state','Aún no hay obras.'));return}
+  OB.obras.forEach(o=>{const b=el('button','prow3');b.type='button';b.setAttribute('aria-pressed',String(obra()&&o.id===obra().id));
+    b.innerHTML=`<svg class="ck2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`;
+    const t=el('span');t.append(el('b',null,o.nombre));const n=Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).length;t.append(el('small',null,n?`${n} ${n===1?'día':'días'} con parte`:'Sin partes'));b.append(t);
+    b.addEventListener('click',()=>{OB.actual=o.id;obSave();$('#obListSheet').close();renderObra()});L.append(b)});
+}
+
+/* ---------- parte del día ---------- */
+const pKey=(o,k)=>o.id+'|'+k;
+function parte(o,k,crear){const key=pKey(o,k);let p=OB.partes[key];if(!p&&crear){p=OB.partes[key]={actividades:[],llegadas:[],visitas:'',notas:'',fotos:[],mod:ahoraMs()}}return p||null}
+function tocarParte(p){p.mod=ahoraMs();p.autor=perfil.nombre||'';obSave()}
+const activos=o=>o.personal.filter(x=>x.activo!==false);
+// Si nunca se tocó la lista del día, todos los del catálogo cuentan como presentes.
+const presentes=(o,p)=>p&&Array.isArray(p.presentes)?p.presentes:activos(o).map(x=>x.id);
+$('#oFecha').value=todayKey;
+$('#oFecha').addEventListener('input',()=>renderParte());
+function renderParte(){
+  const o=obra();$('#oVacia').hidden=!!o;$('#oParteBody').hidden=!o;if(!o)return;
+  const k=g('oFecha')||todayKey,p=parte(o,k,false),pres=presentes(o,p);
+  // 01 personal
+  const P=$('#oPers');P.innerHTML='';const act=activos(o);
+  if(!act.length)P.append(el('div','empty','Agrega a tu personal una vez; después solo palomeas quién vino.'));
+  act.forEach(x=>{const on=pres.includes(x.id),b=el('button','pers');b.type='button';b.setAttribute('aria-pressed',String(on));
+    b.innerHTML='<span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+    const t=el('span');t.append(el('b',null,x.nombre),el('small',null,x.oficio||''));b.append(t);if(!on)b.append(el('span','fal','Faltó'));
+    b.addEventListener('click',()=>{const pp=parte(o,k,true),cur=presentes(o,pp).slice(),i=cur.indexOf(x.id);if(i>=0)cur.splice(i,1);else cur.push(x.id);pp.presentes=cur;tocarParte(pp);renderParte()});P.append(b)});
+  $('#oTodos').hidden=!act.length;
+  $('#oPersN').textContent=act.length?`${act.filter(x=>pres.includes(x.id)).length} de ${act.length}`:'';
+  // 02 actividades
+  const A=$('#oActs');A.innerHTML='';
+  (p?p.actividades:[]).forEach((t,i)=>{const r=el('div','oli');r.append(el('span',null,t));const x=el('button','ic');x.type='button';x.innerHTML=SVG.x;x.setAttribute('aria-label','Quitar actividad');
+    x.addEventListener('click',()=>{p.actividades.splice(i,1);tocarParte(p);renderParte()});r.append(x);A.append(r)});
+  // 03 llegadas
+  const Lg=$('#oLlegs');Lg.innerHTML='';
+  if(!(p&&p.llegadas.length))Lg.append(el('div','empty','Sin llegadas de material este día.'));
+  (p?p.llegadas:[]).forEach((l,i)=>{const r=el('div','oli');r.append(el('span',null,l.material+(l.proveedor?' · '+l.proveedor:'')),el('span','q2',`+${l.cantidad} ${l.unidad}`.trim()));
+    const x=el('button','ic');x.type='button';x.innerHTML=SVG.x;x.setAttribute('aria-label','Quitar llegada');x.addEventListener('click',()=>{p.llegadas.splice(i,1);tocarParte(p);renderParte()});r.append(x);Lg.append(r)});
+  // 04
+  if(document.activeElement!==$('#oVis'))$('#oVis').value=p?p.visitas:'';
+  if(document.activeElement!==$('#oNotas'))$('#oNotas').value=p?p.notas:'';
+  // 05 fotos
+  renderFotos(o,k,p);
+}
+function addAct(){const v=$('#oActIn').value.trim();if(!v)return;const o=obra(),p=parte(o,g('oFecha')||todayKey,true);p.actividades.push(v);$('#oActIn').value='';tocarParte(p);renderParte()}
+$('#oActAdd').addEventListener('click',addAct);$('#oActIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addAct()}});
+let txT=null;
+[['oVis','visitas'],['oNotas','notas']].forEach(([id,f])=>$('#'+id).addEventListener('input',()=>{const o=obra();if(!o)return;const p=parte(o,g('oFecha')||todayKey,true);p[f]=$('#'+id).value;clearTimeout(txT);txT=setTimeout(()=>tocarParte(p),400)}));
+$('#oTodos').addEventListener('click',()=>{const o=obra(),p=parte(o,g('oFecha')||todayKey,true);p.presentes=activos(o).map(x=>x.id);tocarParte(p);renderParte()});
+// personal
+let persDesde='parte';
+function abrirPers(desde){persDesde=desde;$('#persNom').value='';$('#persOf').value='';$('#persSheet').showModal();$('#persSheet').focus()}
+$('#oPersAdd').addEventListener('click',()=>abrirPers('parte'));$('#oCatAdd').addEventListener('click',()=>abrirPers('obra'));
+$('#persOk').addEventListener('click',()=>{const n=$('#persNom').value.trim();if(!n){$('#persNom').focus();return}const o=obra();
+  const x={id:newId(),nombre:n,oficio:$('#persOf').value.trim(),activo:true};o.personal.push(x);
+  // Quien se agrega desde el parte cuenta como presente ese día.
+  if(persDesde==='parte'){const p=parte(o,g('oFecha')||todayKey,false);if(p&&Array.isArray(p.presentes)){p.presentes.push(x.id);tocarParte(p)}}
+  tocarObra(o);$('#persSheet').close();renderObra()});
+// llegadas
+function abrirLleg(){const o=obra(),mats=new Set(),provs=new Set();Object.keys(OB.partes).forEach(k=>{if(k.startsWith(o.id+'|'))OB.partes[k].llegadas.forEach(l=>{mats.add(l.material);if(l.proveedor)provs.add(l.proveedor)})});
+  $('#llegMatList').innerHTML='';mats.forEach(m=>{const op=el('option');op.value=m;$('#llegMatList').append(op)});$('#llegProvList').innerHTML='';provs.forEach(m=>{const op=el('option');op.value=m;$('#llegProvList').append(op)});
+  ['llegMat','llegCant','llegUni','llegProv'].forEach(i=>$('#'+i).value='');$('#llegSheet').showModal();$('#llegSheet').focus()}
+$('#oLlegAdd').addEventListener('click',abrirLleg);
+$('#llegOk').addEventListener('click',()=>{const m=$('#llegMat').value.trim();if(!m){$('#llegMat').focus();return}const o=obra(),p=parte(o,g('oFecha')||todayKey,true);
+  p.llegadas.push({id:newId(),material:m,cantidad:$('#llegCant').value.trim(),unidad:$('#llegUni').value.trim(),proveedor:$('#llegProv').value.trim()});tocarParte(p);$('#llegSheet').close();renderParte()});
+
+/* ---------- fotos del parte ---------- */
+const ratioAviso=f=>{const r=f.w/f.h;return r>1.45?'Más ancha que 4:3: en el reporte se verá más baja.':r<0.62?'Más alta que 3:4: en el reporte se verá más angosta.':''};
+const ubic=f=>[f.tramo&&'Tramo '+f.tramo,f.eje&&'Eje '+f.eje,f.nivel].filter(Boolean).join(' · ');
+async function renderFotos(o,k,p){
+  const F=$('#oFotos');F.innerHTML='';const fs=p?p.fotos:[];$('#oFotosN').textContent=fs.length?fs.length+(fs.length===1?' foto':' fotos'):'';
+  if(!fs.length){F.append(el('div','empty','Aún no hay fotos de este día.'));return}
+  for(let i=0;i<fs.length;i++){const f=fs[i];
+    const r=el('div','ofoto'),th=el('button','th');th.type='button';th.setAttribute('aria-label','Editar foto '+(i+1));const im=el('img');im.alt='';im.loading='lazy';th.append(im);if(f.dest)th.append(el('i',null,'Destacada'));
+    fotoURL(f.id).then(u=>{im.src=u});
+    const tx=el('div','tx');tx.append(el('b',f.desc?null:'vac',`${pad(i+1)} · ${f.desc||'Sin descripción'}`));const u=ubic(f);if(u)tx.append(el('small',null,u));const av=ratioAviso(f);if(av)tx.append(el('small','aviso','⚠ '+av));
+    const mv=el('div','mv');[['↑',-1,'Subir'],['↓',1,'Bajar']].forEach(([t,d,l])=>{const b=el('button','ic',t);b.type='button';b.setAttribute('aria-label',l+' foto '+(i+1));b.disabled=(i+d<0||i+d>=fs.length);
+      b.addEventListener('click',()=>{const j=i+d;[fs[i],fs[j]]=[fs[j],fs[i]];tocarParte(p);renderFotos(o,k,p)});mv.append(b)});
+    th.addEventListener('click',()=>abrirFoto(p,f));tx.addEventListener('click',()=>abrirFoto(p,f));
+    r.append(th,tx,mv);F.append(r)}
+}
+$('#oFotoIn').addEventListener('change',async e=>{
+  const files=[...(e.target.files||[])];e.target.value='';if(!files.length)return;const o=obra(),p=parte(o,g('oFecha')||todayKey,true);
+  const m=$('#oFotoMsg');m.className='msg m';let n=0,anchas=0;
+  for(const file of files){m.textContent=`Guardando foto ${n+1} de ${files.length}…`;
+    try{const {blob,w,h}=await comprimir(file);const id='f'+newId()+newId();await IDB.put(id,blob);const f={id,desc:'',tramo:'',eje:'',nivel:'',detalle:'',w,h,dest:false,mod:ahoraMs()};p.fotos.push(f);n++;if(ratioAviso(f))anchas++}
+    catch(err){m.className='msg m err';m.textContent='No se pudo guardar una foto. Revisa el espacio del teléfono.'}}
+  tocarParte(p);renderParte();
+  if(n){m.className=anchas?'msg m err':'msg m';m.textContent=anchas?`${n} ${n===1?'foto agregada':'fotos agregadas'}. ${anchas} no ${anchas===1?'es':'son'} 3:4 ni 4:3; revisa cómo se ven.`:`${n} ${n===1?'foto agregada':'fotos agregadas'}. Toca una para describirla.`}
+});
+let fotoAct=null;
+function listaUsados(campo){const s=new Set();const o=obra();Object.keys(OB.partes).forEach(k=>{if(k.startsWith(o.id+'|'))OB.partes[k].fotos.forEach(f=>{if(f[campo])s.add(f[campo])})});return[...s].slice(-12)}
+function abrirFoto(p,f){fotoAct={p,f};
+  fotoURL(f.id).then(u=>{$('#fotoImg').src=u});$('#fotoDest').setAttribute('aria-pressed',String(!!f.dest));
+  $('#fotoDesc').value=f.desc;$('#fotoTramo').value=f.tramo;$('#fotoEje').value=f.eje;$('#fotoNivel').value=f.nivel;$('#fotoDet').value=f.detalle;
+  [['tramoList','tramo'],['ejeList','eje'],['nivelList','nivel']].forEach(([l,c])=>{$('#'+l).innerHTML='';listaUsados(c).forEach(v=>{const op=el('option');op.value=v;$('#'+l).append(op)})});
+  $('#fotoH').textContent='Foto '+pad(p.fotos.indexOf(f)+1);$('#fotoSheet').showModal();$('#fotoSheet').focus()}
+[['fotoDesc','desc'],['fotoTramo','tramo'],['fotoEje','eje'],['fotoNivel','nivel'],['fotoDet','detalle']].forEach(([id,c])=>$('#'+id).addEventListener('input',()=>{if(!fotoAct)return;fotoAct.f[c]=$('#'+id).value;fotoAct.f.mod=ahoraMs();clearTimeout(txT);txT=setTimeout(()=>tocarParte(fotoAct.p),300)}));
+$('#fotoDest').addEventListener('click',()=>{if(!fotoAct)return;const f=fotoAct.f;f.dest=!f.dest;f.mod=ahoraMs();$('#fotoDest').setAttribute('aria-pressed',String(f.dest));tocarParte(fotoAct.p)});
+$('#fotoSheet').addEventListener('close',()=>{if(fotoAct){tocarParte(fotoAct.p);fotoAct=null;renderParte()}});
+let fotoArm=false;
+$('#fotoBorrar').addEventListener('click',async()=>{if(!fotoAct)return;
+  if(!fotoArm){fotoArm=true;$('#fotoBorrar').textContent='Toca otra vez para quitarla';setTimeout(()=>{fotoArm=false;$('#fotoBorrar').textContent='Quitar foto'},3500);return}
+  fotoArm=false;$('#fotoBorrar').textContent='Quitar foto';const {p,f}=fotoAct;p.fotos.splice(p.fotos.indexOf(f),1);fotoQuitarURL(f.id);IDB.del(f.id).catch(()=>{});tocarParte(p);fotoAct=null;$('#fotoSheet').close();renderParte();toast('Foto quitada')});
+
+/* ---------- obra: membrete y personal ---------- */
+function renderObraCfg(){
+  const o=obra();$('#oObraBody').hidden=!o;if(!o)return;
+  if(document.activeElement!==$('#oNom'))$('#oNom').value=o.nombre;
+  if(document.activeElement!==$('#oNum'))$('#oNum').value=o.numero||'';
+  const lb=$('#oLogo');lb.textContent='LOGO';if(o.logo)fotoURL(o.logo).then(u=>{if(u){lb.innerHTML='';const im=el('img');im.alt='Logo';im.src=u;lb.append(im)}});
+  $('#oLogoVer').setAttribute('aria-pressed',String(o.verLogo!==false));$('#oLogoQuitar').disabled=!o.logo;
+  const D=$('#oDatos');if(!D.contains(document.activeElement)){D.innerHTML='';
+    CAMPOS.forEach(([k,l])=>{const r=el('div','dato'),w=el('div'),lab=el('label','m',l),inp=el('input');inp.type='text';inp.id='od-'+k;lab.htmlFor=inp.id;inp.value=o.datos[k]||'';inp.placeholder='Vacío';inp.autocomplete='off';
+      inp.addEventListener('input',()=>{o.datos[k]=inp.value;clearTimeout(txT);txT=setTimeout(()=>tocarObra(o),300)});w.append(lab,inp);
+      const ojo=el('button','ojo');ojo.type='button';ojo.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const pon=()=>{ojo.setAttribute('aria-pressed',String(o.ver[k]!==false));ojo.setAttribute('aria-label',(o.ver[k]!==false?'Ocultar ':'Mostrar ')+l+' en el membrete')};pon();
+      ojo.addEventListener('click',()=>{o.ver[k]=o.ver[k]===false;tocarObra(o);pon()});r.append(w,ojo);D.append(r)})}
+  const C=$('#oCat');C.innerHTML='';
+  if(!o.personal.length)C.append(el('div','empty','Sin personal registrado.'));
+  o.personal.forEach(x=>{const r=el('div','oli');const t=el('span');t.textContent=x.nombre+(x.oficio?' · '+x.oficio:'');if(x.activo===false){t.style.color='var(--granite)';t.textContent+=' (ya no está)'}
+    const b=el('button','link',x.activo===false?'Reactivar':'Dar de baja');b.type='button';b.style.flex='none';
+    b.addEventListener('click',()=>{x.activo=x.activo===false;tocarObra(o);renderObra()});r.append(t,b);C.append(r)});
+}
+$('#oNom').addEventListener('input',()=>{const o=obra();o.nombre=$('#oNom').value;clearTimeout(txT);txT=setTimeout(()=>{tocarObra(o);$$('[data-obnom]').forEach(b=>b.textContent=o.nombre||'—')},300)});
+$('#oNum').addEventListener('input',()=>{const o=obra();o.numero=$('#oNum').value.trim();clearTimeout(txT);txT=setTimeout(()=>tocarObra(o),300)});
+$('#oLogoIn').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;const o=obra();
+  try{const {blob}=await comprimir(file,600);const id='l'+newId()+newId();await IDB.put(id,blob);if(o.logo){fotoQuitarURL(o.logo);IDB.del(o.logo).catch(()=>{})}o.logo=id;tocarObra(o);renderObraCfg();toast('Logo guardado')}catch(err){toast('No se pudo guardar el logo')}});
+$('#oLogoQuitar').addEventListener('click',()=>{const o=obra();if(!o.logo)return;fotoQuitarURL(o.logo);IDB.del(o.logo).catch(()=>{});o.logo=null;tocarObra(o);renderObraCfg()});
+$('#oLogoVer').addEventListener('click',()=>{const o=obra();o.verLogo=o.verLogo===false;tocarObra(o);renderObraCfg()});
+let borrArm=false;
+$('#oBorrar').addEventListener('click',async()=>{const o=obra();if(!o)return;
+  if(!borrArm){borrArm=true;$('#oBorrar').textContent='Toca otra vez: se borran sus partes y fotos';setTimeout(()=>{borrArm=false;$('#oBorrar').textContent='Borrar esta obra'},4000);return}
+  borrArm=false;$('#oBorrar').textContent='Borrar esta obra';
+  Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).forEach(k=>{OB.partes[k].fotos.forEach(f=>{fotoQuitarURL(f.id);IDB.del(f.id).catch(()=>{})});delete OB.partes[k]});
+  if(o.logo)IDB.del(o.logo).catch(()=>{});OB.obras=OB.obras.filter(x=>x.id!==o.id);OB.actual=OB.obras[0]?OB.obras[0].id:null;obSave();toast('Obra borrada');renderObra()});
+
+/* ---------- reporte: opciones y plantillas ---------- */
+const plantillas=()=>{const o=obra();return PBASE.concat(OB.plantillas.filter(p=>!p.obra||(o&&p.obra===o.id)))};
+const cfgDe=p=>({hoja:p.hoja,ori:p.ori,tam:p.tam,inc:Object.assign({},p.inc)});
+const mismoCfg=(a,b)=>a.hoja===b.hoja&&a.ori===b.ori&&a.tam===b.tam&&INC.every(([k])=>!!a.inc[k]===!!b.inc[k]);
+$('#rFecha').value=todayKey;
+function rango(){const r=dateOf(g('rFecha')||todayKey);
+  if(OB.rep.per==='dia')return[key(r),key(r)];
+  if(OB.rep.per==='semana'){const d=(r.getDay()-HS.semana+7)%7,a=new Date(r);a.setDate(r.getDate()-d);const z=new Date(a);z.setDate(a.getDate()+6);return[key(a),key(z)]}
+  const a=new Date(r.getFullYear(),r.getMonth(),1),z=new Date(r.getFullYear(),r.getMonth()+1,0);return[key(a),key(z)]}
+function rangoTxt(){const [a,z]=rango(),A=dateOf(a),Z=dateOf(z),M=s=>s[0].toUpperCase()+s.slice(1);
+  if(OB.rep.per==='mes')return `${M(MESES[A.getMonth()])} ${A.getFullYear()}`;
+  if(a===z)return `${A.getDate()} ${MESES[A.getMonth()].slice(0,3)} ${A.getFullYear()}`;
+  return `${A.getDate()} ${MESES[A.getMonth()].slice(0,3)} – ${Z.getDate()} ${MESES[Z.getMonth()].slice(0,3)} ${Z.getFullYear()}`}
+function renderRep(){
+  const R=OB.rep;
+  [['rPer','per'],['rHoja','hoja'],['rOri','ori'],['rTam','tam']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===R[k]))));
+  $('#rRango').textContent=rangoTxt();
+  const I=$('#rInc');I.innerHTML='';INC.forEach(([k,l])=>{const b=el('button','inc');b.type='button';b.setAttribute('aria-pressed',String(!!R.inc[k]));b.append(el('span',null,l),el('i','tg'));
+    b.addEventListener('click',()=>{R.inc[k]=R.inc[k]?0:1;obSave();renderRep()});I.append(b)});
+  const ps=plantillas();if(!ps.some(p=>p.id===R.plant))R.plant='base-completa';
+  const cur=ps.find(p=>p.id===R.plant),cambios=!mismoCfg(cfgDe(cur),R);
+  $('#rCambios').textContent=cambios?'Con cambios':'';$('#rPlantAct').hidden=!(cambios&&!cur.base);
+  const L=$('#rPlant');L.innerHTML='';
+  ps.forEach(p=>{const b=el('div','prow3');b.setAttribute('aria-pressed',String(p.id===R.plant));b.setAttribute('role','button');b.tabIndex=0;
+    b.innerHTML='<svg class="ck2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+    const t=el('span'),nb=el('b',null,p.nombre);if(p.base)nb.append(el('span','base','Base'));
+    const qi=INC.filter(([k])=>p.inc[k]&&k!=='memb').length;t.append(nb,el('small',null,`${{carta:'Carta',oficio:'Oficio',doble:'Doble carta',a4:'A4'}[p.hoja]} ${p.ori==='h'?'horizontal':'vertical'} · ${qi===6?'todo':qi+' secciones'}${p.obra?' · solo esta obra':''}`));b.append(t);
+    const usar=()=>{R.plant=p.id;Object.assign(R,cfgDe(p));obSave();renderRep()};b.addEventListener('click',usar);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();usar()}});
+    if(!p.base){const ed=el('button','link ed','Editar');ed.type='button';ed.addEventListener('click',e=>{e.stopPropagation();abrirPlant(p)});b.append(ed)}
+    L.append(b)});
+}
+[['rPer','per'],['rHoja','hoja'],['rOri','ori'],['rTam','tam']].forEach(([id,k])=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;OB.rep[k]=b.dataset.v;obSave();renderRep()}));
+$('#rFecha').addEventListener('input',renderRep);
+let plantEd=null,plantAlc='todas';
+function abrirPlant(p){plantEd=p||null;$('#plantH').textContent=p?'Editar plantilla':'Guardar plantilla';$('#plantNom').value=p?p.nombre:'';plantAlc=p&&p.obra?'obra':'todas';
+  $$('#plantAlc button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===plantAlc)));$('#plantBorrarBox').hidden=!p;$('#plantOk').textContent=p?'Guardar cambios':'Guardar plantilla';
+  const C=$('#plantIdeas');C.innerHTML='';['Avance mensual','Para cliente','Supervisión','Estimación'].forEach(t=>{const b=el('button','q',t);b.type='button';b.addEventListener('click',()=>{$('#plantNom').value=t});C.append(b)});
+  $('#plantSheet').showModal();$('#plantSheet').focus()}
+$('#rPlantGuardar').addEventListener('click',()=>abrirPlant(null));
+$('#plantAlc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plantAlc=b.dataset.v;$$('#plantAlc button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('#plantOk').addEventListener('click',()=>{const n=$('#plantNom').value.trim();if(!n){$('#plantNom').focus();return}const o=obra();
+  if(plantEd){plantEd.nombre=n;plantEd.obra=plantAlc==='obra'&&o?o.id:null;plantEd.mod=ahoraMs()}
+  else{const p=Object.assign({id:'p'+newId(),nombre:n,obra:plantAlc==='obra'&&o?o.id:null,mod:ahoraMs()},cfgDe(OB.rep));OB.plantillas.push(p);OB.rep.plant=p.id}
+  obSave();$('#plantSheet').close();renderRep();toast('Plantilla guardada')});
+$('#rPlantAct').addEventListener('click',()=>{const p=OB.plantillas.find(x=>x.id===OB.rep.plant);if(!p)return;Object.assign(p,cfgDe(OB.rep),{mod:ahoraMs()});obSave();renderRep();toast('Plantilla actualizada')});
+let plantArm=false;
+$('#plantBorrar').addEventListener('click',()=>{if(!plantEd)return;if(!plantArm){plantArm=true;$('#plantBorrar').textContent='Toca otra vez para borrarla';setTimeout(()=>{plantArm=false;$('#plantBorrar').textContent='Borrar esta plantilla'},3500);return}
+  plantArm=false;$('#plantBorrar').textContent='Borrar esta plantilla';OB.plantillas=OB.plantillas.filter(x=>x.id!==plantEd.id);if(OB.rep.plant===plantEd.id)OB.rep.plant='base-completa';obSave();$('#plantSheet').close();renderRep();toast('Plantilla borrada')});
+
+/* ---------- reporte PDF: membrete Franja y acomodo automático de fotos ---------- */
+const HOJAS={carta:[8.5,11],oficio:[8.5,13.4],doble:[11,17],a4:[8.27,11.69]};
+const MARG={t:0.45,b:0.55,l:0.5,r:0.5}; // pulgadas
+// Acomodo automático (renglones justificados): misma altura por renglón, cada foto con su proporción, sin recortes.
+function renglones(fotos,W,h0,gap){
+  const out=[];let row=[],suma=0;
+  const cerrar=(ultimo)=>{if(!row.length)return;const libre=W-gap*(row.length-1);let h=libre/suma;if(ultimo&&h>h0)h=h0;h=Math.min(h,h0*1.35);out.push(row.map(f=>({f,w:Math.floor(f.w/f.h*h),h:Math.floor(h)})));row=[];suma=0};
+  fotos.forEach(f=>{row.push(f);suma+=f.w/f.h;if(suma*h0+gap*(row.length-1)>=W)cerrar(false)});cerrar(true);return out}
+const Hx=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function buildObraRep(){
+  const o=obra();if(!o)return 0;const R=OB.rep,[a,z]=rango();
+  const dias=Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).map(k=>k.slice(o.id.length+1)).filter(k=>k>=a&&k<=z).sort();
+  const [pw,ph]=HOJAS[R.hoja]||HOJAS.carta,[W_in]=R.ori==='h'?[ph,pw]:[pw,ph];
+  const W=Math.floor((W_in-MARG.l-MARG.r)*96)-4,gap=10,h0={s:120,m:165,l:240}[R.tam]||165;
+  const per=rangoTxt();let n=0;
+  // membrete
+  const vis=CAMPOS.filter(([k])=>o.ver[k]!==false&&(o.datos[k]||'').trim());
+  const logo=(R.inc.memb&&o.logo&&o.verLogo!==false)?await fotoURL(o.logo):'';
+  const memb=R.inc.memb?`<div class="obm">${logo?`<span class="lg"><img src="${logo}" alt=""></span>`:'<span></span>'}<div><span class="ol">Bitácora de obra</span><span class="on">${Hx(o.nombre)}</span></div><div class="od">${vis.map(([k,l])=>`<div><span class="ol">${l}</span><span class="ov">${Hx(o.datos[k])}</span></div>`).join('')}</div><div class="onum">${o.numero?`<span class="ol">Bitácora</span><b>${Hx(o.numero)}</b>`:''}<span class="ol" style="color:#d8d4d1">${Hx(per)}</span></div></div><div class="obline"></div>`:'';
+  let body='';
+  for(const k of dias){const p=OB.partes[pKey(o,k)],d=dateOf(k);
+    const pres=activos(o).filter(x=>presentes(o,p).includes(x.id));
+    const fotos=R.inc.fotos?p.fotos:[],acts=R.inc.act?p.actividades:[],lleg=R.inc.mat?p.llegadas:[];
+    const vist=R.inc.vis?p.visitas.trim():'',nota=R.inc.notas?p.notas.trim():'';
+    if(!fotos.length&&!acts.length&&!lleg.length&&!vist&&!nota&&!(R.inc.pers&&pres.length))continue;n++;
+    const meta=[R.inc.pers&&pres.length?`Cuadrilla ${pres.length}`:'',vist?'Visita: '+vist.split('\n')[0]:''].filter(Boolean).join(' · ');
+    body+=`<div class="obd"><b>${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</b><span>${Hx(meta)}</span></div>`;
+    if(acts.length)body+=`<div class="obx"><b>Actividades</b>${acts.map(Hx).join(' · ')}</div>`;
+    if(R.inc.pers&&pres.length)body+=`<div class="obx"><b>Personal</b>${pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(x.oficio)+')':'')).join(', ')}</div>`;
+    if(lleg.length)body+=`<div class="obx"><b>Material</b>${lleg.map(l=>`${Hx(l.material)} +${Hx(l.cantidad)} ${Hx(l.unidad)}${l.proveedor?' · '+Hx(l.proveedor):''}`).join('; ')}</div>`;
+    if(vist&&vist.includes('\n'))body+=`<div class="obx"><b>Visitas</b>${Hx(vist).replace(/\n/g,' · ')}</div>`;
+    if(nota)body+=`<div class="obx"><b>Notas</b>${Hx(nota).replace(/\n/g,'<br>')}</div>`;
+    // fotos: las destacadas en su propio renglón; las demás, en renglones justificados (respetando el orden)
+    const urls=await Promise.all(fotos.map(f=>fotoURL(f.id)));const num=new Map(fotos.map((f,i)=>[f.id,i+1]));
+    const cap=f=>`<div class="oc"><span class="n">${pad(num.get(f.id))}</span><span>${Hx(f.desc||'')}${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</span></div>`;
+    let tramo=[];const orden=fotos.filter(f=>f.dest).concat(fotos.filter(f=>!f.dest));
+    const vaciar=()=>{renglones(tramo,W,h0,gap).forEach(rw=>{body+='<div class="orow">'+rw.map(({f,w,h})=>`<div class="ofig" style="width:${w}px"><img src="${urls[fotos.indexOf(f)]}" style="width:${w}px;height:${h}px" alt="">${cap(f)}</div>`).join('')+'</div>'});tramo=[]};
+    orden.forEach(f=>{if(!f.dest){tramo.push(f);return}vaciar();
+      const hd=Math.min(h0*1.6,Math.floor(W*0.58*f.h/f.w)),wd=Math.floor(hd*f.w/f.h);
+      body+=`<div class="odest"><img src="${urls[fotos.indexOf(f)]}" style="width:${wd}px;height:${hd}px;object-fit:cover;display:block" alt=""><div class="tx"><span class="tg2">Destacada</span><span class="n" style="font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);display:block">${pad(num.get(f.id))}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt" style="margin-top:6px">${Hx(f.detalle)}</span>`:''}</div></div>`});
+    vaciar();
+  }
+  $('#rep').innerHTML=`<table class="obt"><thead><tr><td>${memb}</td></tr></thead><tbody><tr><td>${body}</td></tr></tbody></table>`;
+  // tamaño de hoja y pie con número de hoja
+  let st=$('#obPage');if(!st){st=document.createElement('style');st.id='obPage';document.head.append(st)}
+  const sz=R.ori==='h'?`${ph}in ${pw}in`:`${pw}in ${ph}in`,pie=`${o.nombre}${o.numero?' · Bitácora '+o.numero:''} · ${per}`.replace(/"/g,"'");
+  st.textContent=`@page{size:${sz};margin:${MARG.t}in ${MARG.r}in ${MARG.b}in ${MARG.l}in;@bottom-left{content:"${pie}";font:8px 'Geist Mono',ui-monospace,monospace;color:#6f6865;text-transform:uppercase}@bottom-right{content:"Hoja " counter(page) " de " counter(pages);font:8px 'Geist Mono',ui-monospace,monospace;color:#6f6865}}`;
+  return n;
+}
+let obImprimiendo=false;
+$('#rPdf').addEventListener('click',async()=>{
+  const m=$('#rMsg');m.className='msg m';m.textContent='Armando el reporte…';
+  const n=await buildObraRep();if(!n){m.className='msg m err';m.textContent='No hay partes en este periodo con lo que elegiste incluir.';$('#rep').innerHTML='';return}
+  // espera a que carguen las fotos antes de abrir la impresión
+  await Promise.all([...$('#rep').querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
+  const o=obra();tituloApp=document.title;document.title=`Bitácora ${o.numero?o.numero+' ':''}${o.nombre} ${rangoTxt()}`;
+  m.textContent='';obImprimiendo=true;window.print();
+});
+window.addEventListener('afterprint',()=>{if(obImprimiendo){obImprimiendo=false;const st=$('#obPage');if(st)st.textContent=''}});
+
+/* ---------- respaldo de la bitácora de obra (datos y fotos) ---------- */
+async function obraRespaldo(){
+  const ids=new Set();OB.obras.forEach(o=>{if(o.logo)ids.add(o.logo)});Object.values(OB.partes).forEach(p=>p.fotos.forEach(f=>ids.add(f.id)));
+  const fotos={};for(const id of ids){const b=await IDB.get(id).catch(()=>null);if(b)fotos[id]=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})}
+  return{datos:OB,fotos};
+}
+async function obraImportar(x){
+  if(!x||!x.datos)return 0;const D=x.datos;let n=0;
+  (D.obras||[]).forEach(o=>{const i=OB.obras.findIndex(y=>y.id===o.id);if(i>=0)OB.obras[i]=o;else OB.obras.push(o);n++});
+  Object.keys(D.partes||{}).forEach(k=>{OB.partes[k]=D.partes[k]});
+  (D.plantillas||[]).forEach(p=>{const i=OB.plantillas.findIndex(y=>y.id===p.id);if(i>=0)OB.plantillas[i]=p;else OB.plantillas.push(p)});
+  if(!OB.actual&&OB.obras[0])OB.actual=OB.obras[0].id;
+  for(const [id,du] of Object.entries(x.fotos||{})){try{const b=await (await fetch(du)).blob();await IDB.put(id,b)}catch(e){}}
+  obSave();renderObra();return n;
+}
+
+function renderObra(){
+  const o=obra();if(o&&OB.actual!==o.id){OB.actual=o.id;obSave()}
+  $$('[data-obnom]').forEach(b=>b.textContent=o?o.nombre||'—':'Sin obra');
+  if(oView==='oparte')renderParte();else if(oView==='orep')renderRep();else renderObraCfg();
+}
+setModulo(modulo);
 
 /* ---------- arranque ---------- */
 function start(){

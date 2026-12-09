@@ -5,7 +5,20 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
-## [1.11.2] — 2026-12-09
+## [1.12.0] — 2026-12-09
+### Agregado
+- **Módulo nuevo: Bitácora de obra** (primera parte). Se elige en el selector de módulos del encabezado; la app recuerda el último módulo usado. Pestañas **Parte · Reporte · Obra**.
+- **Parte del día** por obra y fecha: pase de lista (todos cuentan como presentes hasta que palomeas a quien faltó), actividades, material que llega (material, cantidad, unidad, proveedor, con sugerencias de lo ya usado), visitas y notas.
+- **Fotos del día**: se guardan comprimidas en el teléfono (lado mayor 1600 px). Cada foto con descripción, tramo, eje, nivel o zona y detalle técnico (con recientes), **foto destacada** y orden con ↑ ↓. Sugerencia de tomarlas en 3:4 y aviso naranja si una es mucho más ancha o alta.
+- **Obra**: nombre, logo (subir, quitar, mostrar u ocultar), datos del membrete (responsable, propietario, ubicación, inicio, contratista, licencia) que pueden quedar vacíos y con un ojo para mostrar u ocultar cada uno, número de bitácora y catálogo de personal (dar de baja o reactivar). Varias obras; borrar una pide confirmación.
+- **Reporte PDF** estilo B · Franja: membrete que se repite en cada hoja, pie con obra, bitácora, periodo y "Hoja X de Y". Periodo día, semana o mes; hoja carta (inicio, horizontal), oficio, doble carta o A4, horizontal o vertical; fotos chicas, medianas o grandes; qué incluir. **Acomodo automático**: cada renglón de fotos con la misma altura y el ancho completo, sin recortes, verticales y horizontales juntas; la destacada va arriba del día, más grande y con su descripción al lado.
+- **Plantillas de reporte**: 2 de base (Completa, Solo fotos y avance) y las que guardes con nombre, para esta obra o todas; aviso "Con cambios" para actualizarla.
+- El **respaldo** (Resumen) ahora incluye obras, partes, plantillas y fotos; al importarlo se restauran.
+
+### Corregido
+- Al imprimir ya no sale una hoja en blanco al final por el espacio reservado de la barra de pestañas.
+
+ — 2026-12-09
 ### Corregido
 - **Hoja de hora (al tocar Entrada o Salida)**: la rueda de minutos ahora muestra todos los minutos, de 00 a 59, sin importar el paso. Antes seguía el paso de Ajustes › Horas (con 30 min solo salían 00 y 30). El paso sigue aplicando al arrastrar en el reloj y a la opción Ruedas de Capturar.
 - El botón "Ahora" de esa hoja pone el minuto exacto.
