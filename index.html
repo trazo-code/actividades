@@ -266,6 +266,10 @@ dialog{background:var(--lift);color:var(--bone);border:1px solid var(--ash);bord
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog textarea{height:200px;font-family:var(--mono);font-size:12px;padding:8px;margin-top:10px}
 /* encabezado: selector de módulo + perfil */
+/* logo de la app (C1): el margen y el renglón marcado siguen el color de acento */
+.logo{display:block;flex:none}.logo .lt{fill:var(--lift)}.logo .lp,.logo .la,.logo .lg{fill:none;stroke-width:4;stroke-linecap:round}
+.logo .lp{stroke:var(--bone)}.logo .la{stroke:var(--acc)}.logo .lg{stroke:var(--granite)}.logo .ld{fill:var(--acc)}.logo path.la:first-of-type{stroke-width:3;stroke-linecap:butt}
+.modbtn .logo{width:36px;height:36px}.ajhead .logo{width:52px;height:52px}
 .modbtn{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:44px}
 .modbtn .mt{display:block;font-family:var(--mono);font-size:11px;letter-spacing:-0.02em;text-transform:uppercase;color:var(--granite);line-height:1;margin-bottom:6px}
 .modbtn .mn{display:flex;align-items:center;gap:6px;font-size:16px;line-height:1;color:var(--bone)}
@@ -473,7 +477,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 <div class="app">
   <div class="top">
     <button class="modbtn" id="modBtn" type="button" aria-haspopup="dialog" aria-label="Cambiar de módulo. Módulo actual: Registro de actividades">
-      <span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span><span id="modName">Registro de actividades</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
+      <svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect class="lt" width="120" height="120" rx="26"/><rect class="lp" x="28" y="25" width="64" height="70" rx="6"/><path class="la" d="M41 27v66"/><path class="lp" d="M49 43h33M49 57h27"/><path class="la" d="M49 71h33"/><path class="lg" d="M49 85h19"/><circle class="ld" cx="34" cy="71" r="3.5"/></svg><span><span class="mt">Bitácora Actividades</span><span class="mn"><span class="dot" style="margin-right:2px"></span><span id="modName">Registro de actividades</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>
     </button>
     <button class="av" id="avBtn" type="button" aria-haspopup="dialog" aria-label="Crear perfil"></button>
   </div>
@@ -740,7 +744,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 <dialog id="infoSheet" class="sheet" aria-labelledby="infoH" tabindex="-1">
   <button class="link back" type="button" data-back aria-label="Regresar a Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Ajustes</button>
   <div class="sh"><h2 id="infoH">Información</h2><button class="link" type="button" data-close>Listo</button></div>
-  <div class="ajhead"><span class="appico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span><b>Bitácora Actividades</b><small class="m" id="infoVer" style="color:var(--acc)"></small></span></div>
+  <div class="ajhead"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect class="lt" width="120" height="120" rx="26"/><rect class="lp" x="28" y="25" width="64" height="70" rx="6"/><path class="la" d="M41 27v66"/><path class="lp" d="M49 43h33M49 57h27"/><path class="la" d="M49 71h33"/><path class="lg" d="M49 85h19"/><circle class="ld" cx="34" cy="71" r="3.5"/></svg><span><b>Bitácora Actividades</b><small class="m" id="infoVer" style="color:var(--acc)"></small></span></div>
   <div class="sec" style="margin-top:28px"><span class="n">01</span><span class="t">Créditos</span><i class="rule"></i></div>
   <dl class="cred">
     <div><dt>Idea, diseño y pruebas</dt><dd>Uriel</dd></div>
@@ -816,7 +820,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.13.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.14.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
