@@ -405,6 +405,45 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 @page{size:letter portrait;margin:0.6in 0.65in 0.7in;
   @bottom-left{content:"Bitácora Actividades · reporte mensual";font:9px 'Geist Mono',ui-monospace,monospace;color:#6f6865}
   @bottom-right{content:"Hoja " counter(page) " de " counter(pages);font:9px 'Geist Mono',ui-monospace,monospace;color:#6f6865}}
+/* 1.14.0 · hojas armadas, membrete configurable y planos */
+.ofoto .th .hb{position:absolute;right:4px;bottom:4px;background:var(--canvas);color:var(--bone);font-family:var(--mono);font-size:9px;padding:1px 4px;border-radius:2px;border:1px solid var(--ash)}
+.ofoto .th .sk{position:absolute;inset:0;border:2px solid var(--acc);border-radius:4px;display:none}
+.ofoto.sel .th .sk{display:block}.ofoto .th .sn{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--canvas);font-size:11px;display:none;align-items:center;justify-content:center}
+.ofoto.sel .th .sn{display:flex}
+.selbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:456px;margin:0 auto;background:var(--lift);border:1px solid var(--ash);border-radius:10px;padding:8px 8px 8px 14px;display:flex;gap:6px;align-items:center;z-index:20}
+.selbar span{flex:1;font-size:13px;line-height:1.2}.selbar .btn{height:38px;padding:0 10px;font-size:13px;white-space:nowrap}.selbar .btn.pri{background:var(--acc);color:var(--canvas);border-color:var(--acc)}
+.selbar .ic{width:38px;height:38px}
+.hoja{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--lift);cursor:pointer}
+.hoja .k{font-family:var(--mono);font-size:11px;color:var(--stone)}.hoja b{font-weight:400;font-size:14px;display:block;overflow-wrap:anywhere}.hoja small{display:block;font-size:12px;color:var(--stone);margin-top:2px}
+.hoja .pt{font-family:var(--mono);font-size:9px;text-transform:uppercase;border:1px solid var(--ash);color:var(--bone);padding:2px 5px;border-radius:2px;white-space:nowrap}
+.hoja small.w{color:var(--warn)}
+.hfotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.hfotos button{position:relative;aspect-ratio:3/4;padding:0;border:1px solid var(--ash);border-radius:4px;overflow:hidden;background:var(--lift);cursor:pointer}
+.hfotos img{width:100%;height:100%;object-fit:cover;display:block;opacity:.45}.hfotos button[aria-pressed=true] img{opacity:1}
+.hfotos button[aria-pressed=true]{border:2px solid var(--acc)}
+.hfotos .sn{position:absolute;top:4px;left:4px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:var(--canvas);font-size:10px;display:flex;align-items:center;justify-content:center}
+.hfotos .ot{position:absolute;bottom:3px;right:3px;font-family:var(--mono);font-size:8px;background:var(--canvas);color:var(--stone);padding:1px 3px;border-radius:2px}
+.plcard{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--lift)}
+.plcard .pi{width:56px;height:56px;border:1px solid var(--ash);border-radius:3px;background:var(--lift);position:relative;overflow:hidden}
+.plcard .pi img{width:100%;height:100%;object-fit:contain;display:block}.plcard b{font-weight:400;font-size:14px;display:block}.plcard small{font-size:12px;color:var(--stone)}
+.plcard .acts{display:flex;gap:12px}
+.mprev{background:var(--p-paper);border-radius:3px;padding:10px}.mprev svg{display:block;width:100%;height:auto}
+.mcols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mcols button{border:1px solid var(--ash);border-radius:4px;background:transparent;padding:8px;display:flex;flex-wrap:wrap;gap:4px;cursor:pointer;text-align:left}
+.mcols button[aria-pressed=true]{border-color:var(--acc)}
+.mcols i{width:18px;height:18px;border-radius:3px;border:1px solid var(--ash)}.mcols span{width:100%;font-size:12px;color:var(--bone)}.mcols em{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--acc);width:100%}
+.crow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ash)}
+.crow input[type=color]{width:40px;height:34px;border:1px solid var(--ash);border-radius:4px;padding:0;background:none;cursor:pointer}
+.crow b{font-weight:400;font-size:14px;display:block}.crow small{display:block;font-size:12px;color:var(--warn)}.crow .hx{font-family:var(--mono);font-size:12px;color:var(--stone)}
+.elrow{display:grid;grid-template-columns:1fr 1fr auto;grid-template-areas:'t t s' 'a b b';gap:6px 8px;padding:10px 0;border-bottom:1px dashed var(--ash);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer}
+.elrow .et{grid-area:t}.elrow .et b{font-weight:400;font-size:14px;display:block;color:var(--bone)}.elrow .et small{font-size:12px;color:var(--stone)}.elrow .tg{grid-area:s;align-self:start}
+.elrow figure{margin:0;display:flex;flex-direction:column;gap:3px;align-items:center}.elrow figure svg{width:100%;height:auto;background:var(--p-paper);border-radius:2px}
+.elrow figure figcaption{font-family:var(--mono);font-size:9px;color:var(--stone)}.elrow figure.off svg{opacity:.7}
+.elrow .lado{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--stone)}
+dialog.sheet.full{height:calc(100dvh - 16px)}
+.mcan{position:relative;background:var(--p-paper);border-radius:3px;touch-action:none;user-select:none;-webkit-user-select:none;max-height:56dvh;display:flex;justify-content:center}
+.mcan img{display:block;max-width:100%;max-height:56dvh;pointer-events:none}
+.mcan svg{position:absolute;pointer-events:none}
 @media print{
   :root,:root[data-modo]{--canvas:var(--p-paper);color-scheme:light}
   html,body{background:var(--p-paper)!important;color:var(--p-ink)!important}
@@ -444,6 +483,30 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   .rp-tab .tot .r{color:var(--p-acc)}
   .rp-gen{margin-top:14px;font-family:var(--mono);font-size:9px;color:var(--p-ink3)}
   /* reporte de Bitácora de obra (1.12.0): estilo B · Franja */
+  /* 1.14.0 · membrete Tabla, pie dentro de la hoja, plano y marcas */
+  #rep{--mb:#ffffff;--mbt:#111111;--mf:#ffffff;--mft:#111111;--ml:#111111}
+  .otb{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;border:1.2px solid var(--ml)}
+  .otb.izq{grid-template-columns:150px 132px minmax(0,1fr)}
+  .otb>div+div{border-left:1.2px solid var(--ml)}
+  .otb.sinl,.otb.sinl>div+div{border-color:transparent}
+  .otb .bl{background:var(--mb);color:var(--mbt);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;min-height:62px}
+  .otb .bl b{font-size:13px;font-weight:500;line-height:1.1;letter-spacing:.02em}.otb .bl span{font-family:var(--mono);font-size:7px;opacity:.8;text-transform:uppercase}
+  .otb .ce{padding:6px 10px;min-width:0}.otb .pn{font-size:16px;font-weight:500;line-height:1.15;margin-bottom:3px;color:var(--ml)}
+  .otb table{border-collapse:collapse;font-size:8.5px}.otb td{padding:1px 10px 1px 0;vertical-align:top;color:var(--p-ink)}.otb td:first-child{font-family:var(--mono);font-size:7px;color:var(--p-ink3);text-transform:uppercase;white-space:nowrap}
+  .otb .rt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center}
+  .otb .rt img{max-height:34px;max-width:120px;display:block}.otb .rt .rl{font-family:var(--mono);font-size:6.5px;color:var(--p-ink3);text-transform:uppercase}.otb .rt .rn{font-size:8.5px;font-weight:500}
+  .otf{display:flex;justify-content:space-between;gap:10px;background:var(--mf);color:var(--mft);font-size:9px;font-weight:500;padding:3px 9px;margin-top:4px;text-transform:uppercase;letter-spacing:.03em;border:1.2px solid var(--ml)}
+  .otf.sin{background:none;color:var(--p-ink);border:0;border-bottom:1px solid var(--p-rule);padding:3px 0}
+  .otc{font-size:8.5px;color:var(--p-ink2);border:1px solid var(--p-rule);border-top:0;padding:3px 9px;line-height:1.4}
+  .opie{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:7.5px;color:var(--p-ink3);text-transform:uppercase;border-top:1px solid var(--p-rule);padding-top:4px;margin-top:6px;flex:none}
+  .opie img{max-height:16px;max-width:60px;display:block}
+  .ocu{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+  .obody{flex:1 1 0;min-height:0;display:flex;gap:12px;margin-top:8px}
+  .oplano{flex:none;position:relative;align-self:flex-start}.oplano img{display:block;width:100%;height:auto}
+  .omk{position:absolute;inset:0;width:100%;height:100%}
+  .ocap{font-size:8.5px;line-height:1.3;margin-bottom:3px}.ocap b{font-weight:500;display:block}.ocap span{font-family:var(--mono);font-size:7px;color:var(--p-ink3);text-transform:uppercase}
+  .ofig .fw{position:relative}
+
   #rep .obt{width:100%;border-collapse:collapse}#rep .obt>thead>tr>td,#rep .obt>tbody>tr>td{padding:0}
   .obm{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--p-ink);color:#ffffff;padding:10px 14px;border-radius:2px}
   .obm .lg{background:#ffffff;border-radius:2px;padding:3px;display:flex;align-items:center;justify-content:center;height:40px;max-width:110px}.obm .lg img{max-height:34px;max-width:104px;display:block}
@@ -604,11 +667,14 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
     <div class="sec"><span class="n">04</span><span class="t">Visitas y notas</span><i class="rule"></i></div>
     <div class="field"><label class="m" for="oVis">Visitas</label><textarea id="oVis" rows="2" placeholder="Ej. Supervisión, propietario"></textarea></div>
     <div class="field"><label class="m" for="oNotas">Notas del día</label><textarea id="oNotas" rows="3" placeholder="Pendientes, incidentes, acuerdos…"></textarea></div>
-    <div class="sec"><span class="n">05</span><span class="t">Fotos</span><i class="rule"></i><span class="m" id="oFotosN"></span></div>
+    <div class="sec"><span class="n">05</span><span class="t">Fotos</span><i class="rule"></i><span class="m" id="oFotosN"></span><button class="link" type="button" id="oSelBtn" hidden>Seleccionar</button></div>
     <p class="note" style="margin:-4px 0 12px">Sugerencia: toma tus fotos en 3:4, la proporción normal de la cámara. Así entran completas en el reporte, de pie o acostadas.</p>
     <div id="oFotos"></div>
     <label class="primary obfile" for="oFotoIn">+ Agregar fotos<input type="file" id="oFotoIn" accept="image/*" multiple hidden></label>
     <div class="msg m" id="oFotoMsg" role="status"></div>
+    <div class="sec"><span class="n">06</span><span class="t">Hojas del reporte</span><i class="rule"></i><span class="m" id="oHojasN"></span></div>
+    <p class="note" style="margin:-4px 0 10px">Opcional. Toca <b>Seleccionar</b> en Fotos para juntar varias en una hoja. Las fotos que no estén en una hoja se acomodan solas.</p>
+    <div id="oHojas"></div>
     </div>
   </section>
 
@@ -627,10 +693,16 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
     <div class="sec"><span class="n">04</span><span class="t">Contenido</span><i class="rule"></i></div>
     <span class="m lbl">Fotos por hoja</span>
     <div class="opt" id="rTam" role="group" aria-label="Fotos por hoja" style="--n:4;margin-top:0"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button></div>
-    <p class="note" style="margin-top:6px">Cada hoja se llena completa; verticales y horizontales se acomodan solas, sin recortes.</p>
+    <p class="note" style="margin-top:6px">Cada hoja se llena completa; verticales y horizontales se acomodan solas, sin recortes. Las hojas armadas llevan sus propias fotos.</p>
+    <span class="m lbl" style="margin-top:14px">Fotos sin hoja</span>
+    <div class="opt" id="rSeg" role="group" aria-label="Acomodo automático" style="--n:2;margin-top:0"><button type="button" data-v="dia">Por día</button><button type="button" data-v="seg">Seguidas</button></div>
+    <p class="note" style="margin-top:6px">"Seguidas" junta fotos de varios días para no dejar hojas a medias.</p>
+
     <div id="rInc" style="margin-top:14px"></div>
+    <div class="sec"><span class="n">05</span><span class="t">Hojas</span><i class="rule"></i><span class="m" id="rHojasN"></span></div>
+    <div id="rHojas"></div>
     <button class="primary" type="button" id="rPdf" style="margin-top:22px">Guardar PDF</button>
-    <p class="note">Sale con membrete estilo Franja en cada hoja. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
+    <p class="note">El membrete (estilo, color y elementos) se cambia en Obra. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
     <div class="msg m" id="rMsg" role="status"></div>
   </section>
 
@@ -644,9 +716,15 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
     <div id="oDatos"></div>
     <div class="field" style="margin-top:16px"><label class="m" for="oNum">Número de bitácora</label><input type="text" id="oNum" inputmode="numeric" autocomplete="off" style="width:120px"></div>
     <p class="note" style="margin-top:-8px">Lo vacío no aparece. El ojo decide qué sale impreso; lo oculto se guarda pero no se imprime.</p>
-    <div class="sec"><span class="n">02</span><span class="t">Personal</span><i class="rule"></i><button class="link" type="button" id="oCatAdd">+ Persona</button></div>
+    <div class="ob2" style="margin-top:14px"><button class="ghost" type="button" id="oMembCfg">Estilo, color y elementos</button></div>
+    <p class="note" id="oMembRes" style="margin-top:6px"></p>
+
+        <div class="sec"><span class="n">02</span><span class="t">Planos</span><i class="rule"></i><label class="link" for="oPlanoIn" style="cursor:pointer">+ Plano<input type="file" id="oPlanoIn" accept="image/*" hidden></label></div>
+    <p class="note" style="margin:-4px 0 10px">Opcional. Sube una imagen del plano (foto o captura). Lo usas solo en las hojas que quieras y marcas el área ahí.</p>
+    <div id="oPlanos"></div>
+    <div class="sec"><span class="n">03</span><span class="t">Personal</span><i class="rule"></i><button class="link" type="button" id="oCatAdd">+ Persona</button></div>
     <div id="oCat"></div>
-    <div class="sec"><span class="n">03</span><span class="t">Obras</span><i class="rule"></i></div>
+    <div class="sec"><span class="n">04</span><span class="t">Obras</span><i class="rule"></i></div>
     <div class="ob2"><button class="ghost" type="button" data-obnueva>+ Nueva obra</button><button class="ghost warnb" type="button" id="oBorrar">Borrar esta obra</button></div>
     <p class="note">El respaldo (en Registro de actividades › Resumen) incluye tus obras y sus fotos.</p>
     </div>
@@ -793,6 +871,46 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
   <button class="ghost warnb" type="button" id="fotoBorrar">Quitar foto</button>
 </dialog>
 
+<div class="selbar" id="selBar" hidden><span id="selN">0 seleccionadas</span><button class="btn" type="button" id="selCompleta">Hoja completa</button><button class="btn pri" type="button" id="selMisma">Misma hoja</button><button class="ic" type="button" id="selCancel" aria-label="Cancelar selección"></button></div>
+
+<dialog id="membSheet" class="sheet" aria-labelledby="membH" tabindex="-1">
+  <div class="sh"><h2 id="membH">Membrete</h2><button class="link" type="button" data-close>Listo</button></div>
+  <div class="mprev" id="mPrev"></div>
+  <div class="sec" style="margin-top:22px"><span class="n">01</span><span class="t">Estilo</span><i class="rule"></i></div>
+  <div class="opt" id="mEstilo" role="group" aria-label="Estilo del membrete" style="--n:2"><button type="button" data-v="tabla">Tabla</button><button type="button" data-v="franja">Franja</button></div>
+  <div class="sec"><span class="n">02</span><span class="t">Color</span><i class="rule"></i></div>
+  <div class="mcols" id="mColores"></div>
+  <div id="mPropio" hidden>
+    <div id="mPropioRows"></div>
+    <div class="ob2" style="margin-top:10px"><button class="ghost" type="button" id="mDelLogo">Tomar del logo</button><button class="ghost" type="button" id="mBN">Volver a blanco y negro</button></div>
+  </div>
+  <div class="sec"><span class="n">03</span><span class="t">Elementos</span><i class="rule"></i></div>
+  <p class="note" style="margin:-6px 0 6px">Cada opción muestra el membrete prendido y apagado; lo marcado con el acento es lo que se agrega.</p>
+  <div id="mEls"></div>
+</dialog>
+
+<dialog id="hojaSheet" class="sheet" aria-labelledby="hojaH" tabindex="-1">
+  <div class="sh"><h2 id="hojaH">Hoja</h2><button class="link" type="button" data-close>Listo</button></div>
+  <div class="field"><label class="m" for="hTit">Título (opcional)</label><input type="text" id="hTit" placeholder="Lo que se hizo en esta hoja" autocomplete="off"></div>
+  <div class="field"><label class="m" for="hPart">Partida (opcional)</label><input type="text" id="hPart" list="hPartList" placeholder="Ej. Cimentación" autocomplete="off"><datalist id="hPartList"></datalist></div>
+  <div class="field"><label class="m" for="hConc">Concepto o especificación (opcional)</label><textarea id="hConc" rows="2"></textarea></div>
+  <span class="m lbl">Fotos de la hoja · toca para elegir y ordenar</span>
+  <div class="hfotos" id="hFotos"></div>
+  <div class="sec" style="margin-top:26px"><span class="n">··</span><span class="t">Plano (opcional)</span><i class="rule"></i></div>
+  <div id="hPlano"></div>
+  <button class="ghost warnb" type="button" id="hBorrar" style="margin-top:22px">Deshacer esta hoja</button>
+  <p class="note">Al deshacerla, sus fotos vuelven a acomodarse solas.</p>
+</dialog>
+
+<dialog id="marcaSheet" class="sheet full" aria-labelledby="marcaH" tabindex="-1">
+  <div class="sh"><h2 id="marcaH">Marcar área</h2><button class="link" type="button" data-close>Listo</button></div>
+  <div class="mcan" id="mCan"><img id="mImg" alt=""><svg id="mSvg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg></div>
+  <div class="opt" id="mTipo" role="group" aria-label="Tipo de marca" style="--n:2"><button type="button" data-v="c">Contorno punteado</button><button type="button" data-v="r">Relleno</button></div>
+  <div class="chips" id="mColor" style="margin-top:10px"></div>
+  <div class="ob2" style="margin-top:10px"><button class="ghost" type="button" id="mDeshacer">Deshacer</button><button class="ghost" type="button" id="mLimpiar">Quitar todas</button></div>
+  <p class="note">Arrastra con un dedo sobre el plano para dibujar un rectángulo. Puedes hacer varios. El plano original no cambia.</p>
+</dialog>
+
 <dialog id="plantSheet" class="sheet" aria-labelledby="plantH" tabindex="-1">
   <div class="sh"><h2 id="plantH">Guardar plantilla</h2><button class="link" type="button" data-close>Cancelar</button></div>
   <div class="field"><label class="m" for="plantNom">Nombre</label><input type="text" id="plantNom" placeholder="Ej. Avance mensual" autocomplete="off"></div>
@@ -820,7 +938,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.14.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.15.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1572,7 +1690,7 @@ function setModulo(m){
   $$('#modSheet [data-mod]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.mod===m)));
   if(ob)setOView(oView);else setView('cap');
 }
-function setOView(v){oView=v;['oparte','orep','oobra'].forEach(k=>$('#s-'+k).hidden=(k!==v));$$('#navObra button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.oview===v)));window.scrollTo({top:0});renderObra()}
+function setOView(v){oView=v;if(typeof sel!=='undefined'&&sel){sel=null;$('#selBar').hidden=true}['oparte','orep','oobra'].forEach(k=>$('#s-'+k).hidden=(k!==v));$$('#navObra button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.oview===v)));window.scrollTo({top:0});renderObra()}
 $$('#navObra button').forEach(b=>b.addEventListener('click',()=>setOView(b.dataset.oview)));
 $$('#modSheet [data-mod]').forEach(b=>b.addEventListener('click',()=>{$('#modSheet').close();setModulo(b.dataset.mod)}));
 
@@ -1603,7 +1721,7 @@ const activos=o=>o.personal.filter(x=>x.activo!==false);
 // Si nunca se tocó la lista del día, todos los del catálogo cuentan como presentes.
 const presentes=(o,p)=>p&&Array.isArray(p.presentes)?p.presentes:activos(o).map(x=>x.id);
 $('#oFecha').value=todayKey;
-$('#oFecha').addEventListener('input',()=>renderParte());
+$('#oFecha').addEventListener('input',()=>{if(sel)setSel(null);else renderParte()});
 function renderParte(){
   const o=obra();$('#oVacia').hidden=!!o;$('#oParteBody').hidden=!o;if(!o)return;
   const k=g('oFecha')||todayKey,p=parte(o,k,false),pres=presentes(o,p);
@@ -1629,7 +1747,7 @@ function renderParte(){
   if(document.activeElement!==$('#oVis'))$('#oVis').value=p?p.visitas:'';
   if(document.activeElement!==$('#oNotas'))$('#oNotas').value=p?p.notas:'';
   // 05 fotos
-  renderFotos(o,k,p);
+  renderFotos(o,k,p);renderHojas(o,k,p);
 }
 function addAct(){const v=$('#oActIn').value.trim();if(!v)return;const o=obra(),p=parte(o,g('oFecha')||todayKey,true);p.actividades.push(v);$('#oActIn').value='';tocarParte(p);renderParte()}
 $('#oActAdd').addEventListener('click',addAct);$('#oActIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addAct()}});
@@ -1658,14 +1776,18 @@ const ratioAviso=f=>{const r=f.w/f.h;return r>1.45?'Más ancha que 4:3: en el re
 const ubic=f=>[f.tramo&&'Tramo '+f.tramo,f.eje&&'Eje '+f.eje,f.nivel].filter(Boolean).join(' · ');
 async function renderFotos(o,k,p){
   const F=$('#oFotos');F.innerHTML='';const fs=p?p.fotos:[];$('#oFotosN').textContent=fs.length?fs.length+(fs.length===1?' foto':' fotos'):'';
+  $('#oSelBtn').hidden=fs.length<1;$('#oSelBtn').textContent=sel?'Listo':'Seleccionar';
   if(!fs.length){F.append(el('div','empty','Aún no hay fotos de este día.'));return}
   for(let i=0;i<fs.length;i++){const f=fs[i];
-    const r=el('div','ofoto'),th=el('button','th');th.type='button';th.setAttribute('aria-label','Editar foto '+(i+1));const im=el('img');im.alt='';im.loading='lazy';th.append(im);if(f.dest)th.append(el('i',null,'Destacada'));
+    const si=sel?sel.indexOf(f.id):-1,r=el('div','ofoto'+(si>=0?' sel':'')),th=el('button','th');th.type='button';th.setAttribute('aria-label',(sel?'Seleccionar':'Editar')+' foto '+(i+1));if(sel)th.setAttribute('aria-pressed',String(si>=0));
+    const im=el('img');im.alt='';im.loading='lazy';th.append(im);if(f.dest)th.append(el('i',null,'Destacada'));
+    const hd=hojaDeFoto(p,f.id);th.append(el('span','hb',hd?'H'+hd.n:'auto'),el('span','sk'),el('span','sn',si>=0?String(si+1):''));
     fotoURL(f.id).then(u=>{im.src=u});
     const tx=el('div','tx');tx.append(el('b',f.desc?null:'vac',`${pad(i+1)} · ${f.desc||'Sin descripción'}`));const u=ubic(f);if(u)tx.append(el('small',null,u));const av=ratioAviso(f);if(av)tx.append(el('small','aviso','⚠ '+av));
     const mv=el('div','mv');[['↑',-1,'Subir'],['↓',1,'Bajar']].forEach(([t,d,l])=>{const b=el('button','ic',t);b.type='button';b.setAttribute('aria-label',l+' foto '+(i+1));b.disabled=(i+d<0||i+d>=fs.length);
       b.addEventListener('click',()=>{const j=i+d;[fs[i],fs[j]]=[fs[j],fs[i]];tocarParte(p);renderFotos(o,k,p)});mv.append(b)});
-    th.addEventListener('click',()=>abrirFoto(p,f));tx.addEventListener('click',()=>abrirFoto(p,f));
+    const tocar=()=>{if(sel){const j=sel.indexOf(f.id);if(j>=0)sel.splice(j,1);else sel.push(f.id);setSel(sel)}else abrirFoto(p,f)};
+    th.addEventListener('click',tocar);tx.addEventListener('click',tocar);
     r.append(th,tx,mv);F.append(r)}
 }
 $('#oFotoIn').addEventListener('change',async e=>{
@@ -1694,6 +1816,7 @@ $('#fotoBorrar').addEventListener('click',async()=>{if(!fotoAct)return;
 
 /* ---------- obra: membrete y personal ---------- */
 function renderObraCfg(){
+  {const o=obra();if(o){renderPlanos();$('#oMembRes').textContent='Ahora: '+resumenMemb(o)+'.'}}
   const o=obra();$('#oObraBody').hidden=!o;if(!o)return;
   if(document.activeElement!==$('#oNom'))$('#oNom').value=o.nombre;
   if(document.activeElement!==$('#oNum'))$('#oNum').value=o.numero||'';
@@ -1722,7 +1845,7 @@ $('#oBorrar').addEventListener('click',async()=>{const o=obra();if(!o)return;
   if(!borrArm){borrArm=true;$('#oBorrar').textContent='Toca otra vez: se borran sus partes y fotos';setTimeout(()=>{borrArm=false;$('#oBorrar').textContent='Borrar esta obra'},4000);return}
   borrArm=false;$('#oBorrar').textContent='Borrar esta obra';
   Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).forEach(k=>{OB.partes[k].fotos.forEach(f=>{fotoQuitarURL(f.id);IDB.del(f.id).catch(()=>{})});delete OB.partes[k]});
-  if(o.logo)IDB.del(o.logo).catch(()=>{});OB.obras=OB.obras.filter(x=>x.id!==o.id);OB.actual=OB.obras[0]?OB.obras[0].id:null;obSave();toast('Obra borrada');renderObra()});
+  if(o.logo)IDB.del(o.logo).catch(()=>{});(o.planos||[]).forEach(p=>IDB.del(p.img).catch(()=>{}));OB.obras=OB.obras.filter(x=>x.id!==o.id);OB.actual=OB.obras[0]?OB.obras[0].id:null;obSave();toast('Obra borrada');renderObra()});
 
 /* ---------- reporte: opciones y plantillas ---------- */
 const plantillas=()=>{const o=obra();return PBASE.concat(OB.plantillas.filter(p=>!p.obra||(o&&p.obra===o.id)))};
@@ -1738,6 +1861,7 @@ function rangoTxt(){const [a,z]=rango(),A=dateOf(a),Z=dateOf(z),M=s=>s[0].toUppe
   if(a===z)return `${A.getDate()} ${MESES[A.getMonth()].slice(0,3)} ${A.getFullYear()}`;
   return `${A.getDate()} ${MESES[A.getMonth()].slice(0,3)} – ${Z.getDate()} ${MESES[Z.getMonth()].slice(0,3)} ${Z.getFullYear()}`}
 function renderRep(){
+  if(!OB.rep.seg)OB.rep.seg='dia';$$('#rSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===OB.rep.seg)));setTimeout(renderHojasRep,0);
   const R=OB.rep;
   [['rPer','per'],['rHoja','hoja'],['rOri','ori'],['rTam','tam']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===R[k]))));
   $('#rRango').textContent=rangoTxt();
@@ -1757,6 +1881,8 @@ function renderRep(){
 }
 [['rPer','per'],['rHoja','hoja'],['rOri','ori'],['rTam','tam']].forEach(([id,k])=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;OB.rep[k]=b.dataset.v;obSave();renderRep()}));
 $('#rFecha').addEventListener('input',renderRep);
+$('#rSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;OB.rep.seg=b.dataset.v;obSave();renderRep()});
+$('#oSelBtn').addEventListener('click',()=>setSel(sel?null:[]));
 let plantEd=null,plantAlc='todas';
 function abrirPlant(p){plantEd=p||null;$('#plantH').textContent=p?'Editar plantilla':'Guardar plantilla';$('#plantNom').value=p?p.nombre:'';plantAlc=p&&p.obra?'obra':'todas';
   $$('#plantAlc button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===plantAlc)));$('#plantBorrarBox').hidden=!p;$('#plantOk').textContent=p?'Guardar cambios':'Guardar plantilla';
@@ -1775,12 +1901,11 @@ $('#plantBorrar').addEventListener('click',()=>{if(!plantEd)return;if(!plantArm)
 
 /* ---------- reporte PDF: membrete Franja y acomodo automático de fotos ---------- */
 const HOJAS={carta:[8.5,11],oficio:[8.5,13.4],doble:[11,17],a4:[8.27,11.69]};
-const MARG={t:0.45,b:0.55,l:0.5,r:0.5}; // pulgadas
-// Fotos por hoja (1.13.0): cada hoja lleva N fotos y se llena completa.
-// Se prueban todas las formas de partir las N fotos en renglones (respetando el orden) y se elige la que deja las fotos más grandes
-// sin recortes; la impresión estira los renglones para ocupar todo el alto (flex), así no quedan espacios en blanco.
+const MARG={t:0.45,b:0.4,l:0.5,r:0.5}; // pulgadas
+// Fotos por hoja: cada hoja se llena sin recortes. Se prueban todas las formas de partir las fotos en renglones
+// (respetando el orden) y se elige la que deja las fotos más grandes.
 function acomodo(fs,W,Hav,gap,cap){
-  const n=fs.length;let mejor=null;
+  const n=fs.length;let mejor=null;if(!n)return{rows:[],hs:[],k:1,area:0};
   for(let m=0;m<(1<<(n-1));m++){
     const rows=[[fs[0]]];for(let i=1;i<n;i++){if(m&(1<<(i-1)))rows.push([fs[i]]);else rows[rows.length-1].push(fs[i])}
     if(rows.some(r=>r.length>1&&r.some(f=>f.dest)))continue;
@@ -1793,57 +1918,114 @@ function acomodo(fs,W,Hav,gap,cap){
 }
 const Hx=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const porHoja=R=>({s:6,m:4,l:3}[R.tam]||parseInt(R.tam,10)||4);
-async function buildObraRep(){
-  const o=obra();if(!o)return 0;const R=OB.rep,[a,z]=rango();
+const fechaTxt=k=>{const d=dateOf(k);return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`};
+const fechaCorta=k=>{const d=dateOf(k);return `${d.getDate()} ${MESES[d.getMonth()].slice(0,3)}`};
+// Arma la lista de hojas del reporte (la usan la vista de hojas y el PDF).
+function planear(o,R){
+  const [a,z]=rango(),N=porHoja(R),seg=R.seg==='seg';
   const dias=Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).map(k=>k.slice(o.id.length+1)).filter(k=>k>=a&&k<=z).sort();
-  const [pw,ph]=HOJAS[R.hoja]||HOJAS.carta,[W_in,H_in]=R.ori==='h'?[ph,pw]:[pw,ph];
-  const Hh=+(H_in-MARG.t-MARG.b-0.1).toFixed(3); // alto útil de cada hoja, en pulgadas
-  const W=Math.floor((W_in-MARG.l-MARG.r)*96)-4,gap=10,N=porHoja(R);
-  const per=rangoTxt();let n=0;
-  const vis=CAMPOS.filter(([k])=>o.ver[k]!==false&&(o.datos[k]||'').trim());
-  const logo=(R.inc.memb&&o.logo&&o.verLogo!==false)?await fotoURL(o.logo):'';
-  const memb=R.inc.memb?`<div class="obm">${logo?`<span class="lg"><img src="${logo}" alt=""></span>`:'<span></span>'}<div><span class="ol">Bitácora de obra</span><span class="on">${Hx(o.nombre)}</span></div><div class="od">${vis.map(([k,l])=>`<div><span class="ol">${l}</span><span class="ov">${Hx(o.datos[k])}</span></div>`).join('')}</div><div class="onum">${o.numero?`<span class="ol">Bitácora</span><b>${Hx(o.numero)}</b>`:''}<span class="ol" style="color:#d8d4d1">${Hx(per)}</span></div></div><div class="obline"></div>`:'';
-  const MEMB_PX=R.inc.memb?(vis.length>2?78:66):0;
-  const hojas=[];let flujo='';
-  const cerrarFlujo=()=>{if(flujo){hojas.push(`<section class="ohoja flow">${memb}${flujo}</section>`);flujo=''}};
-  for(const k of dias){const p=OB.partes[pKey(o,k)],d=dateOf(k);
+  const pags=[];let cola=[];
+  const vaciarCola=(todo)=>{while(cola.length>=N||(todo&&cola.length)){const g=cola.splice(0,N),ds=[...new Set(g.map(x=>x.dia))];pags.push({tipo:'auto',dias:ds,fotos:g.map(x=>x.f),cont:false,extras:null})}};
+  for(const k of dias){const p=OB.partes[pKey(o,k)];
     const pres=activos(o).filter(x=>presentes(o,p).includes(x.id));
-    const fotos=R.inc.fotos?p.fotos:[],acts=R.inc.act?p.actividades:[],lleg=R.inc.mat?p.llegadas:[];
-    const vist=R.inc.vis?p.visitas.trim():'',nota=R.inc.notas?p.notas.trim():'';
-    if(!fotos.length&&!acts.length&&!lleg.length&&!vist&&!nota&&!(R.inc.pers&&pres.length))continue;n++;
-    const meta=[R.inc.pers&&pres.length?`Cuadrilla ${pres.length}`:'',vist?'Visita: '+vist.split('\n')[0]:''].filter(Boolean).join(' · ');
-    const fecha=`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
-    let ex='',lin=0;const add=(t,h)=>{ex+=`<div class="obx"><b>${t}</b>${h}</div>`;lin+=Math.ceil(h.replace(/<[^>]+>/g,'').length/170)};
-    if(acts.length)add('Actividades',acts.map(Hx).join(' · '));
-    if(R.inc.pers&&pres.length)add('Personal',pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(x.oficio)+')':'')).join(', '));
-    if(lleg.length)add('Material',lleg.map(l=>`${Hx(l.material)} +${Hx(l.cantidad)} ${Hx(l.unidad)}${l.proveedor?' · '+Hx(l.proveedor):''}`).join('; '));
-    if(vist&&vist.includes('\n'))add('Visitas',Hx(vist).replace(/\n/g,' · '));
-    if(nota){add('Notas',Hx(nota).replace(/\n/g,'<br>'));lin+=(nota.match(/\n/g)||[]).length}
-    const cab=c=>`<div class="obd"><b>${fecha}${c?' · continúa':''}</b><span>${Hx(meta)}</span></div>`;
-    if(!fotos.length){flujo+=cab(false)+ex;continue}
-    cerrarFlujo();
-    const urls=await Promise.all(fotos.map(f=>fotoURL(f.id)));const idx=new Map(fotos.map((f,i)=>[f.id,i]));
-    // la destacada abre las fotos del día
-    const orden=fotos.filter(f=>f.dest).concat(fotos.filter(f=>!f.dest));
-    for(let c=0;c<orden.length;c+=N){
-      const grupo=orden.slice(c,c+N),extras=c===0?ex:'';
-      const Hav=Hh*96-MEMB_PX-40-(c===0?lin*15+ex.split('class="obx"').length*8:0)-6;
-      const hayUb=grupo.some(f=>ubic(f)||f.detalle),cap=hayUb?30:18;
-      const L=acomodo(grupo.map(f=>({f,w:f.w||4,h:f.h||3,dest:f.dest})),W,Hav,gap,cap);
-      const capt=f=>`<div class="oc"><span class="n">${pad(idx.get(f.id)+1)}</span><span>${Hx(f.desc||'')}${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</span></div>`;
-      const filas=L.rows.map((r,j)=>{const h=L.hs[j];
-        if(r[0].dest&&r.length===1){const f=r[0].f,wd=h*(r[0].w/r[0].h);
-          return `<div class="orow"><div class="ofig" style="width:${(wd/W*100).toFixed(2)}%"><div class="im"><img src="${urls[idx.get(f.id)]}" style="aspect-ratio:${r[0].w}/${r[0].h}" alt=""></div></div><div class="odest"><span class="tg2">Destacada</span><span class="n">${pad(idx.get(f.id)+1)}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</div></div>`}
-        return `<div class="orow" style="gap:${(gap/W*100).toFixed(2)}%">`+r.map(x=>`<div class="ofig" style="width:${(h*x.w/x.h/W*100).toFixed(2)}%"><div class="im"><img src="${urls[idx.get(x.f.id)]}" style="aspect-ratio:${x.w}/${x.h}" alt=""></div>${capt(x.f)}</div>`).join('')+'</div>'}).join('');
-      hojas.push(`<section class="ohoja" style="height:${Hh}in">${memb}${cab(c>0)}${extras}<div class="ofotos">${filas}</div></section>`);
-    }
+    const acts=R.inc.act?p.actividades:[],lleg=R.inc.mat?p.llegadas:[],vist=R.inc.vis?p.visitas.trim():'',nota=R.inc.notas?p.notas.trim():'';
+    const ex=[];
+    if(acts.length)ex.push(['Actividades',acts.map(Hx).join(' · ')]);
+    if(R.inc.pers&&pres.length)ex.push(['Personal',pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(x.oficio)+')':'')).join(', ')]);
+    if(lleg.length)ex.push(['Material',lleg.map(l=>`${Hx(l.material)} +${Hx(l.cantidad)} ${Hx(l.unidad)}${l.proveedor?' · '+Hx(l.proveedor):''}`).join('; ')]);
+    if(vist)ex.push(['Visitas',Hx(vist).replace(/\n/g,' · ')]);
+    if(nota)ex.push(['Notas',Hx(nota).replace(/\n/g,'<br>')]);
+    const meta=R.inc.pers&&pres.length?`Cuadrilla ${pres.length}`:'';
+    const fotos=R.inc.fotos?p.fotos:[],enH=new Set();
+    const arm=[];if(R.inc.fotos)hojasDe(p).forEach(h=>{const fs=h.fotos.map(id=>fotos.find(f=>f.id===id)).filter(Boolean);fs.forEach(f=>enH.add(f.id));if(fs.length||h.plano)arm.push({tipo:'armada',dias:[k],h,fotos:fs,meta})});
+    const resto=fotos.filter(f=>!enH.has(f.id)),orden=resto.filter(f=>f.dest).concat(resto.filter(f=>!f.dest));
+    const primeras=[];
+    arm.forEach(x=>primeras.push(x));
+    if(!seg){for(let c=0;c<orden.length;c+=N)primeras.push({tipo:'auto',dias:[k],fotos:orden.slice(c,c+N),cont:c>0,meta})}
+    if(primeras.length){primeras[0].extras=ex;pags.push(...primeras)}
+    else if(ex.length)pags.push({tipo:'texto',dias:[k],extras:ex,meta});
+    if(seg){orden.forEach(f=>cola.push({f,dia:k}));vaciarCola(false)}
   }
-  cerrarFlujo();
-  $('#rep').innerHTML=hojas.join('');
+  vaciarCola(true);
+  return pags;
+}
+function tituloPag(x){if(x.tipo==='armada')return x.h.titulo||x.h.concepto||'Misma hoja · sin título';if(x.tipo==='texto')return 'Solo texto · '+fechaCorta(x.dias[0]);
+  return 'Automática · '+(x.dias.length>1?fechaCorta(x.dias[0])+' – '+fechaCorta(x.dias[x.dias.length-1]):fechaCorta(x.dias[0]))+(x.cont?' · continúa':'')}
+function renderHojasRep(){const o=obra(),L=$('#rHojas');L.innerHTML='';if(!o){$('#rHojasN').textContent='';return}
+  const R=OB.rep,ps=planear(o,R),N=porHoja(R);$('#rHojasN').textContent=ps.length?ps.length+(ps.length===1?' hoja':' hojas'):'';
+  if(!ps.length){L.append(el('div','empty','Aún no hay hojas en este periodo. Agrega fotos o notas en el Parte del día.'));return}
+  ps.forEach((x,i)=>{const r=el('div','hoja');r.style.cursor='default';r.append(el('span','k',pad(i+1)));const t=el('div');t.append(el('b',null,tituloPag(x)));
+    const nf=(x.fotos||[]).length;let d=x.tipo==='armada'?`Hoja armada · ${nf} ${nf===1?'foto':'fotos'}${x.h.plano?' + plano':''}`:x.tipo==='texto'?'Notas y actividades del día':`${nf} ${nf===1?'foto':'fotos'}`;
+    const sm=el('small',null,d);t.append(sm);
+    if(x.tipo==='auto'&&N>2&&nf===1&&ps.length>1){t.append(el('small','w','⚠ Hoja casi vacía. Prueba "Seguidas" o menos fotos por hoja.'))}
+    r.append(t,x.tipo==='armada'&&x.h.partida?el('span','pt',x.h.partida):el('span'));L.append(r)})}
+function membHTML(o,R,per,logo,franjaIzq,franjaDer){
+  const m=memb(o),C=colores(m),E=m.el;
+  const vis=CAMPOS.filter(([k])=>k!=='responsable'&&o.ver[k]!==false&&(o.datos[k]||'').trim());
+  const resp=o.ver.responsable!==false&&(o.datos.responsable||'').trim();
+  if(m.estilo==='franja'){
+    const visF=CAMPOS.filter(([k])=>o.ver[k]!==false&&(o.datos[k]||'').trim());
+    return `<div class="obm">${E.logo&&logo?`<span class="lg"><img src="${logo}" alt=""></span>`:'<span></span>'}<div><span class="ol">Bitácora de obra</span><span class="on">${Hx(o.nombre)}</span></div><div class="od">${visF.map(([k,l])=>`<div><span class="ol">${l}</span><span class="ov">${Hx(o.datos[k])}</span></div>`).join('')}</div><div class="onum">${o.numero?`<span class="ol">Bitácora</span><b>${Hx(o.numero)}</b>`:''}<span class="ol" style="color:#d8d4d1">${Hx(per)}</span></div></div><div class="obline"></div>`
+      +(franjaIzq||franjaDer?`<div class="obd"><b>${Hx(franjaDer)}</b><span>${Hx(franjaIzq)}</span></div>`:'');
+  }
+  const bl=`<div class="bl"${E.bloque?'':' style="background:#ffffff;color:'+C.l+'"'}><b>BITÁCORA<br>DE OBRA</b><span>${o.numero?'No. '+Hx(o.numero)+' · ':''}${Hx(per)}</span></div>`;
+  const ce=`<div class="ce"><div class="pn">${Hx(o.nombre).toUpperCase()}</div><table>${vis.map(([k,l])=>`<tr><td>${l}</td><td>${Hx(o.datos[k])}</td></tr>`).join('')}</table></div>`;
+  const rt=`<div class="rt">${E.logo&&logo?`<img src="${logo}" alt="">`:''}${resp?`<span class="rl">Responsable</span><span class="rn">${Hx(o.datos.responsable)}</span>`:''}</div>`;
+  const izq=E.lado==='izq';
+  return `<div class="otb${izq?' izq':''}${E.lineas?'':' sinl'}">${izq?rt+bl+ce:bl+ce+rt}</div>`
+    +(franjaIzq||franjaDer?`<div class="otf${E.franja?'':' sin'}"><span>${Hx(franjaIzq)}</span><span>${Hx(franjaDer)}</span></div>`:'');
+}
+async function buildObraRep(){
+  const o=obra();if(!o)return 0;const R=OB.rep,m=memb(o),C=colores(m),tabla=m.estilo==='tabla';
+  const pags=planear(o,R);if(!pags.length)return 0;
+  const [pw,ph]=HOJAS[R.hoja]||HOJAS.carta,[W_in,H_in]=R.ori==='h'?[ph,pw]:[pw,ph];
+  const Hh=+(H_in-MARG.t-MARG.b-0.08).toFixed(3);
+  const W=Math.floor((W_in-MARG.l-MARG.r)*96)-4,gap=10;
+  const per=rangoTxt();
+  const logo=(R.inc.memb&&o.logo&&o.verLogo!==false)?await fotoURL(o.logo):'';
+  const MEMB_PX=R.inc.memb?(tabla?84:72):0;
+  const total=pags.length,pie=(i)=>{const izq=`${Hx(o.nombre)}${o.numero?' · Bitácora '+Hx(o.numero):''} · ${Hx(per)}`;
+    return `<div class="opie"><span>${izq}</span><span style="display:flex;gap:10px;align-items:center">${m.el.hojaN?`Hoja ${i+1} de ${total}`:''}${m.el.logoPie&&logo?`<img src="${logo}" alt="">`:''}</span></div>`};
+  const planos=new Map((o.planos||[]).map(p=>[p.id,p]));
+  const out=[];
+  for(let i=0;i<pags.length;i++){const x=pags[i];
+    const fecha=x.dias.length>1?`${fechaCorta(x.dias[0])} – ${fechaCorta(x.dias[x.dias.length-1])}`:fechaTxt(x.dias[0])+(x.cont?' · continúa':'');
+    const partida=x.tipo==='armada'?x.h.partida:'';
+    const mb=R.inc.memb?membHTML(o,R,per,logo,tabla?(partida||fecha):(x.meta||''),tabla?(partida?fecha:(x.meta||'')):(partida?partida+' · '+fecha:fecha)):(`<div class="obd"><b>${Hx(partida?partida+' · ':'')}${Hx(fecha)}</b><span>${Hx(x.meta||'')}</span></div>`);
+    let ex='',lin=0;
+    if(x.tipo==='armada'&&(x.h.titulo||x.h.concepto)){const t=[x.h.titulo,x.h.concepto].filter(Boolean).map(Hx).join(' — ');ex+=tabla?`<div class="otc">${t}</div>`:`<div class="obx"><b>Concepto</b>${t}</div>`;lin+=Math.ceil(t.length/170)+1}
+    (x.extras||[]).forEach(([t,h])=>{ex+=`<div class="obx"><b>${t}</b>${h}</div>`;lin+=Math.ceil(h.replace(/<[^>]+>/g,'').length/170)+(h.match(/<br>/g)||[]).length});
+    if(x.tipo==='texto'){out.push(`<section class="ohoja flow">${mb}${ex}${pie(i)}</section>`);continue}
+    const Hav=Hh*96-MEMB_PX-(R.inc.memb?(tabla?22:34):34)-lin*15-(x.extras||[]).length*8-26;
+    const fotos=x.fotos,urls=await Promise.all(fotos.map(f=>fotoURL(f.id))),U=new Map(fotos.map((f,j)=>[f.id,urls[j]]));
+    const num=new Map(fotos.map(f=>{const p=OB.partes[pKey(o,x.dias.find(d=>OB.partes[pKey(o,d)].fotos.includes(f))||x.dias[0])];return[f.id,p?p.fotos.indexOf(f)+1:0]}));
+    const hayUb=fotos.some(f=>ubic(f)||f.detalle),cap=tabla?(hayUb?24:14):(hayUb?30:18);
+    const capt=f=>tabla?`<div class="ocap"><b>${Hx(f.desc||'')||'&nbsp;'}</b>${ubic(f)?`<span>${Hx(ubic(f))}</span>`:''}</div>`:'';
+    const capB=f=>tabla?(f.detalle?`<div class="odt" style="margin-top:2px">${Hx(f.detalle)}</div>`:''):`<div class="oc"><span class="n">${pad(num.get(f.id))}</span><span>${Hx(f.desc||'')}${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</span></div>`;
+    // plano (opcional) en columna o como una foto más
+    let pl=null,plURL='',colW=0,lado=null;
+    if(x.tipo==='armada'&&x.h.plano&&planos.get(x.h.plano.id)){pl=planos.get(x.h.plano.id);plURL=await fotoURL(pl.img);lado=x.h.lado||'izq'}
+    const mk=pl?`<svg class="omk" viewBox="0 0 1 1" preserveAspectRatio="none">${svgMarcas(x.h.plano.marcas,1.4)}</svg>`:'';
+    const items=fotos.map(f=>({f,w:f.w||4,h:f.h||3,dest:x.tipo==='auto'&&f.dest}));
+    if(pl&&lado==='foto')items.unshift({f:{id:'__plano',desc:pl.nombre},w:pl.w||3,h:pl.h||4,dest:false,plano:true});
+    let W2=W;if(pl&&lado!=='foto'){colW=Math.min(W*0.4,(Hav)*((pl.w||3)/(pl.h||4)));if(!items.length)colW=Math.min(W,Hav*((pl.w||3)/(pl.h||4)));W2=W-colW-12}
+    const L=items.length?acomodo(items,W2,Hav,gap,cap):{rows:[],hs:[]};
+    const filas=L.rows.map((r,j)=>{const h=L.hs[j];
+      if(r[0].dest&&r.length===1){const f=r[0].f,wd=h*(r[0].w/r[0].h);
+        return `<div class="orow"><div class="ofig" style="width:${(wd/W2*100).toFixed(2)}%"><img src="${U.get(f.id)}" style="aspect-ratio:${r[0].w}/${r[0].h}" alt=""></div><div class="odest"><span class="tg2">Destacada</span><span class="n">${pad(num.get(f.id))}</span><div class="t">${Hx(f.desc||'')}</div>${ubic(f)?`<span class="ol2">${Hx(ubic(f))}</span>`:''}${f.detalle?`<span class="odt">${Hx(f.detalle)}</span>`:''}</div></div>`}
+      return `<div class="orow" style="gap:${(gap/W2*100).toFixed(2)}%">`+r.map(it=>{const w=(h*it.w/it.h/W2*100).toFixed(2);
+        if(it.plano)return `<div class="ofig" style="width:${w}%">${tabla?`<div class="ocap"><b>Plano</b><span>${Hx(pl.nombre)}</span></div>`:''}<div class="fw"><img src="${plURL}" style="aspect-ratio:${it.w}/${it.h};object-fit:contain;background:#fff" alt="">${mk}</div></div>`;
+        return `<div class="ofig" style="width:${w}%">${capt(it.f)}<img src="${U.get(it.f.id)}" style="aspect-ratio:${it.w}/${it.h}" alt="">${capB(it.f)}</div>`}).join('')+'</div>'}).join('');
+    const col=pl&&lado!=='foto'?`<div class="oplano" style="width:${(colW/W*100).toFixed(2)}%"><img src="${plURL}" alt="">${mk}</div>`:'';
+    const cuerpo=col?`<div class="obody">${lado==='izq'?col:''}<div class="ofotos" style="flex:1">${filas}</div>${lado==='der'?col:''}</div>`:`<div class="ofotos" style="margin-top:8px">${filas}</div>`;
+    out.push(`<section class="ohoja" style="height:${Hh}in"><div class="ocu">${mb}${ex}${cuerpo}</div>${pie(i)}</section>`);
+  }
+  $('#rep').innerHTML=out.join('');
+  $('#rep').style.cssText=`--mb:${C.b};--mbt:${C.bt};--mf:${C.f};--mft:${C.ft};--ml:${C.l}`;
   let st=$('#obPage');if(!st){st=document.createElement('style');st.id='obPage';document.head.append(st)}
-  const sz=R.ori==='h'?`${ph}in ${pw}in`:`${pw}in ${ph}in`,pie=`${o.nombre}${o.numero?' · Bitácora '+o.numero:''} · ${per}`.replace(/"/g,"'");
-  st.textContent=`@page{size:${sz};margin:${MARG.t}in ${MARG.r}in ${MARG.b}in ${MARG.l}in;@bottom-left{content:"${pie}";font:8px 'Geist Mono',ui-monospace,monospace;color:#6f6865;text-transform:uppercase}@bottom-right{content:"Hoja " counter(page) " de " counter(pages);font:8px 'Geist Mono',ui-monospace,monospace;color:#6f6865}}`;
-  return n;
+  const sz=R.ori==='h'?`${ph}in ${pw}in`:`${pw}in ${ph}in`;
+  st.textContent=`@page{size:${sz};margin:${MARG.t}in ${MARG.r}in ${MARG.b}in ${MARG.l}in;@bottom-left{content:none}@bottom-right{content:none}@bottom-center{content:none}}`;
+  return pags.length;
 }
 let obImprimiendo=false;
 $('#rPdf').addEventListener('click',async()=>{
@@ -1858,7 +2040,7 @@ window.addEventListener('afterprint',()=>{if(obImprimiendo){obImprimiendo=false;
 
 /* ---------- respaldo de la bitácora de obra (datos y fotos) ---------- */
 async function obraRespaldo(){
-  const ids=new Set();OB.obras.forEach(o=>{if(o.logo)ids.add(o.logo)});Object.values(OB.partes).forEach(p=>p.fotos.forEach(f=>ids.add(f.id)));
+  const ids=new Set();OB.obras.forEach(o=>{if(o.logo)ids.add(o.logo);(o.planos||[]).forEach(p=>ids.add(p.img))});Object.values(OB.partes).forEach(p=>p.fotos.forEach(f=>ids.add(f.id)));
   const fotos={};for(const id of ids){const b=await IDB.get(id).catch(()=>null);if(b)fotos[id]=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})}
   return{datos:OB,fotos};
 }
@@ -1871,6 +2053,163 @@ async function obraImportar(x){
   for(const [id,du] of Object.entries(x.fotos||{})){try{const b=await (await fetch(du)).blob();await IDB.put(id,b)}catch(e){}}
   obSave();renderObra();return n;
 }
+
+/* ---------- 1.14.0 · membrete configurable ---------- */
+const PALETAS={bn:['Blanco y negro',{b:'#ffffff',bt:'#111111',f:'#ffffff',ft:'#111111',l:'#111111'}],
+  marino:['Marino y verde',{b:'#1f3a5f',bt:'#ffffff',f:'#7fb53a',ft:'#13200a',l:'#1b1918'}],
+  grafito:['Grafito',{b:'#2b2928',bt:'#ffffff',f:'#d8d4d1',ft:'#1b1918',l:'#1b1918'}],
+  terracota:['Terracota',{b:'#8a3b22',bt:'#ffffff',f:'#e9d3c7',ft:'#3b1a0e',l:'#1b1918'}],
+  grises:['Grises',{b:'#4a4a4a',bt:'#ffffff',f:'#d6d6d6',ft:'#111111',l:'#111111'}]};
+const CPROP=[['b','Bloque de color'],['bt','Texto del bloque'],['f','Franja'],['ft','Texto de la franja'],['l','Líneas y títulos']];
+const ELS=[['bloque','Bloque de color','El recuadro "Bitácora de obra" con relleno. Apagado: solo texto.'],['franja','Franja de partida y fecha','La barra bajo el membrete.'],
+  ['lineas','Líneas de tabla','Divisiones entre bloque, datos y logo.'],['logo','Logo','Recuadro del logo junto al responsable.'],['logoPie','Logo en el pie','Repite el logo pequeño abajo.'],['hojaN','Hoja X de N','Número de hoja en el pie.']];
+function memb(o){const m=o.memb=o.memb||{};m.estilo=m.estilo||'tabla';m.color=m.color||'bn';m.propio=Object.assign({},PALETAS.bn[1],m.propio||{});
+  m.el=Object.assign({bloque:1,franja:1,lineas:1,logo:1,logoPie:0,hojaN:1,lado:'der'},m.el||{});return m}
+const colores=m=>m.color==='propio'?m.propio:(PALETAS[m.color]||PALETAS.bn)[1];
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+const contraste=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)};
+// Dibujo chico del membrete para la vista previa y para mostrar qué cambia cada elemento.
+function miniMemb(m,hl,apag){const C=colores(m),E=Object.assign({},m.el);if(apag)E[apag]=0;const A=hl?'var(--acc)':null;
+  const L=E.lineas?C.l:'transparent',izq=E.lado==='izq',bx=izq?30:0,lx=izq?0:92;let s='';
+  s+=`<rect x="1" y="1" width="118" height="22" fill="#fff" stroke="${L}" stroke-width=".8"/>`;
+  s+=`<rect x="${bx+1}" y="1" width="28" height="22" fill="${E.bloque?C.b:'#fff'}" stroke="${L}" stroke-width=".8"/>`;
+  s+=`<rect x="${bx+4}" y="6" width="14" height="2" fill="${E.bloque?C.bt:C.l}"/><rect x="${bx+4}" y="10" width="10" height="2" fill="${E.bloque?C.bt:C.l}"/>`;
+  if(E.lineas)s+=`<line x1="${izq?30:92}" y1="1" x2="${izq?30:92}" y2="23" stroke="${L}" stroke-width=".8"/>`;
+  const cx=izq?62:33;s+=`<rect x="${cx}" y="5" width="40" height="3" fill="${C.l}"/><rect x="${cx}" y="11" width="50" height="1.5" fill="#999"/><rect x="${cx}" y="15" width="44" height="1.5" fill="#999"/>`;
+  if(E.logo)s+=`<rect x="${lx+7}" y="4" width="14" height="8" fill="none" stroke="${hl==='logo'?A:'#888'}" stroke-width="${hl==='logo'?1.5:.6}" stroke-dasharray="${hl==='logo'?'':'1.5 1'}"/>`;
+  s+=`<rect x="${lx+4}" y="15" width="20" height="1.5" fill="#999"/>`;
+  if(E.franja)s+=`<rect x="1" y="26" width="118" height="5" fill="${hl==='franja'?A:C.f}" stroke="${C.l}" stroke-width=".5"/>`;else s+=`<line x1="1" y1="31" x2="119" y2="31" stroke="#bbb" stroke-width=".5"/>`;
+  s+='<rect x="1" y="35" width="37" height="25" fill="#ddd"/><rect x="41" y="35" width="37" height="25" fill="#ddd"/><rect x="81" y="35" width="38" height="25" fill="#ddd"/>';
+  s+='<rect x="1" y="65" width="40" height="1.5" fill="#aaa"/>';
+  if(E.logoPie)s+=`<rect x="104" y="63" width="14" height="5" fill="none" stroke="${hl==='logoPie'?A:'#888'}" stroke-width="${hl==='logoPie'?1.3:.6}"/>`;
+  if(E.hojaN)s+=`<rect x="${E.logoPie?80:96}" y="65" width="20" height="2" fill="${hl==='hojaN'?A:'#aaa'}"/>`;
+  if(hl==='bloque'&&E.bloque)s+=`<rect x="${bx+1}" y="1" width="28" height="22" fill="none" stroke="${A}" stroke-width="1.6"/>`;
+  if(hl==='lineas'&&E.lineas)s+=`<rect x="1" y="1" width="118" height="22" fill="none" stroke="${A}" stroke-width="1.5"/><line x1="${izq?30:92}" y1="1" x2="${izq?30:92}" y2="23" stroke="${A}" stroke-width="1.5"/><line x1="${bx+29}" y1="1" x2="${bx+29}" y2="23" stroke="${A}" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 120 70" aria-hidden="true">${s}</svg>`}
+function resumenMemb(o){const m=memb(o);return `${m.estilo==='tabla'?'Tabla':'Franja'} · ${m.color==='propio'?'colores propios':PALETAS[m.color][0].toLowerCase()}`}
+function renderMembSheet(){const o=obra();if(!o)return;const m=memb(o);
+  $('#mPrev').innerHTML=miniMemb(m);
+  $$('#mEstilo button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===m.estilo)));
+  const MC=$('#mColores');MC.innerHTML='';
+  Object.keys(PALETAS).concat(['propio']).forEach(k=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',String(m.color===k));
+    const C=k==='propio'?m.propio:PALETAS[k][1];b.innerHTML=`<i style="background:${C.b}"></i><i style="background:${C.f}"></i>`;b.append(el('span',null,k==='propio'?'Personalizado':PALETAS[k][0]));if(k==='bn')b.append(el('em',null,'DE INICIO'));
+    b.addEventListener('click',()=>{if(k==='propio'&&m.color!=='propio')m.propio=Object.assign({},colores(m));m.color=k;tocarObra(o);renderMembSheet()});MC.append(b)});
+  $('#mPropio').hidden=m.color!=='propio';
+  if(m.color==='propio'){const R=$('#mPropioRows');R.innerHTML='';
+    CPROP.forEach(([k,l])=>{const r=el('div','crow'),inp=el('input');inp.type='color';inp.value=m.propio[k];inp.setAttribute('aria-label',l);
+      const t=el('div');t.append(el('b',null,l));const par={bt:'b',ft:'f'}[k]||({b:'bt',f:'ft'}[k]);
+      const av=(k==='bt'||k==='b')?contraste(m.propio.b,m.propio.bt):(k==='ft'||k==='f')?contraste(m.propio.f,m.propio.ft):contraste(m.propio.l,'#ffffff');
+      if(av<4.5)t.append(el('small',null,'⚠ Poco contraste: se leerá mal impreso'));
+      const hx=el('span','hx',m.propio[k].toUpperCase());
+      inp.addEventListener('input',()=>{m.propio[k]=inp.value;hx.textContent=inp.value.toUpperCase();$('#mPrev').innerHTML=miniMemb(m)});
+      inp.addEventListener('change',()=>{tocarObra(o);renderMembSheet()});r.append(inp,t,hx);R.append(r)})}
+  const E=$('#mEls');E.innerHTML='';
+  ELS.forEach(([k,t,d])=>{const b=el('button','elrow');b.type='button';b.setAttribute('aria-pressed',String(!!m.el[k]));
+    const et=el('span','et');et.append(el('b',null,t),el('small',null,d));
+    const on=Object.assign({},m,{el:Object.assign({},m.el,{[k]:1})});
+    const f1=el('figure');f1.innerHTML=miniMemb(on,k)+'<figcaption>Prendido</figcaption>';const f2=el('figure','off');f2.innerHTML=miniMemb(on,null,k)+'<figcaption>Apagado</figcaption>';
+    b.append(et,el('i','tg'),f1,f2);
+    b.addEventListener('click',()=>{m.el[k]=m.el[k]?0:1;tocarObra(o);renderMembSheet()});E.append(b);
+    if(k==='logo'&&m.el.logo){const r=el('div','elrow');r.style.cursor='default';const ld=el('div','opt');ld.style.cssText='--n:2;grid-column:1/-1;margin:0';
+      [['izq','Logo a la izquierda'],['der','Logo a la derecha']].forEach(([v,l])=>{const x=el('button',null,l);x.type='button';x.setAttribute('aria-pressed',String(m.el.lado===v));x.addEventListener('click',()=>{m.el.lado=v;tocarObra(o);renderMembSheet()});ld.append(x)});
+      r.append(ld);E.append(r)}});
+  $('#oMembRes').textContent=resumenMemb(o);
+}
+$('#oMembCfg').addEventListener('click',()=>{renderMembSheet();$('#membSheet').showModal();$('#membSheet').focus()});
+$('#mEstilo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=obra();memb(o).estilo=b.dataset.v;tocarObra(o);renderMembSheet()});
+$('#mBN').addEventListener('click',()=>{const o=obra(),m=memb(o);m.color='bn';tocarObra(o);renderMembSheet()});
+// Toma el color principal del logo (el más frecuente que no sea casi blanco ni casi negro).
+$('#mDelLogo').addEventListener('click',async()=>{const o=obra(),m=memb(o);if(!o.logo){toast('Primero sube un logo');return}
+  try{const b=await IDB.get(o.logo);const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(bm,0,0,48,48);
+    const d=x.getImageData(0,0,48,48).data,cnt={};for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i],g2=d[i+1],bb=d[i+2],mx=Math.max(r,g2,bb),mn=Math.min(r,g2,bb);if(mx>235&&mn>235||mx<25)continue;if(mx-mn<18&&mx>200)continue;
+      const k=[r,g2,bb].map(v=>Math.round(v/32)*32).join(',');cnt[k]=(cnt[k]||0)+1}
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(!top){toast('El logo no tiene un color claro');return}
+    const [r,g2,bb]=top[0].split(',').map(v=>Math.min(255,+v)),hx='#'+[r,g2,bb].map(v=>v.toString(16).padStart(2,'0')).join('');
+    const mezcla=[r,g2,bb].map(v=>Math.round(v+(255-v)*0.78)),fx='#'+mezcla.map(v=>v.toString(16).padStart(2,'0')).join('');
+    const tx=contraste(hx,'#ffffff')>=4.5?'#ffffff':'#111111';
+    m.propio={b:hx,bt:tx,f:fx,ft:'#111111',l:lum(hx)<0.2?hx:'#111111'};m.color='propio';tocarObra(o);renderMembSheet();toast('Colores tomados del logo')}
+  catch(e){toast('No se pudo leer el logo')}});
+
+/* ---------- planos de la obra ---------- */
+function renderPlanos(){const o=obra();if(!o)return;o.planos=o.planos||[];const L=$('#oPlanos');L.innerHTML='';
+  if(!o.planos.length){L.append(el('div','empty','Sin planos. No son obligatorios.'));return}
+  o.planos.forEach(pl=>{const r=el('div','plcard'),pi=el('span','pi'),im=el('img');im.alt='';pi.append(im);fotoURL(pl.img).then(u=>{im.src=u});
+    const t=el('div'),nm=el('input');nm.type='text';nm.value=pl.nombre;nm.setAttribute('aria-label','Nombre del plano');nm.style.cssText='height:34px;font-size:14px';
+    nm.addEventListener('change',()=>{pl.nombre=nm.value.trim()||'Plano';tocarObra(o)});
+    const usos=Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).reduce((a,k)=>a+(OB.partes[k].hojas||[]).filter(h=>h.plano&&h.plano.id===pl.id).length,0);
+    t.append(nm,el('small',null,usos?`En ${usos} ${usos===1?'hoja':'hojas'}`:'Sin usar'));
+    const q=el('button','link','Quitar');q.type='button';q.addEventListener('click',()=>{if(usos){toast('Está en uso: quítalo primero de sus hojas');return}o.planos=o.planos.filter(x=>x!==pl);fotoQuitarURL(pl.img);IDB.del(pl.img).catch(()=>{});tocarObra(o);renderPlanos()});
+    r.append(pi,t,q);L.append(r)})}
+async function subirPlano(file){const o=obra();o.planos=o.planos||[];const {blob,w,h}=await comprimir(file,2200);const id='p'+newId()+newId();await IDB.put(id,blob);
+  const pl={id:'pl'+newId(),nombre:(file.name||'Plano').replace(/\.[^.]+$/,'').slice(0,40)||'Plano',img:id,w,h,mod:ahoraMs()};o.planos.push(pl);tocarObra(o);return pl}
+$('#oPlanoIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{await subirPlano(f);renderPlanos();toast('Plano guardado')}catch(err){toast('No se pudo guardar el plano')}});
+
+/* ---------- hojas armadas del parte ---------- */
+let sel=null; // null = no se está seleccionando; si no, ids de fotos en orden
+const hojasDe=p=>p?(p.hojas=p.hojas||[]):[];
+function hojaDeFoto(p,id){const hs=hojasDe(p);const i=hs.findIndex(h=>h.fotos.includes(id));return i<0?null:{h:hs[i],n:i+1}}
+function quitarDeHojas(p,ids){hojasDe(p).forEach(h=>{h.fotos=h.fotos.filter(x=>!ids.includes(x))});p.hojas=hojasDe(p).filter(h=>h.fotos.length||h.plano)}
+function crearHoja(p,ids){quitarDeHojas(p,ids);const h={id:'h'+newId(),titulo:'',partida:'',concepto:'',fotos:ids.slice(),plano:null,lado:'izq',mod:ahoraMs()};p.hojas.push(h);tocarParte(p);return h}
+function setSel(v){sel=v;$('#selBar').hidden=!sel;document.body.classList.toggle('seleccionando',!!sel);if(sel)$('#selN').textContent=`${sel.length} ${sel.length===1?'seleccionada':'seleccionadas'}`;renderParte()}
+$('#selCancel').innerHTML=SVG.x;$('#selCancel').addEventListener('click',()=>setSel(null));
+$('#selMisma').addEventListener('click',()=>{if(!sel||!sel.length){toast('Toca las fotos que van juntas');return}const o=obra(),p=parte(o,g('oFecha')||todayKey,true);crearHoja(p,sel);setSel(null);toast('Hoja creada')});
+$('#selCompleta').addEventListener('click',()=>{if(!sel||!sel.length){toast('Toca las fotos que van juntas');return}const o=obra(),p=parte(o,g('oFecha')||todayKey,true);const h=crearHoja(p,sel);setSel(null);abrirHoja(p,h)});
+function renderHojas(o,k,p){const L=$('#oHojas');L.innerHTML='';const hs=hojasDe(p);$('#oHojasN').textContent=hs.length?hs.length+(hs.length===1?' hoja':' hojas'):'';
+  if(!hs.length){L.append(el('div','empty','Sin hojas armadas: todas las fotos se acomodan solas.'));return}
+  hs.forEach((h,i)=>{const r=el('div','hoja');r.setAttribute('role','button');r.tabIndex=0;r.append(el('span','k','H'+(i+1)));
+    const t=el('div');t.append(el('b',null,h.titulo||h.concepto||'Misma hoja · sin título'),el('small',null,`${h.fotos.length} ${h.fotos.length===1?'foto':'fotos'}${h.plano?' · con plano':''}`));r.append(t);
+    r.append(h.partida?el('span','pt',h.partida):el('span'));const ab=()=>abrirHoja(p,h);r.addEventListener('click',ab);r.addEventListener('keydown',e=>{if(e.key==='Enter')ab()});L.append(r)})}
+let hojaAct=null;
+function abrirHoja(p,h){hojaAct={p,h};$('#hojaH').textContent='Hoja H'+(hojasDe(p).indexOf(h)+1);$('#hTit').value=h.titulo;$('#hPart').value=h.partida;$('#hConc').value=h.concepto;
+  const parts=new Set(['Preliminares','Cimentación','Estructura','Albañilería','Instalaciones','Acabados']);Object.values(OB.partes).forEach(pp=>hojasDe(pp).forEach(x=>{if(x.partida)parts.add(x.partida)}));
+  $('#hPartList').innerHTML='';parts.forEach(v=>{const op=el('option');op.value=v;$('#hPartList').append(op)});
+  renderHojaFotos();renderHojaPlano();$('#hojaSheet').showModal();$('#hojaSheet').focus()}
+function renderHojaFotos(){const {p,h}=hojaAct,F=$('#hFotos');F.innerHTML='';
+  p.fotos.forEach(f=>{const b=el('button');b.type='button';const i=h.fotos.indexOf(f.id);b.setAttribute('aria-pressed',String(i>=0));b.setAttribute('aria-label','Foto '+(p.fotos.indexOf(f)+1));
+    const im=el('img');im.alt='';fotoURL(f.id).then(u=>{im.src=u});b.append(im);if(i>=0)b.append(el('span','sn',String(i+1)));else{const o2=hojaDeFoto(p,f.id);if(o2)b.append(el('span','ot','H'+o2.n))}
+    b.addEventListener('click',()=>{if(i>=0)h.fotos.splice(i,1);else{quitarDeHojas(p,[f.id]);if(!hojasDe(p).includes(h))p.hojas.push(h);h.fotos.push(f.id)}h.mod=ahoraMs();tocarParte(p);renderHojaFotos()});F.append(b)})}
+function renderHojaPlano(){const {p,h}=hojaAct,P=$('#hPlano'),o=obra();P.innerHTML='';o.planos=o.planos||[];
+  if(h.plano){const pl=o.planos.find(x=>x.id===h.plano.id);const r=el('div','plcard'),pi=el('span','pi'),im=el('img');im.alt='';pi.append(im);if(pl)fotoURL(pl.img).then(u=>{im.src=u});
+    const n=(h.plano.marcas||[]).length,t=el('div');t.append(el('b',null,pl?pl.nombre:'Plano'),el('small',null,n?`${n} ${n===1?'marca':'marcas'} · toca para editar`:'Sin marcas · toca para marcar'));
+    const q=el('button','link','Quitar');q.type='button';q.addEventListener('click',e=>{e.stopPropagation();h.plano=null;tocarParte(p);renderHojaPlano()});
+    r.append(pi,t,q);r.style.cursor='pointer';r.addEventListener('click',()=>abrirMarcas());P.append(r);
+    const op=el('div','opt');op.style.cssText='--n:3';[['izq','Izquierda'],['der','Derecha'],['foto','Como una foto']].forEach(([v,l])=>{const b=el('button',null,l);b.type='button';b.setAttribute('aria-pressed',String(h.lado===v));b.addEventListener('click',()=>{h.lado=v;tocarParte(p);renderHojaPlano()});op.append(b)});P.append(op);return}
+  const ch=el('div','chips');o.planos.forEach(pl=>{const b=el('button','q',pl.nombre);b.type='button';b.addEventListener('click',()=>{h.plano={id:pl.id,marcas:[]};tocarParte(p);renderHojaPlano()});ch.append(b)});
+  const up=el('label','q','+ Subir plano');up.style.cursor='pointer';const inp=el('input');inp.type='file';inp.accept='image/*';inp.hidden=true;up.append(inp);
+  inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const pl=await subirPlano(f);h.plano={id:pl.id,marcas:[]};tocarParte(p);renderHojaPlano()}catch(e){toast('No se pudo guardar el plano')}});
+  ch.append(up);P.append(ch);P.append(el('p','note',o.planos.length?'Elige un plano de la obra o sube otro. No es obligatorio.':'No es obligatorio. Si lo subes, queda guardado en la obra para otras hojas.'))}
+[['hTit','titulo'],['hPart','partida'],['hConc','concepto']].forEach(([id,c])=>$('#'+id).addEventListener('input',()=>{if(!hojaAct)return;hojaAct.h[c]=$('#'+id).value;hojaAct.h.mod=ahoraMs();const pp=hojaAct.p;clearTimeout(txT);txT=setTimeout(()=>tocarParte(pp),300)}));
+$('#hojaSheet').addEventListener('close',()=>{if(!hojaAct)return;const {p,h}=hojaAct;if(!h.fotos.length&&!h.plano)p.hojas=hojasDe(p).filter(x=>x!==h);tocarParte(p);hojaAct=null;renderParte()});
+let hArm=false;
+$('#hBorrar').addEventListener('click',()=>{if(!hojaAct)return;if(!hArm){hArm=true;$('#hBorrar').textContent='Toca otra vez para deshacerla';setTimeout(()=>{hArm=false;$('#hBorrar').textContent='Deshacer esta hoja'},3500);return}
+  hArm=false;$('#hBorrar').textContent='Deshacer esta hoja';const {p,h}=hojaAct;p.hojas=hojasDe(p).filter(x=>x!==h);tocarParte(p);hojaAct=null;$('#hojaSheet').close();renderParte()});
+
+/* ---------- marcar el área en el plano ---------- */
+const MCOL=[['#d32f2f','Rojo'],['#2e7d32','Verde'],['#1565c0','Azul'],['#f9a825','Amarillo']];
+let mTipo='c',mCol='#d32f2f';
+function svgMarcas(ms,grosor){return (ms||[]).map(k=>k.t==='r'?`<rect x="${k.x}" y="${k.y}" width="${k.w}" height="${k.h}" fill="${k.c}" fill-opacity=".28" stroke="${k.c}" stroke-width="${grosor}" vector-effect="non-scaling-stroke"/>`
+  :`<rect x="${k.x}" y="${k.y}" width="${k.w}" height="${k.h}" fill="none" stroke="${k.c}" stroke-width="${grosor*1.6}" stroke-dasharray="${grosor*4} ${grosor*3}" vector-effect="non-scaling-stroke"/>`).join('')}
+function pintaMarcas(extra){const h=hojaAct&&hojaAct.h;if(!h||!h.plano)return;$('#mSvg').innerHTML=svgMarcas(h.plano.marcas.concat(extra?[extra]:[]),2)}
+function ajustaSvg(){const im=$('#mImg'),c=$('#mCan'),s=$('#mSvg');const r=im.getBoundingClientRect(),rc=c.getBoundingClientRect();Object.assign(s.style,{left:(r.left-rc.left)+'px',top:(r.top-rc.top)+'px',width:r.width+'px',height:r.height+'px'})}
+async function abrirMarcas(){const h=hojaAct.h,o=obra(),pl=(o.planos||[]).find(x=>x.id===h.plano.id);if(!pl)return;
+  $('#mImg').src=await fotoURL(pl.img);$('#marcaH').textContent=pl.nombre;
+  $$('#mTipo button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===mTipo)));
+  const C=$('#mColor');C.innerHTML='';MCOL.forEach(([c,l])=>{const b=el('button','q',l);b.type='button';b.setAttribute('aria-pressed',String(c===mCol));b.style.borderColor=c===mCol?c:'';b.addEventListener('click',()=>{mCol=c;abrirMarcasCol()});C.append(b)});
+  $('#marcaSheet').showModal();$('#marcaSheet').focus();
+  const ok=()=>{ajustaSvg();pintaMarcas()};if($('#mImg').complete)requestAnimationFrame(ok);else $('#mImg').onload=ok}
+function abrirMarcasCol(){$$('#mColor button').forEach((b,i)=>{const on=MCOL[i][0]===mCol;b.setAttribute('aria-pressed',String(on));b.style.borderColor=on?mCol:''})}
+$('#mTipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mTipo=b.dataset.v;$$('#mTipo button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+window.addEventListener('resize',()=>{if($('#marcaSheet').open){ajustaSvg()}});
+(()=>{let ini=null;const c=$('#mCan');
+  const pos=e=>{const r=$('#mImg').getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}};
+  const rect=(a,b)=>({x:+Math.min(a.x,b.x).toFixed(4),y:+Math.min(a.y,b.y).toFixed(4),w:+Math.abs(a.x-b.x).toFixed(4),h:+Math.abs(a.y-b.y).toFixed(4),t:mTipo,c:mCol});
+  c.addEventListener('pointerdown',e=>{if(!hojaAct)return;ini=pos(e);c.setPointerCapture(e.pointerId);e.preventDefault()});
+  c.addEventListener('pointermove',e=>{if(!ini)return;pintaMarcas(rect(ini,pos(e)))});
+  const fin=e=>{if(!ini)return;const r=rect(ini,pos(e));ini=null;if(r.w>0.01&&r.h>0.01){hojaAct.h.plano.marcas.push(r);tocarParte(hojaAct.p)}pintaMarcas()};
+  c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',()=>{ini=null;pintaMarcas()});})();
+$('#mDeshacer').addEventListener('click',()=>{if(!hojaAct)return;hojaAct.h.plano.marcas.pop();tocarParte(hojaAct.p);pintaMarcas()});
+$('#mLimpiar').addEventListener('click',()=>{if(!hojaAct)return;hojaAct.h.plano.marcas=[];tocarParte(hojaAct.p);pintaMarcas()});
+$('#marcaSheet').addEventListener('close',()=>{if(hojaAct)renderHojaPlano()});
 
 function renderObra(){
   const o=obra();if(o&&OB.actual!==o.id){OB.actual=o.id;obSave()}

@@ -5,6 +5,24 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.15.0] — 2026-12-09
+### Agregado
+- **Hojas armadas (opcionales)** en el Parte del día. En Fotos toca **Seleccionar**, elige fotos y luego:
+  - **Misma hoja**: salen juntas en una hoja, sin llenar nada más.
+  - **Hoja completa**: además puedes poner título, partida (Cimentación, Estructura… o la tuya), concepto o especificación y un plano.
+  - Cada foto muestra en qué hoja va (H1, H2…) o "auto" si la acomoda la app. Las hojas se editan o deshacen en la sección 06.
+- **Planos (opcionales)** por obra: se suben en Obra › Planos o desde la hoja. En cada hoja el plano va a la izquierda, a la derecha o como una foto más, y se **marca el área** con el dedo (contorno punteado o relleno; rojo, verde, azul o amarillo). El plano original no cambia.
+- **Membrete Tabla** basado en las bitácoras reales: bloque "Bitácora de obra" con número y periodo, nombre de la obra con sus datos, logo y responsable, franja con partida y fecha, y leyenda arriba de cada foto. Franja sigue disponible.
+- **Obra › Estilo, color y elementos**: blanco y negro de inicio; propuestas marino y verde, grafito, terracota y grises; **colores a mano** (bloque, su texto, franja, su texto y líneas) con aviso naranja si no se lee, y **tomar el color del logo**. Elementos que se prenden o apagan con un dibujo de lo que cambia: bloque de color, franja, líneas, logo (izquierda o derecha), logo en el pie y "Hoja X de N".
+- **Reporte › Hojas**: lista de cómo saldrá el PDF antes de guardarlo, con aviso naranja si una hoja queda casi vacía. Opción **Seguidas** para juntar fotos sin hoja de varios días.
+
+### Cambiado
+- El pie de cada hoja (obra, bitácora, periodo y "Hoja X de N") ahora va dentro de la hoja y respeta lo que elijas en Elementos.
+- El respaldo incluye los planos.
+
+### Corregido
+- La lista de hojas ya no choca con el estilo del círculo del perfil.
+
 ## [1.14.0] — 2026-12-09
 ### Agregado
 - **Logo nuevo de la app (C1 · libreta de renglones)**: una hoja con margen y un renglón marcado. Sale en el encabezado, junto al nombre, y en Ajustes › Información.
