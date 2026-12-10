@@ -5,6 +5,11 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.15.1] — 2026-12-09
+### Corregido
+- Al quitar una foto, ahora también sale de su hoja armada (antes la hoja la seguía contando).
+- Una hoja armada con muchas fotos (más de 10) ya no puede trabar el teléfono al armar el PDF: con tantas fotos se prueban solo renglones parejos.
+
 ## [1.15.0] — 2026-12-09
 ### Agregado
 - **Hojas armadas (opcionales)** en el Parte del día. En Fotos toca **Seleccionar**, elige fotos y luego:

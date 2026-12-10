@@ -938,7 +938,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.15.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.15.1', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1812,7 +1812,7 @@ $('#fotoSheet').addEventListener('close',()=>{if(fotoAct){tocarParte(fotoAct.p);
 let fotoArm=false;
 $('#fotoBorrar').addEventListener('click',async()=>{if(!fotoAct)return;
   if(!fotoArm){fotoArm=true;$('#fotoBorrar').textContent='Toca otra vez para quitarla';setTimeout(()=>{fotoArm=false;$('#fotoBorrar').textContent='Quitar foto'},3500);return}
-  fotoArm=false;$('#fotoBorrar').textContent='Quitar foto';const {p,f}=fotoAct;p.fotos.splice(p.fotos.indexOf(f),1);fotoQuitarURL(f.id);IDB.del(f.id).catch(()=>{});tocarParte(p);fotoAct=null;$('#fotoSheet').close();renderParte();toast('Foto quitada')});
+  fotoArm=false;$('#fotoBorrar').textContent='Quitar foto';const {p,f}=fotoAct;p.fotos.splice(p.fotos.indexOf(f),1);quitarDeHojas(p,[f.id]);fotoQuitarURL(f.id);IDB.del(f.id).catch(()=>{});tocarParte(p);fotoAct=null;$('#fotoSheet').close();renderParte();toast('Foto quitada')});
 
 /* ---------- obra: membrete y personal ---------- */
 function renderObraCfg(){
@@ -1906,8 +1906,10 @@ const MARG={t:0.45,b:0.4,l:0.5,r:0.5}; // pulgadas
 // (respetando el orden) y se elige la que deja las fotos más grandes.
 function acomodo(fs,W,Hav,gap,cap){
   const n=fs.length;let mejor=null;if(!n)return{rows:[],hs:[],k:1,area:0};
-  for(let m=0;m<(1<<(n-1));m++){
-    const rows=[[fs[0]]];for(let i=1;i<n;i++){if(m&(1<<(i-1)))rows.push([fs[i]]);else rows[rows.length-1].push(fs[i])}
+  // Hasta 10 fotos se prueban todas las formas; con más, solo renglones parejos (si no, el teléfono se trabaría).
+  const formas=[];if(n<=10){for(let m=0;m<(1<<(n-1));m++){const rows=[[fs[0]]];for(let i=1;i<n;i++){if(m&(1<<(i-1)))rows.push([fs[i]]);else rows[rows.length-1].push(fs[i])}formas.push(rows)}}
+  else{for(let k=1;k<=n;k++){const rows=[];for(let i=0;i<k;i++){const a=Math.round(i*n/k),b=Math.round((i+1)*n/k);if(b>a)rows.push(fs.slice(a,b))}formas.push(rows)}}
+  for(const rows of formas){
     if(rows.some(r=>r.length>1&&r.some(f=>f.dest)))continue;
     const hs=rows.map(r=>r[0].dest&&r.length===1?(W*0.6)/(r[0].w/r[0].h):(W-gap*(r.length-1))/r.reduce((a,f)=>a+f.w/f.h,0));
     const fijo=rows.length*cap+(rows.length-1)*gap,suma=hs.reduce((a,b)=>a+b,0),k=Math.min(1,(Hav-fijo)/suma);
