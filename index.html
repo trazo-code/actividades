@@ -24,7 +24,7 @@ var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute(
 <style>
 /* Concepto: tablero oscuro tipo terminal (guía Factory). Una columna pensada para el teléfono, con tres pestañas inferiores.
    Colores por función (tokens). El tema se elige en Perfil → Tema y se aplica con atributos en <html>:
-   data-modo (dark | light), data-acento (verde | azul | ambar | lila | rojo), data-ficha (elevada | tintada | contorno | papel).
+   data-modo (dark | light), data-acento (verde | azul | ambar | lila | turquesa | rosa | grafito | rojo | azulneon), data-ficha (elevada | tintada | contorno | papel).
    El naranja (--warn) es fijo: solo para avisos y errores, nunca como acento. */
 :root{
   /* modo oscuro (predeterminado) */
@@ -44,6 +44,11 @@ var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute(
 :root[data-acento=azul]{--acc:#8fb8de}             :root[data-modo=light][data-acento=azul]{--acc:#25609e}
 :root[data-acento=ambar]{--acc:#e6c27a}            :root[data-modo=light][data-acento=ambar]{--acc:#855600}
 :root[data-acento=lila]{--acc:#c3a6e0}             :root[data-modo=light][data-acento=lila]{--acc:#6a44a3}
+:root[data-acento=turquesa]{--acc:#7fd1c7}         :root[data-modo=light][data-acento=turquesa]{--acc:#0f6b63}
+:root[data-acento=rosa]{--acc:#f0a6c8}             :root[data-modo=light][data-acento=rosa]{--acc:#a3305f}
+:root[data-acento=grafito]{--acc:#d8d4d1}          :root[data-modo=light][data-acento=grafito]{--acc:#3d3937}
+:root[data-acento=azulneon]{--acc:#2fd5ff;--acc-glow:0 0 10px rgba(47,213,255,.5);--acc-tshadow:0 0 8px rgba(47,213,255,.55)}
+:root[data-modo=light][data-acento=azulneon]{--acc:#006a8a;--acc-glow:none;--acc-tshadow:none}
 :root[data-acento=rojo]{--acc:#ff3352;--acc-glow:0 0 10px rgba(255,51,82,.5);--acc-tshadow:0 0 8px rgba(255,51,82,.55)}
 :root[data-modo=light][data-acento=rojo]{--acc:#c0102c;--acc-glow:none;--acc-tshadow:none}
 /* niveles del calendario: mezcla del acento sobre la superficie */
@@ -289,6 +294,7 @@ dialog.sheet{margin:auto auto 0;width:100%;max-width:480px;border-radius:10px 10
 .modrow small{display:block;font-size:13px;color:var(--granite)}
 .pfprev{margin:4px 0 18px;padding:14px 0;border-top:1px solid var(--ash);border-bottom:1px solid var(--ash);display:flex;align-items:center;gap:12px}
 .pfprev .av{cursor:default}
+.av.conf{overflow:hidden}.av.conf img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .pfprev span{font-size:16px;overflow-wrap:anywhere}
 .sws{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;color:var(--granite);font-size:12px;min-width:48px;padding:4px 0}
@@ -399,7 +405,7 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 
 /* ---------- reporte PDF (1.9.0): solo existe al imprimir; papel blanco sin importar el tema ---------- */
 :root{--p-paper:#ffffff;--p-ink:#141210;--p-ink2:#5c5552;--p-ink3:#6f6865;--p-rule:#d8d4d1;--p-rule2:#ebe7e3;--p-acc:#3d7a32}
-:root[data-acento=azul]{--p-acc:#25609e} :root[data-acento=ambar]{--p-acc:#855600} :root[data-acento=lila]{--p-acc:#6a44a3} :root[data-acento=rojo]{--p-acc:#c0102c}
+:root[data-acento=azul]{--p-acc:#25609e} :root[data-acento=ambar]{--p-acc:#855600} :root[data-acento=lila]{--p-acc:#6a44a3} :root[data-acento=rojo]{--p-acc:#c0102c} :root[data-acento=turquesa]{--p-acc:#0f6b63} :root[data-acento=rosa]{--p-acc:#a3305f} :root[data-acento=grafito]{--p-acc:#3d3937} :root[data-acento=azulneon]{--p-acc:#006a8a}
 :root{--p-l1:color-mix(in srgb,var(--p-acc) 16%,var(--p-paper));--p-l2:color-mix(in srgb,var(--p-acc) 38%,var(--p-paper));--p-mid:color-mix(in srgb,var(--p-acc) 55%,var(--p-paper))}
 #rep{display:none}
 @page{size:letter portrait;margin:0.6in 0.65in 0.7in;
@@ -575,7 +581,7 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
     </div>
 
     <div class="sec"><span class="n">02</span><span class="t">Proyecto y actividades</span><i class="rule"></i></div>
-    <div class="field"><label class="m" for="proy">Proyecto</label><input type="text" id="proy" list="proyList" placeholder="Casa Cuatro" autocomplete="off"><datalist id="proyList"></datalist><div class="chips" id="proyChips" style="margin-top:10px"></div></div>
+    <div class="field"><label class="m" for="proy">Proyecto</label><input type="text" id="proy" list="proyList" placeholder="Nombre del proyecto" autocomplete="off"><datalist id="proyList"></datalist><div class="chips" id="proyChips" style="margin-top:10px"></div></div>
 
     <button class="acc" id="accBtn" type="button" aria-expanded="false" aria-controls="accBody">
       <span class="m" style="color:var(--bone)">Actividad</span>
@@ -767,6 +773,7 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
   <div class="field"><label class="m" for="pfEmp">Empresa o marca</label><input type="text" id="pfEmp" placeholder="Opcional · vacío no aparece" autocomplete="organization">
     <div class="m" style="margin-top:6px;color:var(--granite);text-transform:none;letter-spacing:0">Sale arriba del nombre del módulo y en los PDF. Déjalo vacío para quitarlo.</div></div>
   <div class="pfprev"><span class="av" id="pfAv" aria-hidden="true"></span><span id="pfPrev"></span></div>
+  <div class="ob2" style="margin:-6px 0 16px"><label class="ghost" for="pfFotoIn" style="cursor:pointer">Subir foto<input type="file" id="pfFotoIn" accept="image/*" hidden></label><button class="ghost" type="button" id="pfFotoQ" hidden>Quitar foto</button></div>
   <button class="primary" id="pfSave" type="button">Guardar perfil</button>
   <div class="msg m" id="pfMsg" role="status"></div>
 </dialog>
@@ -841,7 +848,7 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
 
 <dialog id="obNuevaSheet" class="sheet" aria-labelledby="obNuevaH" tabindex="-1">
   <div class="sh"><h2 id="obNuevaH">Nueva obra</h2><button class="link" type="button" data-close>Cancelar</button></div>
-  <div class="field"><label class="m" for="obNuevaNom">Nombre de la obra</label><input type="text" id="obNuevaNom" placeholder="Ej. Casa Cuatro" autocomplete="off"></div>
+  <div class="field"><label class="m" for="obNuevaNom">Nombre de la obra</label><input type="text" id="obNuevaNom" placeholder="Ej. Casa Jardín" autocomplete="off"></div>
   <button class="primary" type="button" id="obNuevaOk">Crear obra</button>
 </dialog>
 
@@ -864,7 +871,7 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
   <div class="sh"><h2 id="fotoH">Foto</h2><button class="link" type="button" data-close>Listo</button></div>
   <img id="fotoImg" class="fotoprev" alt="">
   <button class="destbtn" type="button" id="fotoDest" aria-pressed="false"><span><b>Foto destacada</b><small>Ocupa su propio renglón en el reporte, más grande y con la descripción al lado.</small></span><i class="tg" aria-hidden="true"></i></button>
-  <div class="field" style="margin-top:16px"><label class="m" for="fotoDesc">Descripción general</label><textarea id="fotoDesc" rows="2" placeholder="Ej. Colado de losa de entrepiso"></textarea></div>
+  <div class="field" style="margin-top:16px"><label class="m" for="fotoDesc">Descripción general</label><textarea id="fotoDesc" rows="2" placeholder="Qué se ve en la foto"></textarea><span class="m" style="display:block;margin-top:6px;color:var(--granite);text-transform:none;letter-spacing:0">También se agrega a Actividades del día.</span></div>
   <div class="ob2"><div class="field"><label class="m" for="fotoTramo">Tramo</label><input type="text" id="fotoTramo" list="tramoList" placeholder="B–C" autocomplete="off"><datalist id="tramoList"></datalist></div><div class="field"><label class="m" for="fotoEje">Eje</label><input type="text" id="fotoEje" list="ejeList" placeholder="3–4" autocomplete="off"><datalist id="ejeList"></datalist></div></div>
   <div class="field"><label class="m" for="fotoNivel">Nivel o zona (opcional)</label><input type="text" id="fotoNivel" list="nivelList" placeholder="Planta alta" autocomplete="off"><datalist id="nivelList"></datalist></div>
   <div class="field"><label class="m" for="fotoDet">Detalle técnico (opcional)</label><input type="text" id="fotoDet" placeholder="f'c 250 kg/cm², varilla 3/8&quot;" autocomplete="off"></div>
@@ -938,7 +945,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.15.1', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.16.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1529,7 +1536,7 @@ $('#bkIn').addEventListener('change',async e=>{
     if(!days||typeof days!=='object')throw new Error('formato');
     // Une el respaldo con lo que ya hay: mismo registro (id) se reemplaza, los demás se suman.
     const cur=JSON.parse(JSON.stringify(db.all()));let n=0;
-    if(days.perfil&&days.perfil.perfil&&typeof days.perfil.perfil==='object')cur.perfil={perfil:{nombre:String(days.perfil.perfil.nombre||''),titulo:String(days.perfil.perfil.titulo||''),empresa:String(days.perfil.perfil.empresa||'')}};
+    if(days.perfil&&days.perfil.perfil&&typeof days.perfil.perfil==='object')cur.perfil={perfil:{nombre:String(days.perfil.perfil.nombre||''),titulo:String(days.perfil.perfil.titulo||''),empresa:String(days.perfil.perfil.empresa||''),foto:/^data:image\/(jpeg|png|webp);base64,/.test(days.perfil.perfil.foto||'')?days.perfil.perfil.foto:''}};
     Object.keys(days).forEach(k=>{
       const inc=(days[k]&&Array.isArray(days[k].entries))?days[k].entries:[];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!inc.length)return;
       const map=new Map(((cur[k]&&cur[k].entries)||[]).map(x=>[x.id,x]));inc.forEach(x=>{if(x&&x.id){map.set(x.id,x);n++}});
@@ -1541,32 +1548,39 @@ $('#bkIn').addEventListener('change',async e=>{
 
 /* ---------- módulos y perfil ---------- */
 const TITS=[['','Sin título'],['Arq.','Arq.'],['Ing.','Ing.'],['otro','Otro']];
-let perfil={nombre:'',titulo:'',empresa:''}, pfT='';
+let perfil={nombre:'',titulo:'',empresa:'',foto:''}, pfT='', pfFoto='';
 // Texto chico del encabezado y de los PDF: la empresa o marca del perfil; si está vacía, el nombre de la app.
 function renderMarca(){const e=(perfil.empresa||'').trim();$('.mt').textContent=e||'Bitácora Actividades';const t=$('#pTab');if(t){t.textContent=perfil.nombre?'Pestaña '+perfil.nombre.toUpperCase():'';}}
 const fullName=(t,n)=>[t,n].map(s=>(s||'').trim()).filter(Boolean).join(' ');
-function paintAv(b,n){n=(n||'').trim();if(n)b.textContent=n[0].toLocaleUpperCase('es-MX');else b.innerHTML=SVG.user}
-function renderAv(){const b=$('#avBtn');paintAv(b,perfil.nombre);b.setAttribute('aria-label',perfil.nombre?'Perfil de '+fullName(perfil.titulo,perfil.nombre):'Crear perfil')}
+function paintAv(b,n,foto){n=(n||'').trim();b.classList.toggle('conf',!!foto);if(foto){b.innerHTML='';const im=el('img');im.alt='';im.src=foto;b.append(im)}else if(n)b.textContent=n[0].toLocaleUpperCase('es-MX');else b.innerHTML=SVG.user}
+function renderAv(){const b=$('#avBtn');paintAv(b,perfil.nombre,perfil.foto);b.setAttribute('aria-label',perfil.nombre?'Perfil de '+fullName(perfil.titulo,perfil.nombre):'Crear perfil')}
 const pfTitulo=()=>pfT==='otro'?$('#pfOtro').value.trim():pfT;
 function pfRender(){
   const c=$('#pfTit');c.innerHTML='';
   TITS.forEach(([v,l])=>{const b=el('button','q',l);b.type='button';b.setAttribute('aria-pressed',String(pfT===v));
     b.addEventListener('click',()=>{pfT=v;pfRender();if(v==='otro')$('#pfOtro').focus()});c.append(b)});
   $('#pfOtro').hidden=pfT!=='otro';
-  const n=$('#pfNom').value;paintAv($('#pfAv'),n);
+  const n=$('#pfNom').value;paintAv($('#pfAv'),n,pfFoto);$('#pfFotoQ').hidden=!pfFoto;
   $('#pfPrev').textContent=n.trim()?fullName(pfTitulo(),n):'Sin nombre todavía';
   $('#pfPrev').style.color=n.trim()?'var(--bone)':'var(--granite)';
 }
 function openPerfil(){
-  $('#pfNom').value=perfil.nombre||'';$('#pfEmp').value=perfil.empresa||'';
+  $('#pfNom').value=perfil.nombre||'';$('#pfEmp').value=perfil.empresa||'';pfFoto=perfil.foto||'';
   const t=perfil.titulo||'';pfT=(t===''||t==='Arq.'||t==='Ing.')?t:'otro';$('#pfOtro').value=pfT==='otro'?t:'';
   $('#pfMsg').textContent='';pfRender();$('#pfSheet').showModal();
   // El teléfono enfoca el primer campo y abre el teclado; dejar el foco en la hoja para que se vea completa.
   const nb=document.activeElement;if(nb&&nb.id==='pfNom'){nb.blur();$('#pfSheet').focus()}
 }
 ['pfNom','pfOtro'].forEach(i=>$('#'+i).addEventListener('input',pfRender));
+// Foto de perfil: se recorta al centro en cuadrado y se guarda chica (192 px) dentro del perfil, así entra en el respaldo.
+$('#pfFotoIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){bm=await createImageBitmap(f)}
+    const S=192,l=Math.min(bm.width,bm.height),c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(bm,(bm.width-l)/2,(bm.height-l)/2,l,l,0,0,S,S);
+    pfFoto=c.toDataURL('image/jpeg',0.82);pfRender();$('#pfMsg').className='msg m';$('#pfMsg').textContent='Toca Guardar perfil para conservarla.'}
+  catch(err){$('#pfMsg').className='msg m err';$('#pfMsg').textContent='No se pudo leer la foto.'}});
+$('#pfFotoQ').addEventListener('click',()=>{pfFoto='';pfRender()});
 $('#pfSave').addEventListener('click',async()=>{
-  const p={nombre:$('#pfNom').value.trim(),titulo:pfTitulo(),empresa:$('#pfEmp').value.trim()};
+  const p={nombre:$('#pfNom').value.trim(),titulo:pfTitulo(),empresa:$('#pfEmp').value.trim(),foto:pfFoto||''};
   const m=$('#pfMsg');
   if(!db){m.className='msg m err';m.textContent='No se pudo guardar.';return}
   $('#pfSave').disabled=true;m.className='msg m';m.textContent='Guardando…';
@@ -1582,7 +1596,7 @@ renderAv();renderMarca();
 /* ---------- tema (se guarda aparte de los registros) ---------- */
 const TK='bitacora-actividades:tema';
 const MODOS=[['sistema','Sistema'],['oscuro','Oscuro'],['claro','Claro']];
-const ACC={verde:['Verde','#a0ca92','#3d7a32'],azul:['Azul','#8fb8de','#25609e'],ambar:['Ámbar','#e6c27a','#855600'],lila:['Lila','#c3a6e0','#6a44a3'],rojo:['Rojo neón','#ff3352','#c0102c']};
+const ACC={verde:['Verde','#a0ca92','#3d7a32'],azul:['Azul','#8fb8de','#25609e'],ambar:['Ámbar','#e6c27a','#855600'],lila:['Lila','#c3a6e0','#6a44a3'],turquesa:['Turquesa','#7fd1c7','#0f6b63'],rosa:['Rosa','#f0a6c8','#a3305f'],grafito:['Grafito','#d8d4d1','#3d3937'],rojo:['Rojo neón','#ff3352','#c0102c'],azulneon:['Azul neón','#2fd5ff','#006a8a']};
 const FICHAS={elevada:'Elevada',tintada:'Tintada',contorno:'Contorno',papel:'Papel'};
 const mqLight=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):{matches:false,addEventListener(){}};
 function cleanTema(t){t=t||{};return{modo:MODOS.some(m=>m[0]===t.modo)?t.modo:'oscuro',acento:ACC[t.acento]?t.acento:'verde',ficha:FICHAS[t.ficha]?t.ficha:'elevada'}}
@@ -1613,7 +1627,7 @@ $('#ver').textContent='Bitácora Actividades · v'+APP_VERSION;
 /* ---------- Ajustes: Perfil, Tema, Horas e Información (cada uno en su hoja, con "‹ Ajustes") ---------- */
 function irA(de,a){const d=$('#'+de);if(d.open)d.close();const n=$('#'+a);if(!n.open)n.showModal();n.focus()}
 function renderAjustes(){
-  paintAv($('#ajAv'),perfil.nombre);$('#ajNom').textContent=perfil.nombre?perfil.nombre:'Sin nombre';
+  paintAv($('#ajAv'),perfil.nombre,perfil.foto);$('#ajNom').textContent=perfil.nombre?perfil.nombre:'Sin nombre';
   $('#ajTit').textContent=perfil.nombre?(perfil.titulo||'Sin título'):'Toca Perfil para agregarlo';
   $('#ajHorasR').textContent=`${HS.captura==='reloj'?'Reloj':'Ruedas'} · cada ${HS.paso} min · ${HS.hora} h · ${HS.app==='dec'?'Decimal':'h:mm'}`;
   $('#ajInfoR').textContent=`Versión ${APP_VERSION} · créditos`;$('#ajVer').textContent='Bitácora Actividades · v'+APP_VERSION;
@@ -1800,15 +1814,23 @@ $('#oFotoIn').addEventListener('change',async e=>{
   if(n){m.className=anchas?'msg m err':'msg m';m.textContent=anchas?`${n} ${n===1?'foto agregada':'fotos agregadas'}. ${anchas} no ${anchas===1?'es':'son'} 3:4 ni 4:3; revisa cómo se ven.`:`${n} ${n===1?'foto agregada':'fotos agregadas'}. Toca una para describirla.`}
 });
 let fotoAct=null;
+// La descripción de la foto también va a "Actividades del día" (sin repetir). Si cambias la descripción, se cambia ahí;
+// si borras la actividad a mano, la foto conserva su descripción.
+const mismaAct=(a,b)=>a.trim().toLocaleLowerCase('es-MX')===b.trim().toLocaleLowerCase('es-MX');
+function actDeFoto(p,f,antes){const d=(f.desc||'').trim();if(d===(antes||'').trim()&&(!d||p.actividades.some(a=>mismaAct(a,d))))return;
+  const otras=p.fotos.filter(x=>x!==f&&x.actFoto&&mismaAct(x.actFoto,f.actFoto||'')).length;
+  if(f.actFoto&&!otras){const i=p.actividades.findIndex(a=>mismaAct(a,f.actFoto));if(i>=0){if(d&&!p.actividades.some((a,j)=>j!==i&&mismaAct(a,d)))p.actividades[i]=d;else p.actividades.splice(i,1)}}
+  if(d&&!p.actividades.some(a=>mismaAct(a,d)))p.actividades.push(d);
+  f.actFoto=d}
 function listaUsados(campo){const s=new Set();const o=obra();Object.keys(OB.partes).forEach(k=>{if(k.startsWith(o.id+'|'))OB.partes[k].fotos.forEach(f=>{if(f[campo])s.add(f[campo])})});return[...s].slice(-12)}
-function abrirFoto(p,f){fotoAct={p,f};
+function abrirFoto(p,f){fotoAct={p,f,desc0:f.desc||''};
   fotoURL(f.id).then(u=>{$('#fotoImg').src=u});$('#fotoDest').setAttribute('aria-pressed',String(!!f.dest));
   $('#fotoDesc').value=f.desc;$('#fotoTramo').value=f.tramo;$('#fotoEje').value=f.eje;$('#fotoNivel').value=f.nivel;$('#fotoDet').value=f.detalle;
   [['tramoList','tramo'],['ejeList','eje'],['nivelList','nivel']].forEach(([l,c])=>{$('#'+l).innerHTML='';listaUsados(c).forEach(v=>{const op=el('option');op.value=v;$('#'+l).append(op)})});
   $('#fotoH').textContent='Foto '+pad(p.fotos.indexOf(f)+1);$('#fotoSheet').showModal();$('#fotoSheet').focus()}
 [['fotoDesc','desc'],['fotoTramo','tramo'],['fotoEje','eje'],['fotoNivel','nivel'],['fotoDet','detalle']].forEach(([id,c])=>$('#'+id).addEventListener('input',()=>{if(!fotoAct)return;fotoAct.f[c]=$('#'+id).value;fotoAct.f.mod=ahoraMs();const pp=fotoAct.p;clearTimeout(txT);txT=setTimeout(()=>tocarParte(pp),300)}));
 $('#fotoDest').addEventListener('click',()=>{if(!fotoAct)return;const f=fotoAct.f;f.dest=!f.dest;f.mod=ahoraMs();$('#fotoDest').setAttribute('aria-pressed',String(f.dest));tocarParte(fotoAct.p)});
-$('#fotoSheet').addEventListener('close',()=>{if(fotoAct){tocarParte(fotoAct.p);fotoAct=null;renderParte()}});
+$('#fotoSheet').addEventListener('close',()=>{if(fotoAct){actDeFoto(fotoAct.p,fotoAct.f,fotoAct.desc0);tocarParte(fotoAct.p);fotoAct=null;renderParte()}});
 let fotoArm=false;
 $('#fotoBorrar').addEventListener('click',async()=>{if(!fotoAct)return;
   if(!fotoArm){fotoArm=true;$('#fotoBorrar').textContent='Toca otra vez para quitarla';setTimeout(()=>{fotoArm=false;$('#fotoBorrar').textContent='Quitar foto'},3500);return}
@@ -2225,7 +2247,7 @@ function start(){
   try{db=localDb()}catch(e){$('#regList').innerHTML='<div class="state"><b>No se pudo abrir tu bitácora</b>El navegador no permite guardar datos. Revisa que no estés en modo incógnito.</div>';resetForm(false);return}
   base='bitacora';
   db.collection(base).onSnapshot(snap=>{
-    docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:'',empresa:''},v&&v.perfil);renderMarca();return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
+    docs=new Map();snap.docs.forEach(d=>{const v=d.data();if(d.id==='perfil'){perfil=Object.assign({nombre:'',titulo:'',empresa:'',foto:''},v&&v.perfil);renderMarca();return}if(v&&Array.isArray(v.entries)&&v.entries.length)docs.set(d.id,v.entries)});
     const primera=!loaded;loaded=true;renderAll();renderAv();
     if(primera)resetForm(false);else renderRec()
   });

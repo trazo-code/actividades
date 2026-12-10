@@ -5,6 +5,15 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.16.0] — 2026-12-09
+### Agregado
+- **Más colores de acento** en Ajustes › Tema: Turquesa, Rosa y Grafito. Al final quedan juntos **Rojo neón** y su par, **Azul neón**, con el mismo brillo en modo oscuro. Todos tienen su versión para modo claro con buen contraste.
+- **Foto de perfil** en Ajustes › Perfil: Subir foto o Quitar foto. Se recorta al centro en círculo y se guarda pequeña dentro del perfil, así también entra en el respaldo.
+- **La descripción de cada foto se agrega a Actividades del día** sin repetirse. Si cambias la descripción, la actividad cambia; si la borras, se quita, salvo que otra foto tenga la misma.
+
+### Cambiado
+- Los textos de ejemplo de los campos ya no mencionan obras reales.
+
 ## [1.15.1] — 2026-12-09
 ### Corregido
 - Al quitar una foto, ahora también sale de su hoja armada (antes la hoja la seguía contando).
