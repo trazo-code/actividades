@@ -5,6 +5,22 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.18.0] — 2026-12-10
+### Agregado
+- **Imprimir el reporte por partes**: con más de 20 hojas aparece "Imprimir por partes" (Todas, 1–20, 21–40…). Cada parte se guarda como su propio PDF y, al terminar, la app propone las hojas siguientes. La numeración "Hoja X de N" se respeta.
+- **Respaldo "Solo cambios"**: lleva únicamente lo nuevo, lo editado y lo **borrado** desde el último respaldo, en un archivo chico. Sirve para pasar el trabajo entre el teléfono y la PC.
+- En Resumen › Respaldo: fecha del último respaldo, cuántos cambios hay sin respaldar (en naranja si pasan más de 3 días), cuánto espacio usa la app y si el navegador la protege contra el borrado automático.
+
+### Cambiado
+- **Fotos a la medida del reporte**: con 3 o más fotos por hoja se imprime una copia de 1100 px, que se hace una sola vez y se guarda. Pesa cerca de la mitad y usa mucha menos memoria al armar el PDF; impresa se ve igual. Con 2 fotos por hoja se sigue usando la foto completa.
+- **Miniaturas** en la lista de fotos del parte, al armar hojas y en los planos: la app ya no carga cada foto completa para mostrar un cuadrito.
+- **Importar un respaldo** ahora se queda con lo más reciente según la fecha de cambio. Un respaldo viejo ya no deshace lo que editaste después, ni revive lo que borraste. Ya no vuelve a guardar fotos que ya existen. Avisa si alguna foto no se pudo leer.
+- El respaldo completo lleva la hora en el nombre del archivo.
+
+### Corregido
+- Al reducir fotos, la memoria de la foto original se suelta enseguida. Antes, al agregar muchas fotos seguidas, se iba acumulando.
+- Después de imprimir el reporte de obra se liberan las fotos que se cargaron para el PDF.
+
 ## [1.17.0] — 2026-12-09
 ### Agregado
 - **Puestos con abreviación** al agregar una persona: se elige de la lista (Maestro de obra → Mtro., Oficial albañil → Of. alb., Ayudante → Ayte., Arquitecto → Arq., Ingeniero → Ing., Supervisor → Sup., Propietario → Prop., etc.) o se escribe uno propio. Debajo se ve cómo saldrá en el reporte. Es el perfil "Obra"; más adelante se pueden sumar perfiles de otras profesiones.

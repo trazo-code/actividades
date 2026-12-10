@@ -423,6 +423,8 @@ dialog.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:
 .hoja .k{font-family:var(--mono);font-size:11px;color:var(--stone)}.hoja b{font-weight:400;font-size:14px;display:block;overflow-wrap:anywhere}.hoja small{display:block;font-size:12px;color:var(--stone);margin-top:2px}
 .hoja .pt{font-family:var(--mono);font-size:9px;text-transform:uppercase;border:1px solid var(--ash);color:var(--bone);padding:2px 5px;border-radius:2px;white-space:nowrap}
 .hoja small.w{color:var(--warn)}
+#bkEstado.w,#bkEsp.w{color:var(--warn)}
+#rParte button{border-top:1px solid var(--ash);margin-top:-1px}
 .hfotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .hfotos button{position:relative;aspect-ratio:3/4;padding:0;border:1px solid var(--ash);border-radius:4px;overflow:hidden;background:var(--lift);cursor:pointer}
 .hfotos img{width:100%;height:100%;object-fit:cover;display:block;opacity:.45}.hfotos button[aria-pressed=true] img{opacity:1}
@@ -648,10 +650,13 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
 
 <div class="sec"><span class="n">05</span><span class="t">Respaldo</span><i class="rule"></i></div>
     <div style="display:grid;gap:8px">
-      <button class="ghost" id="bkOut" type="button">Exportar respaldo</button>
+      <button class="ghost" id="bkOut" type="button">Exportar respaldo completo</button>
+      <button class="ghost" id="bkCambios" type="button">Solo cambios</button>
       <label class="ghost" for="bkIn" style="cursor:pointer">Importar respaldo<input type="file" id="bkIn" accept=".json,application/json" hidden></label>
     </div>
-    <p class="note">Tus registros viven solo en este teléfono. Exporta un respaldo de vez en cuando; si cambias de teléfono o borras los datos del navegador, lo importas aquí.</p>
+    <p class="m" id="bkEstado" style="margin-top:10px"></p>
+    <p class="note">Tus registros y fotos viven solo en este dispositivo. <b>Completo</b> lleva todo; <b>Solo cambios</b> lleva lo nuevo, lo editado y lo borrado desde el último respaldo (archivo chico). Para pasar el trabajo a otro dispositivo, importa los archivos en orden y trabaja en uno a la vez. Importar nunca borra lo que hay aquí, salvo lo que se borró en el otro dispositivo.</p>
+    <p class="note" id="bkEsp"></p>
     <div class="msg m" id="bkmsg" role="status"></div>
     <div class="m ver" id="ver"></div>
   </section>
@@ -707,6 +712,9 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
     <div id="rInc" style="margin-top:14px"></div>
     <div class="sec"><span class="n">05</span><span class="t">Hojas</span><i class="rule"></i><span class="m" id="rHojasN"></span></div>
     <div id="rHojas"></div>
+    <div id="rParteBox" hidden><span class="m lbl" style="margin-top:18px">Imprimir por partes</span>
+    <div class="opt" id="rParte" role="group" aria-label="Qué hojas imprimir" style="--n:4;margin-top:0;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-flow:row"></div>
+    <p class="note" id="rParteNote" style="margin-top:6px"></p></div>
     <button class="primary" type="button" id="rPdf" style="margin-top:22px">Guardar PDF</button>
     <p class="note">El membrete (estilo, color y elementos) se cambia en Obra. En la ventana de impresión elige <b>Guardar como PDF</b>.</p>
     <div class="msg m" id="rMsg" role="status"></div>
@@ -947,7 +955,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.17.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.18.0', APP_FECHA='10 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1118,6 +1126,7 @@ $('#accBtn').addEventListener('click',()=>{const o=$('#accBody').classList.toggl
 const monthKeys=()=>{const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();return Array.from({length:n},(_,i)=>`${y}-${pad(m)}-${pad(i+1)}`)};
 async function writeDay(k,entries){
   const ref=db.collection(base).doc(k);
+  const ids=new Set(entries.map(x=>x.id));(docs.get(k)||[]).forEach(x=>{if(!ids.has(x.id))borrado('j',k+'|'+x.id)});
   if(!entries.length){docs.delete(k);await ref.delete()}
   else{entries.sort((a,b)=>(a.ini||'99:99').localeCompare(b.ini||'99:99'));docs.set(k,entries);await ref.set({date:k,entries})}
 }
@@ -1304,7 +1313,7 @@ async function save(){
   const k=g('fecha');if(!k){say('Elige la fecha.',true);return}
   const ini=toStr(dec('e')),fin=toStr(dec('s'));
   if(ini===fin){say('La entrada y la salida no pueden ser la misma hora.',true);return}
-  const entry={id:editing?editing.id:newId(),lugar,ini,fin,proyecto:up(g('proy')),lines:lines.map(t=>t.trim()).filter(Boolean)};
+  const entry={id:editing?editing.id:newId(),lugar,ini,fin,proyecto:up(g('proy')),lines:lines.map(t=>t.trim()).filter(Boolean),mod:Date.now()};
   // Recordatorio si el horario sigue sin confirmar (se guarda tocando otra vez).
   const firmaH='h'+k+ini+fin;
   if(!horaOk&&!editing&&hrConf!==firmaH){hrConf=firmaH;say(`El horario está sin confirmar (${hora(ini)} a ${hora(fin)}). Ajústalo en el reloj o toca otra vez para guardarlo así.`,true);$('#save').textContent='Guardar con este horario';return}
@@ -1438,7 +1447,7 @@ function renderMisc(){
   $('#proyList').innerHTML='';names.forEach(n=>{const o=el('option');o.value=n;$('#proyList').append(o)});
   const c=$('#proyChips');c.innerHTML='';names.slice(0,4).forEach(p=>{const b=el('button','q',p);b.type='button';b.addEventListener('click',()=>{$('#proy').value=p;upd()});c.append(b)});
 }
-function renderAll(){renderMisc();renderReg();renderRes()}
+function renderAll(){renderMisc();renderReg();renderRes();setTimeout(()=>{try{renderBk()}catch(e){}},0)}
 $$('[data-mnav] button').forEach(b=>b.addEventListener('click',()=>{const [y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+Number(b.dataset.d),1);ym=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;renderAll()}));
 $$('#nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 
@@ -1524,27 +1533,64 @@ $('#pdf').addEventListener('click',pdf);
 $('#copy').addEventListener('click',copyTable);$('#csv').addEventListener('click',csv);$('#dlgClose').addEventListener('click',()=>$('#dlg').close());
 
 /* ---------- respaldo ---------- */
-$('#bkOut').addEventListener('click',async()=>{
-  $('#bkmsg').textContent='Preparando respaldo…';
-  const obraR=await obraRespaldo().catch(()=>null);
-  const text=JSON.stringify({app:'bitacora-actividades',version:1,exported:new Date().toISOString(),days:db.all(),tema:tema,horas:HS,obra:obraR},null,1);
-  const res=await shareOrDownload(`bitacora-respaldo-${todayKey}.json`,text,'application/json');
-  $('#bkmsg').textContent=res==='cancel'?'Cancelado.':'Respaldo listo.';
-});
+async function exportarRespaldo(soloCambios){
+  const RS=leerJ(RK,{}),desde=soloCambios?RS.ult:0;if(soloCambios&&!desde)return;
+  const t0=Date.now();$('#bkmsg').className='msg m';$('#bkmsg').textContent='Preparando respaldo…';
+  try{
+    const obraR=await obraRespaldo(desde||0);let days=db.all();
+    if(desde){const d={perfil:days.perfil};Object.keys(days).forEach(k=>{const e=(days[k]&&days[k].entries)||[];const c=e.filter(x=>(x.mod||0)>desde);if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&c.length)d[k]={date:k,entries:c}});days=d}
+    const borr=leerJ(BK,[]).filter(x=>!desde||x.t>desde);
+    const text=JSON.stringify({app:'bitacora-actividades',version:1,tipo:desde?'cambios':'completo',desde:desde?new Date(desde).toISOString():null,exported:new Date(t0).toISOString(),days,tema:tema,horas:HS,obra:obraR,borrados:borr},null,1);
+    const hh=new Date(t0),hm=String(hh.getHours()).padStart(2,'0')+String(hh.getMinutes()).padStart(2,'0');
+    const res=await shareOrDownload(`bitacora-${desde?'cambios':'respaldo'}-${todayKey}-${hm}.json`,text,'application/json');
+    if(res==='cancel'){$('#bkmsg').textContent='Cancelado.';return}
+    try{localStorage.setItem(RK,JSON.stringify({ult:t0,tipo:desde?'cambios':'completo'}))}catch(e){}
+    $('#bkmsg').textContent=(desde?'Respaldo de cambios listo · ':'Respaldo completo listo · ')+tamTxt(text.length)+'.';renderBk();
+  }catch(err){$('#bkmsg').className='msg m err';$('#bkmsg').textContent='No se pudo armar el respaldo. Si tienes muchas fotos, prueba "Solo cambios".'}
+}
+const tamTxt=b=>b>=1048576?(b/1048576).toFixed(b>=1e8?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+$('#bkOut').addEventListener('click',()=>exportarRespaldo(false));
+$('#bkCambios').addEventListener('click',()=>exportarRespaldo(true));
+// Cuántos cambios hay desde el último respaldo y cuánto espacio usa la app.
+function cambiosDesde(t){if(!t)return null;let n=0;const all=db.all();Object.keys(all).forEach(k=>{((all[k]&&all[k].entries)||[]).forEach(x=>{if((x.mod||0)>t)n++})});
+  OB.obras.forEach(o=>{if((o.mod||0)>t)n++});Object.values(OB.partes).forEach(p=>{if((p.mod||0)>t)n++});OB.plantillas.forEach(p=>{if((p.mod||0)>t)n++});n+=leerJ(BK,[]).filter(x=>x.t>t).length;return n}
+async function renderBk(){const RS=leerJ(RK,{}),n=cambiosDesde(RS.ult),E=$('#bkEstado');if(!E)return;
+  $('#bkCambios').disabled=!RS.ult||!n;$('#bkCambios').textContent=RS.ult?(n?`Solo cambios (${n})`:'Solo cambios · sin cambios'):'Solo cambios · primero un completo';
+  let t='';if(RS.ult){const dias=Math.floor((Date.now()-RS.ult)/864e5);t=`Último respaldo: ${fechaCorta(key(new Date(RS.ult)))}${dias?` · hace ${dias} ${dias===1?'día':'días'}`:' · hoy'}`}else t='Aún no hay respaldo desde la versión 1.18.0.';
+  E.textContent=t;E.className='m'+((!RS.ult||(n&&Date.now()-RS.ult>3*864e5))?' w':'');
+  const S=$('#bkEsp');if(S&&navigator.storage){let tx='';try{if(navigator.storage.estimate){const e=await navigator.storage.estimate();tx='Espacio que usa la app: '+tamTxt(e.usage||0)}}catch(e){}
+    let pr=null;try{if(navigator.storage.persisted)pr=await navigator.storage.persisted()}catch(e){}
+    S.textContent=tx+(pr===true?' · protegido contra borrado automático':pr===false?' · sin protección: el navegador podría borrarlo si falta espacio':'');S.className='note'+(pr===false?' w':'')}}
 $('#bkIn').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   try{
     const data=JSON.parse(await f.text());const days=data&&data.days;
     if(!days||typeof days!=='object')throw new Error('formato');
     // Une el respaldo con lo que ya hay: mismo registro (id) se reemplaza, los demás se suman.
-    const cur=JSON.parse(JSON.stringify(db.all()));let n=0;
+    const cur=JSON.parse(JSON.stringify(db.all()));let n=0;const gana=(a,b)=>!b||(a.mod||0)>=(b.mod||0);
+    // lo que ya se borró aquí no revive con un respaldo más viejo
+    const BL=new Map(leerJ(BK,[]).map(x=>[x.k+'|'+x.id,x.t])),vivo=(k,id,m)=>!(BL.has(k+'|'+id)&&(m||0)<=BL.get(k+'|'+id));
     if(days.perfil&&days.perfil.perfil&&typeof days.perfil.perfil==='object')cur.perfil={perfil:{nombre:String(days.perfil.perfil.nombre||''),titulo:String(days.perfil.perfil.titulo||''),empresa:String(days.perfil.perfil.empresa||''),foto:/^data:image\/(jpeg|png|webp);base64,/.test(days.perfil.perfil.foto||'')?days.perfil.perfil.foto:''}};
     Object.keys(days).forEach(k=>{
       const inc=(days[k]&&Array.isArray(days[k].entries))?days[k].entries:[];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!inc.length)return;
-      const map=new Map(((cur[k]&&cur[k].entries)||[]).map(x=>[x.id,x]));inc.forEach(x=>{if(x&&x.id){map.set(x.id,x);n++}});
+      const map=new Map(((cur[k]&&cur[k].entries)||[]).map(x=>[x.id,x]));inc.forEach(x=>{if(x&&x.id&&vivo('j',k+'|'+x.id,x.mod)&&gana(x,map.get(x.id))){map.set(x.id,x);n++}});
       cur[k]={date:k,entries:[...map.values()].sort((a,b)=>(a.ini||'99:99').localeCompare(b.ini||'99:99'))};
     });
-    db.replace(cur);if(data.tema&&typeof data.tema==='object'&&typeof setTema==='function')setTema(data.tema);if(data.horas&&typeof data.horas==='object')setHoras(data.horas);if(data.obra)await obraImportar(data.obra);$('#bkmsg').className='msg m';$('#bkmsg').textContent=n+' registros importados.';
+    // 1.18.0: borrados que vienen en el archivo (solo si lo de aquí no cambió después)
+    const borr=Array.isArray(data.borrados)?data.borrados:[];let nb=0;
+    borr.forEach(b=>{if(!b||!b.id)return;if(b.k==='j'){const [dk,eid]=String(b.id).split('|');const E=cur[dk]&&cur[dk].entries;if(!E)return;const i=E.findIndex(x=>x.id===eid);if(i>=0&&(E[i].mod||0)<=b.t){E.splice(i,1);nb++;if(!E.length)delete cur[dk]}}});
+    $('#bkmsg').className='msg m';$('#bkmsg').textContent='Importando…';
+    db.replace(cur);if(data.tema&&typeof data.tema==='object'&&typeof setTema==='function')setTema(data.tema);if(data.horas&&typeof data.horas==='object')setHoras(data.horas);
+    let ro={n:0,fall:0};if(data.obra)ro=await obraImportar(data.obra)||ro;
+    borr.forEach(b=>{if(!b||!b.id)return;
+      if(b.k==='o'){const o=OB.obras.find(x=>x.id===b.id);if(o&&(o.mod||0)<=b.t){Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).forEach(k=>delete OB.partes[k]);OB.obras=OB.obras.filter(x=>x!==o);if(OB.actual===o.id)OB.actual=OB.obras[0]?OB.obras[0].id:null;nb++}}
+      else if(b.k==='t'){const i=OB.plantillas.findIndex(x=>x.id===b.id);if(i>=0&&(OB.plantillas[i].mod||0)<=b.t){OB.plantillas.splice(i,1);nb++}}
+      else if(b.k==='b'){const usado=OB.obras.some(o=>o.logo===b.id||(o.planos||[]).some(p=>p.img===b.id))||Object.values(OB.partes).some(p=>p.fotos.some(f=>f.id===b.id));if(!usado){fotoQuitarURL(b.id);IDB.del(b.id,false).catch(()=>{})}}});
+    // los borrados recibidos se guardan para pasarlos al siguiente respaldo
+    if(borr.length){const L=leerJ(BK,[]),ya=new Set(L.map(x=>x.k+x.id));borr.forEach(b=>{if(b&&b.id&&!ya.has(b.k+b.id))L.push({k:b.k,id:b.id,t:b.t})});try{localStorage.setItem(BK,JSON.stringify(L))}catch(e){}}
+    obSave();renderObra();renderAll();
+    $('#bkmsg').textContent=`${data.tipo==='cambios'?'Cambios':'Respaldo'} importado: ${n} registros${ro.n?`, ${ro.n} obras`:''}${nb?`, ${nb} borrados aplicados`:''}.`+(ro.fall?` ${ro.fall} fotos no se pudieron leer.`:'');
+    if(ro.fall)$('#bkmsg').className='msg m err';renderBk();
   }catch(err){$('#bkmsg').className='msg m err';$('#bkmsg').textContent='Ese archivo no es un respaldo de la bitácora.'}
 });
 
@@ -1663,6 +1709,10 @@ const INC=[['memb','Membrete'],['act','Actividades del día'],['fotos','Fotos co
 const PBASE=[{id:'base-completa',nombre:'Completa',base:true,hoja:'carta',ori:'h',tam:'4',inc:{memb:1,act:1,fotos:1,pers:1,vis:1,notas:1,mat:1}},
              {id:'base-fotos',nombre:'Solo fotos y avance',base:true,hoja:'carta',ori:'h',tam:'4',inc:{memb:1,act:1,fotos:1,pers:0,vis:0,notas:0,mat:0}}];
 const ahoraMs=()=>Date.now();
+/* 1.18.0 · borrados y último respaldo (claves aparte; no tocan los registros) */
+const BK='bitacora-actividades:borrados',RK='bitacora-actividades:respaldo';
+function leerJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function borrado(tipo,id){const L=leerJ(BK,[]),lim=Date.now()-400*864e5;const N=L.filter(x=>x.t>lim&&!(x.k===tipo&&x.id===id));N.push({k:tipo,id,t:Date.now()});try{localStorage.setItem(BK,JSON.stringify(N))}catch(e){}}
 let OB=(()=>{try{return JSON.parse(localStorage.getItem(OK))}catch(e){return null}})();
 if(!OB||typeof OB!=='object')OB={};
 OB.obras=Array.isArray(OB.obras)?OB.obras:[];OB.partes=OB.partes&&typeof OB.partes==='object'?OB.partes:{};
@@ -1679,10 +1729,19 @@ const IDB={db:null,
   async tx(modo,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f',modo),st=t.objectStore('f');let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
   put(id,b){return this.tx('readwrite',st=>st.put(b,id))},
   get(id){return this.tx('readonly',st=>st.get(id))},
-  del(id){return this.tx('readwrite',st=>st.delete(id))}};
+  has(id){return this.tx('readonly',st=>st.getKey(id)).then(k=>k!==undefined)},
+  // 1.18.0: al borrar una foto también se borran su miniatura (m:) y su copia del reporte (r:), y queda anotado para el respaldo de cambios.
+  del(id,anota){if(anota!==false&&!/^[mr]:/.test(id))borrado('b',id);return this.tx('readwrite',st=>{st.delete('m:'+id);st.delete('r:'+id);return st.delete(id)})}};
 const urlCache=new Map();
 async function fotoURL(id){if(!id)return '';if(urlCache.has(id))return urlCache.get(id);const b=await IDB.get(id).catch(()=>null);if(!b)return '';const u=URL.createObjectURL(b);urlCache.set(id,u);return u}
-function fotoQuitarURL(id){const u=urlCache.get(id);if(u){URL.revokeObjectURL(u);urlCache.delete(id)}}
+/* 1.18.0 · miniaturas (listas) y copias a la medida del reporte, guardadas una sola vez */
+const miniCache=new Map(),miniCola=[];let miniActivas=0;
+async function copiaFoto(id,pre,max){const k=pre+id;let b=await IDB.get(k).catch(()=>null);if(b)return b;const o=await IDB.get(id).catch(()=>null);if(!o)return null;
+  try{b=(await comprimir(o,max)).blob;await IDB.put(k,b).catch(()=>{});return b}catch(e){return o}}
+function miniURL(id){if(!id)return Promise.resolve('');if(miniCache.has(id))return miniCache.get(id);
+  const pr=new Promise(res=>{miniCola.push(async()=>{const b=await copiaFoto(id,'m:',360);res(b?URL.createObjectURL(b):'')});sigMini()});miniCache.set(id,pr);return pr}
+function sigMini(){while(miniActivas<2&&miniCola.length){miniActivas++;miniCola.shift()().finally(()=>{miniActivas--;sigMini()})}}
+function fotoQuitarURL(id){const m=miniCache.get(id);if(m){miniCache.delete(id);m.then(u=>u&&URL.revokeObjectURL(u))}const u=urlCache.get(id);if(u){URL.revokeObjectURL(u);urlCache.delete(id)}}
 // Reduce la foto (lado mayor 1600 px, JPEG) respetando la orientación de la cámara.
 async function comprimir(file,max){
   max=max||1600;let src=null,w,h;
@@ -1690,7 +1749,8 @@ async function comprimir(file,max){
   catch(e){src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)});w=src.naturalWidth;h=src.naturalHeight}
   const k=Math.min(1,max/Math.max(w,h)),cw=Math.round(w*k),ch=Math.round(h*k);
   const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');x.drawImage(src,0,0,cw,ch);
-  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.82));return{blob,w:cw,h:ch};
+  if(src.close)src.close();else if(src.src)URL.revokeObjectURL(src.src); // 1.18.0: suelta la memoria de la foto original
+  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.82));c.width=c.height=0;return{blob,w:cw,h:ch};
 }
 
 /* ---------- módulo actual y navegación ---------- */
@@ -1815,7 +1875,7 @@ async function renderFotos(o,k,p){
     const si=sel?sel.indexOf(f.id):-1,r=el('div','ofoto'+(si>=0?' sel':'')),th=el('button','th');th.type='button';th.setAttribute('aria-label',(sel?'Seleccionar':'Editar')+' foto '+(i+1));if(sel)th.setAttribute('aria-pressed',String(si>=0));
     const im=el('img');im.alt='';im.loading='lazy';th.append(im);if(f.dest)th.append(el('i',null,'Destacada'));
     const hd=hojaDeFoto(p,f.id);th.append(el('span','hb',hd?'H'+hd.n:'auto'),el('span','sk'),el('span','sn',si>=0?String(si+1):''));
-    fotoURL(f.id).then(u=>{im.src=u});
+    miniURL(f.id).then(u=>{im.src=u});
     const tx=el('div','tx');tx.append(el('b',f.desc?null:'vac',`${pad(i+1)} · ${f.desc||'Sin descripción'}`));const u=ubic(f);if(u)tx.append(el('small',null,u));const av=ratioAviso(f);if(av)tx.append(el('small','aviso','⚠ '+av));
     const mv=el('div','mv');[['↑',-1,'Subir'],['↓',1,'Bajar']].forEach(([t,d,l])=>{const b=el('button','ic',t);b.type='button';b.setAttribute('aria-label',l+' foto '+(i+1));b.disabled=(i+d<0||i+d>=fs.length);
       b.addEventListener('click',()=>{const j=i+d;[fs[i],fs[j]]=[fs[j],fs[i]];tocarParte(p);renderFotos(o,k,p)});mv.append(b)});
@@ -1886,7 +1946,7 @@ $('#oBorrar').addEventListener('click',async()=>{const o=obra();if(!o)return;
   if(!borrArm){borrArm=true;$('#oBorrar').textContent='Toca otra vez: se borran sus partes y fotos';setTimeout(()=>{borrArm=false;$('#oBorrar').textContent='Borrar esta obra'},4000);return}
   borrArm=false;$('#oBorrar').textContent='Borrar esta obra';
   Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).forEach(k=>{OB.partes[k].fotos.forEach(f=>{fotoQuitarURL(f.id);IDB.del(f.id).catch(()=>{})});delete OB.partes[k]});
-  if(o.logo)IDB.del(o.logo).catch(()=>{});(o.planos||[]).forEach(p=>IDB.del(p.img).catch(()=>{}));OB.obras=OB.obras.filter(x=>x.id!==o.id);OB.actual=OB.obras[0]?OB.obras[0].id:null;obSave();toast('Obra borrada');renderObra()});
+  if(o.logo)IDB.del(o.logo).catch(()=>{});(o.planos||[]).forEach(p=>IDB.del(p.img).catch(()=>{}));borrado('o',o.id);OB.obras=OB.obras.filter(x=>x.id!==o.id);OB.actual=OB.obras[0]?OB.obras[0].id:null;obSave();toast('Obra borrada');renderObra()});
 
 /* ---------- reporte: opciones y plantillas ---------- */
 const plantillas=()=>{const o=obra();return PBASE.concat(OB.plantillas.filter(p=>!p.obra||(o&&p.obra===o.id)))};
@@ -1938,7 +1998,7 @@ $('#plantOk').addEventListener('click',()=>{const n=$('#plantNom').value.trim();
 $('#rPlantAct').addEventListener('click',()=>{const p=OB.plantillas.find(x=>x.id===OB.rep.plant);if(!p)return;Object.assign(p,cfgDe(OB.rep),{mod:ahoraMs()});obSave();renderRep();toast('Plantilla actualizada')});
 let plantArm=false;
 $('#plantBorrar').addEventListener('click',()=>{if(!plantEd)return;if(!plantArm){plantArm=true;$('#plantBorrar').textContent='Toca otra vez para borrarla';setTimeout(()=>{plantArm=false;$('#plantBorrar').textContent='Borrar esta plantilla'},3500);return}
-  plantArm=false;$('#plantBorrar').textContent='Borrar esta plantilla';OB.plantillas=OB.plantillas.filter(x=>x.id!==plantEd.id);if(OB.rep.plant===plantEd.id)OB.rep.plant='base-completa';obSave();$('#plantSheet').close();renderRep();toast('Plantilla borrada')});
+  plantArm=false;$('#plantBorrar').textContent='Borrar esta plantilla';borrado('t',plantEd.id);OB.plantillas=OB.plantillas.filter(x=>x.id!==plantEd.id);if(OB.rep.plant===plantEd.id)OB.rep.plant='base-completa';obSave();$('#plantSheet').close();renderRep();toast('Plantilla borrada')});
 
 /* ---------- reporte PDF: membrete Franja y acomodo automático de fotos ---------- */
 const HOJAS={carta:[8.5,11],oficio:[8.5,13.4],doble:[11,17],a4:[8.27,11.69]};
@@ -1994,8 +2054,13 @@ function planear(o,R){
 }
 function tituloPag(x){if(x.tipo==='armada')return x.h.titulo||x.h.concepto||'Misma hoja · sin título';if(x.tipo==='texto')return 'Solo texto · '+fechaCorta(x.dias[0]);
   return 'Automática · '+(x.dias.length>1?fechaCorta(x.dias[0])+' – '+fechaCorta(x.dias[x.dias.length-1]):fechaCorta(x.dias[0]))+(x.cont?' · continúa':'')}
+function renderRepParte(t){const B=$('#rParteBox'),G=$('#rParte');if(!B)return;const tr=repTramos(t);B.hidden=tr.length<2;if(tr.length<2){repParte=0;return}if(repParte>tr.length)repParte=0;
+  G.innerHTML='';G.style.setProperty('--n',String(Math.min(tr.length+1,4)));[[0,'Todas']].concat(tr.map(([a,b],j)=>[j+1,`${a+1}–${b}`])).forEach(([v,l])=>{const b=el('button',null,l);b.type='button';b.setAttribute('aria-pressed',String(repParte===v));
+    b.addEventListener('click',()=>{repParte=v;renderRepParte(t)});G.append(b)});
+  $('#rParteNote').textContent=repParte?'Se guarda un PDF con estas hojas; al terminar te propone las siguientes. La numeración "Hoja X de '+t+'" se respeta.':'Con muchas hojas el teléfono puede tardar o cerrarse al imprimir todo junto. Por partes de 20 es más seguro.'}
 function renderHojasRep(){const o=obra(),L=$('#rHojas');L.innerHTML='';if(!o){$('#rHojasN').textContent='';return}
   const R=OB.rep,ps=planear(o,R),N=porHoja(R);$('#rHojasN').textContent=ps.length?ps.length+(ps.length===1?' hoja':' hojas'):'';
+  renderRepParte(ps.length);
   if(!ps.length){L.append(el('div','empty','Aún no hay hojas en este periodo. Agrega fotos o notas en el Parte del día.'));return}
   ps.forEach((x,i)=>{const r=el('div','hoja');r.style.cursor='default';r.append(el('span','k',pad(i+1)));const t=el('div');t.append(el('b',null,tituloPag(x)));
     const nf=(x.fotos||[]).length;let d=x.tipo==='armada'?`Hoja armada · ${nf} ${nf===1?'foto':'fotos'}${x.h.plano?' + plano':''}`:x.tipo==='texto'?'Notas y actividades del día':`${nf} ${nf===1?'foto':'fotos'}`;
@@ -2018,9 +2083,17 @@ function membHTML(o,R,per,logo,franjaIzq,franjaDer){
   return `<div class="otb${izq?' izq':''}${E.lineas?'':' sinl'}">${izq?rt+bl+ce:bl+ce+rt}</div>`
     +(franjaIzq||franjaDer?`<div class="otf${E.franja?'':' sin'}"><span>${Hx(franjaIzq)}</span><span>${Hx(franjaDer)}</span></div>`:'');
 }
-async function buildObraRep(){
+const repURLs=[];
+// Copia de la foto para imprimir: con 2 fotos por hoja se usa más grande; con 3 o más basta una copia de 1100 px.
+async function repURL(id){const R=OB.rep,b=(+R.tam||3)<=2?await IDB.get(id).catch(()=>null):await copiaFoto(id,'r:',1100);if(!b)return '';const u=URL.createObjectURL(b);repURLs.push(u);return u}
+function repSoltar(){repURLs.splice(0).forEach(u=>URL.revokeObjectURL(u))}
+let repParte=0;const REP_N=20;
+function repTramos(t){const r=[];for(let i=0;i<t;i+=REP_N)r.push([i,Math.min(t,i+REP_N)]);return r}
+async function buildObraRep(avance){
   const o=obra();if(!o)return 0;const R=OB.rep,m=memb(o),C=colores(m),tabla=m.estilo==='tabla';
   const pags=planear(o,R);if(!pags.length)return 0;
+  const tr=repTramos(pags.length);if(repParte>tr.length)repParte=0;const [i0,i1]=repParte?tr[repParte-1]:[0,pags.length];
+  const nFot=pags.slice(i0,i1).reduce((a,x)=>a+(x.fotos||[]).length,0);let hechas=0;const paso=()=>{hechas++;if(avance&&(hechas%5===0||hechas===nFot))avance(hechas,nFot)};
   const [pw,ph]=HOJAS[R.hoja]||HOJAS.carta,[W_in,H_in]=R.ori==='h'?[ph,pw]:[pw,ph];
   const Hh=+(H_in-MARG.t-MARG.b-0.08).toFixed(3);
   const W=Math.floor((W_in-MARG.l-MARG.r)*96)-4,gap=10;
@@ -2031,7 +2104,7 @@ async function buildObraRep(){
     return `<div class="opie"><span>${izq}</span><span style="display:flex;gap:10px;align-items:center">${m.el.hojaN?`Hoja ${i+1} de ${total}`:''}${m.el.logoPie&&logo?`<img src="${logo}" alt="">`:''}</span></div>`};
   const planos=new Map((o.planos||[]).map(p=>[p.id,p]));
   const out=[];
-  for(let i=0;i<pags.length;i++){const x=pags[i];
+  for(let i=i0;i<i1;i++){const x=pags[i];
     const fecha=x.dias.length>1?`${fechaCorta(x.dias[0])} – ${fechaCorta(x.dias[x.dias.length-1])}`:fechaTxt(x.dias[0])+(x.cont?' · continúa':'');
     const partida=x.tipo==='armada'?x.h.partida:'';
     const mb=R.inc.memb?membHTML(o,R,per,logo,tabla?(partida||fecha):(x.meta||''),tabla?(partida?fecha:(x.meta||'')):(partida?partida+' · '+fecha:fecha)):(`<div class="obd"><b>${Hx(partida?partida+' · ':'')}${Hx(fecha)}</b><span>${Hx(x.meta||'')}</span></div>`);
@@ -2040,7 +2113,7 @@ async function buildObraRep(){
     (x.extras||[]).forEach(([t,h])=>{ex+=`<div class="obx"><b>${t}</b>${h}</div>`;lin+=Math.ceil(h.replace(/<[^>]+>/g,'').length/170)+(h.match(/<br>/g)||[]).length});
     if(x.tipo==='texto'){out.push(`<section class="ohoja flow">${mb}${ex}${pie(i)}</section>`);continue}
     const Hav=Hh*96-MEMB_PX-(R.inc.memb?(tabla?22:34):34)-lin*15-(x.extras||[]).length*8-26;
-    const fotos=x.fotos,urls=await Promise.all(fotos.map(f=>fotoURL(f.id))),U=new Map(fotos.map((f,j)=>[f.id,urls[j]]));
+    const fotos=x.fotos,urls=[];for(const f of fotos){urls.push(await repURL(f.id));paso()}const U=new Map(fotos.map((f,j)=>[f.id,urls[j]]));
     const num=new Map(fotos.map(f=>{const p=OB.partes[pKey(o,x.dias.find(d=>OB.partes[pKey(o,d)].fotos.includes(f))||x.dias[0])];return[f.id,p?p.fotos.indexOf(f)+1:0]}));
     const hayUb=fotos.some(f=>ubic(f)||f.detalle),cap=tabla?(hayUb?24:14):(hayUb?30:18);
     const capt=f=>tabla?`<div class="ocap"><b>${Hx(f.desc||'')||'&nbsp;'}</b>${ubic(f)?`<span>${Hx(ubic(f))}</span>`:''}</div>`:'';
@@ -2068,33 +2141,47 @@ async function buildObraRep(){
   let st=$('#obPage');if(!st){st=document.createElement('style');st.id='obPage';document.head.append(st)}
   const sz=R.ori==='h'?`${ph}in ${pw}in`:`${pw}in ${ph}in`;
   st.textContent=`@page{size:${sz};margin:${MARG.t}in ${MARG.r}in ${MARG.b}in ${MARG.l}in;@bottom-left{content:none}@bottom-right{content:none}@bottom-center{content:none}}`;
-  return pags.length;
+  return i1-i0;
 }
 let obImprimiendo=false;
 $('#rPdf').addEventListener('click',async()=>{
   const m=$('#rMsg');m.className='msg m';m.textContent='Armando el reporte…';
-  const n=await buildObraRep();if(!n){m.className='msg m err';m.textContent='No hay partes en este periodo con lo que elegiste incluir.';$('#rep').innerHTML='';return}
+  const n=await buildObraRep((a,t)=>{m.textContent=`Preparando fotos… ${a} de ${t}`});if(!n){m.className='msg m err';m.textContent='No hay partes en este periodo con lo que elegiste incluir.';$('#rep').innerHTML='';return}
+  m.textContent='Abriendo la impresión…';
   // espera a que carguen las fotos antes de abrir la impresión
   await Promise.all([...$('#rep').querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
-  const o=obra();tituloApp=document.title;document.title=`Bitácora ${o.numero?o.numero+' ':''}${o.nombre} ${rangoTxt()}`;
+  const o=obra();tituloApp=document.title;const trs=repTramos(planear(o,OB.rep).length),tt=repParte&&trs[repParte-1];document.title=`Bitácora ${o.numero?o.numero+' ':''}${o.nombre} ${rangoTxt()}${tt?` hojas ${tt[0]+1}-${tt[1]}`:''}`;
   m.textContent='';obImprimiendo=true;window.print();
 });
-window.addEventListener('afterprint',()=>{if(obImprimiendo){obImprimiendo=false;const st=$('#obPage');if(st)st.textContent=''}});
+window.addEventListener('afterprint',()=>{if(obImprimiendo){obImprimiendo=false;const st=$('#obPage');if(st)st.textContent='';$('#rep').innerHTML='';repSoltar();
+  const o=obra(),t=o?repTramos(planear(o,OB.rep).length):[];if(repParte&&repParte<t.length){repParte++;const [a,b]=t[repParte-1];$('#rMsg').className='msg m';$('#rMsg').textContent=`Listo. Sigue con las hojas ${a+1}–${b}.`;renderHojasRep()}}});
 
 /* ---------- respaldo de la bitácora de obra (datos y fotos) ---------- */
-async function obraRespaldo(){
-  const ids=new Set();OB.obras.forEach(o=>{if(o.logo)ids.add(o.logo);(o.planos||[]).forEach(p=>ids.add(p.img))});Object.values(OB.partes).forEach(p=>p.fotos.forEach(f=>ids.add(f.id)));
+async function obraRespaldo(desde){
+  // desde: fecha (ms) del último respaldo; solo se incluye lo que cambió después. Sin desde: todo.
+  const nv=x=>!desde||(x&&(x.mod||0)>desde);
+  const obras=OB.obras.filter(nv),partes={},plantillas=OB.plantillas.filter(nv);Object.keys(OB.partes).forEach(k=>{if(nv(OB.partes[k]))partes[k]=OB.partes[k]});
+  const ids=new Set();obras.forEach(o=>{if(o.logo)ids.add(o.logo);(o.planos||[]).forEach(p=>{if(nv(p)||!desde)ids.add(p.img)})});Object.values(partes).forEach(p=>p.fotos.forEach(f=>{if(nv(f))ids.add(f.id)}));
+  if(desde){const D=Object.assign({},OB,{obras,partes,plantillas});delete D.rep;delete D.actual;return{datos:D,fotos:await fotosA64(ids),cambios:true}}
+  return{datos:OB,fotos:await fotosA64(ids)};
+}
+async function fotosA64(ids){
   const fotos={};for(const id of ids){const b=await IDB.get(id).catch(()=>null);if(b)fotos[id]=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})}
-  return{datos:OB,fotos};
+  return fotos;
 }
 async function obraImportar(x){
   if(!x||!x.datos)return 0;const D=x.datos;let n=0;
-  (D.obras||[]).forEach(o=>{const i=OB.obras.findIndex(y=>y.id===o.id);if(i>=0)OB.obras[i]=o;else OB.obras.push(o);n++});
-  Object.keys(D.partes||{}).forEach(k=>{OB.partes[k]=D.partes[k]});
-  (D.plantillas||[]).forEach(p=>{const i=OB.plantillas.findIndex(y=>y.id===p.id);if(i>=0)OB.plantillas[i]=p;else OB.plantillas.push(p)});
+  // 1.18.0: se queda lo más reciente (por fecha de cambio); si son iguales, lo del archivo.
+  const gana=(a,b)=>!b||(a.mod||0)>=(b.mod||0);
+  const BL=new Map(leerJ(BK,[]).map(x=>[x.k+'|'+x.id,x.t])),vivo=(k,id,m)=>!(BL.has(k+'|'+id)&&(m||0)<=BL.get(k+'|'+id));
+  D.obras=(D.obras||[]).filter(o=>vivo('o',o.id,o.mod));D.plantillas=(D.plantillas||[]).filter(t=>vivo('t',t.id,t.mod));
+  Object.keys(D.partes||{}).forEach(k=>{const oid=k.split('|')[0];if(BL.has('o|'+oid)&&!D.obras.some(o=>o.id===oid)&&!OB.obras.some(o=>o.id===oid))delete D.partes[k]});
+  (D.obras||[]).forEach(o=>{const i=OB.obras.findIndex(y=>y.id===o.id);if(i<0){OB.obras.push(o);n++}else if(gana(o,OB.obras[i])){OB.obras[i]=o;n++}});
+  Object.keys(D.partes||{}).forEach(k=>{if(gana(D.partes[k],OB.partes[k]))OB.partes[k]=D.partes[k]});
+  (D.plantillas||[]).forEach(p=>{const i=OB.plantillas.findIndex(y=>y.id===p.id);if(i<0)OB.plantillas.push(p);else if(gana(p,OB.plantillas[i]))OB.plantillas[i]=p});
   if(!OB.actual&&OB.obras[0])OB.actual=OB.obras[0].id;
-  for(const [id,du] of Object.entries(x.fotos||{})){try{const b=await (await fetch(du)).blob();await IDB.put(id,b)}catch(e){}}
-  obSave();renderObra();return n;
+  let fall=0;for(const [id,du] of Object.entries(x.fotos||{})){try{if(BL.has('b|'+id)||await IDB.has(id))continue;const b=await (await fetch(du)).blob();await IDB.put(id,b)}catch(e){fall++}}
+  obSave();renderObra();return {n,fall};
 }
 
 /* ---------- 1.14.0 · membrete configurable ---------- */
@@ -2176,7 +2263,7 @@ $('#mDelLogo').addEventListener('click',async()=>{const o=obra(),m=memb(o);if(!o
 /* ---------- planos de la obra ---------- */
 function renderPlanos(){const o=obra();if(!o)return;o.planos=o.planos||[];const L=$('#oPlanos');L.innerHTML='';
   if(!o.planos.length){L.append(el('div','empty','Sin planos. No son obligatorios.'));return}
-  o.planos.forEach(pl=>{const r=el('div','plcard'),pi=el('span','pi'),im=el('img');im.alt='';pi.append(im);fotoURL(pl.img).then(u=>{im.src=u});
+  o.planos.forEach(pl=>{const r=el('div','plcard'),pi=el('span','pi'),im=el('img');im.alt='';pi.append(im);miniURL(pl.img).then(u=>{im.src=u});
     const t=el('div'),nm=el('input');nm.type='text';nm.value=pl.nombre;nm.setAttribute('aria-label','Nombre del plano');nm.style.cssText='height:34px;font-size:14px';
     nm.addEventListener('change',()=>{pl.nombre=nm.value.trim()||'Plano';tocarObra(o)});
     const usos=Object.keys(OB.partes).filter(k=>k.startsWith(o.id+'|')).reduce((a,k)=>a+(OB.partes[k].hojas||[]).filter(h=>h.plano&&h.plano.id===pl.id).length,0);
@@ -2210,7 +2297,7 @@ function abrirHoja(p,h){hojaAct={p,h};$('#hojaH').textContent='Hoja H'+(hojasDe(
   renderHojaFotos();renderHojaPlano();$('#hojaSheet').showModal();$('#hojaSheet').focus()}
 function renderHojaFotos(){const {p,h}=hojaAct,F=$('#hFotos');F.innerHTML='';
   p.fotos.forEach(f=>{const b=el('button');b.type='button';const i=h.fotos.indexOf(f.id);b.setAttribute('aria-pressed',String(i>=0));b.setAttribute('aria-label','Foto '+(p.fotos.indexOf(f)+1));
-    const im=el('img');im.alt='';fotoURL(f.id).then(u=>{im.src=u});b.append(im);if(i>=0)b.append(el('span','sn',String(i+1)));else{const o2=hojaDeFoto(p,f.id);if(o2)b.append(el('span','ot','H'+o2.n))}
+    const im=el('img');im.alt='';miniURL(f.id).then(u=>{im.src=u});b.append(im);if(i>=0)b.append(el('span','sn',String(i+1)));else{const o2=hojaDeFoto(p,f.id);if(o2)b.append(el('span','ot','H'+o2.n))}
     b.addEventListener('click',()=>{if(i>=0)h.fotos.splice(i,1);else{quitarDeHojas(p,[f.id]);if(!hojasDe(p).includes(h))p.hojas.push(h);h.fotos.push(f.id)}h.mod=ahoraMs();tocarParte(p);renderHojaFotos()});F.append(b)})}
 function renderHojaPlano(){const {p,h}=hojaAct,P=$('#hPlano'),o=obra();P.innerHTML='';o.planos=o.planos||[];
   if(h.plano){const pl=o.planos.find(x=>x.id===h.plano.id);const r=el('div','plcard'),pi=el('span','pi'),im=el('img');im.alt='';pi.append(im);if(pl)fotoURL(pl.img).then(u=>{im.src=u});
