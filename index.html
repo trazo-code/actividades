@@ -671,7 +671,7 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
     <div class="sec"><span class="n">03</span><span class="t">Material que llega</span><i class="rule"></i><button class="link" type="button" id="oLlegAdd">+ Llegada</button></div>
     <div id="oLlegs"></div>
     <div class="sec"><span class="n">04</span><span class="t">Visitas y notas</span><i class="rule"></i></div>
-    <div class="field"><label class="m" for="oVis">Visitas</label><textarea id="oVis" rows="2" placeholder="Ej. Supervisión, propietario"></textarea></div>
+    <div class="field"><label class="m" for="oVis">Visitas</label><div class="chips" id="oVisChips" style="margin:2px 0 10px"></div><textarea id="oVis" rows="2" placeholder="Quién vino y a qué"></textarea></div>
     <div class="field"><label class="m" for="oNotas">Notas del día</label><textarea id="oNotas" rows="3" placeholder="Pendientes, incidentes, acuerdos…"></textarea></div>
     <div class="sec"><span class="n">05</span><span class="t">Fotos</span><i class="rule"></i><span class="m" id="oFotosN"></span><button class="link" type="button" id="oSelBtn" hidden>Seleccionar</button></div>
     <p class="note" style="margin:-4px 0 12px">Sugerencia: toma tus fotos en 3:4, la proporción normal de la cámara. Así entran completas en el reporte, de pie o acostadas.</p>
@@ -730,6 +730,7 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
     <div id="oPlanos"></div>
     <div class="sec"><span class="n">03</span><span class="t">Personal</span><i class="rule"></i><button class="link" type="button" id="oCatAdd">+ Persona</button></div>
     <div id="oCat"></div>
+    <button class="inc" type="button" id="oAbrev" aria-pressed="true" style="margin-top:6px"><span>Usar abreviaciones en el reporte<small style="display:block;font-size:12px;color:var(--stone)">Ej. Oficial albañil → Of. alb., Arquitecto → Arq.</small></span><i class="tg"></i></button>
     <div class="sec"><span class="n">04</span><span class="t">Obras</span><i class="rule"></i></div>
     <div class="ob2"><button class="ghost" type="button" data-obnueva>+ Nueva obra</button><button class="ghost warnb" type="button" id="oBorrar">Borrar esta obra</button></div>
     <p class="note">El respaldo (en Registro de actividades › Resumen) incluye tus obras y sus fotos.</p>
@@ -855,7 +856,8 @@ dialog.sheet.full{height:calc(100dvh - 16px)}
 <dialog id="persSheet" class="sheet" aria-labelledby="persH" tabindex="-1">
   <div class="sh"><h2 id="persH">Persona</h2><button class="link" type="button" data-close>Cancelar</button></div>
   <div class="field"><label class="m" for="persNom">Nombre</label><input type="text" id="persNom" autocomplete="off"></div>
-  <div class="field"><label class="m" for="persOf">Oficio o puesto</label><input type="text" id="persOf" list="persOfList" placeholder="Ej. Oficial albañil" autocomplete="off"><datalist id="persOfList"><option>Oficial albañil</option><option>Ayudante</option><option>Fierrero</option><option>Carpintero</option><option>Plomero</option><option>Electricista</option><option>Pintor</option><option>Herrero</option></datalist></div>
+  <div class="field"><label class="m" for="persOf">Oficio o puesto</label><input type="text" id="persOf" list="persOfList" placeholder="Elige o escribe un puesto" autocomplete="off"><datalist id="persOfList"></datalist><span class="m" id="persAbr" style="display:block;margin-top:6px;color:var(--granite);text-transform:none;letter-spacing:0"></span></div>
+  <div class="field"><span class="m">Tipo</span><div class="opt" id="persTipo" role="group" aria-label="Tipo de persona" style="--n:2"><button type="button" data-v="cuadrilla">Cuadrilla<small>pasa lista</small></button><button type="button" data-v="visita">Visita<small>dueño, supervisor…</small></button></div></div>
   <button class="primary" type="button" id="persOk">Agregar al personal</button>
 </dialog>
 
@@ -945,7 +947,7 @@ const SVG={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
 // Versión de la app (MAYOR.MENOR.CORRECCIÓN). Debe coincidir con VERSION en sw.js y con CAMBIOS.md.
-const APP_VERSION='1.16.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
+const APP_VERSION='1.17.0', APP_FECHA='9 dic 2026', APP_IA='Claude Opus 5.5 · Anthropic';
 /* Ajustes › Horas (se guardan aparte de los registros). Valores de inicio = como funcionaba antes. */
 const HK='bitacora-actividades:horas';
 const HS_DEF={captura:'reloj',paso:30,hora:'12',app:'dec',exp:'igual',semana:1};
@@ -1731,7 +1733,13 @@ function renderObList(){
 const pKey=(o,k)=>o.id+'|'+k;
 function parte(o,k,crear){const key=pKey(o,k);let p=OB.partes[key];if(!p&&crear){p=OB.partes[key]={actividades:[],llegadas:[],visitas:'',notas:'',fotos:[],mod:ahoraMs()}}return p||null}
 function tocarParte(p){p.mod=ahoraMs();p.autor=perfil.nombre||'';obSave()}
-const activos=o=>o.personal.filter(x=>x.activo!==false);
+// Puestos con su abreviación. Es el perfil "Obra"; a futuro se pueden agregar perfiles de otras profesiones.
+const PUESTOS={obra:[['Maestro de obra','Mtro.'],['Oficial albañil','Of. alb.'],['Ayudante','Ayte.'],['Chalán','Chalán'],['Fierrero','Fierr.'],['Carpintero','Carp.'],['Plomero','Plom.'],['Electricista','Elect.'],['Pintor','Pint.'],['Herrero','Herr.'],['Yesero','Yes.'],['Azulejero','Azul.'],['Operador de maquinaria','Oper.'],['Arquitecto','Arq.'],['Ingeniero','Ing.'],['Residente de obra','Resid.'],['Supervisor','Sup.'],['Propietario','Prop.'],['Cliente','Cliente'],['Proveedor','Prov.']]};
+const abrev=of=>{of=(of||'').trim();if(!of)return '';const k=PUESTOS.obra.find(([n])=>n.toLocaleLowerCase('es-MX')===of.toLocaleLowerCase('es-MX'));return k?k[1]:of};
+const puestoTxt=(o,of)=>o&&o.abrev===false?(of||''):abrev(of);
+// Solo la cuadrilla pasa lista; las visitas (dueño, supervisor…) quedan en el catálogo para agregarlas rápido a Visitas.
+const activos=o=>o.personal.filter(x=>x.activo!==false&&x.tipo!=='visita');
+const visitantes=o=>o.personal.filter(x=>x.activo!==false&&x.tipo==='visita');
 // Si nunca se tocó la lista del día, todos los del catálogo cuentan como presentes.
 const presentes=(o,p)=>p&&Array.isArray(p.presentes)?p.presentes:activos(o).map(x=>x.id);
 $('#oFecha').value=todayKey;
@@ -1744,7 +1752,7 @@ function renderParte(){
   if(!act.length)P.append(el('div','empty','Agrega a tu personal una vez; después solo palomeas quién vino.'));
   act.forEach(x=>{const on=pres.includes(x.id),b=el('button','pers');b.type='button';b.setAttribute('aria-pressed',String(on));
     b.innerHTML='<span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
-    const t=el('span');t.append(el('b',null,x.nombre),el('small',null,x.oficio||''));b.append(t);if(!on)b.append(el('span','fal','Faltó'));
+    const t=el('span');t.append(el('b',null,x.nombre),el('small',null,puestoTxt(o,x.oficio)));b.append(t);if(!on)b.append(el('span','fal','Faltó'));
     b.addEventListener('click',()=>{const pp=parte(o,k,true),cur=presentes(o,pp).slice(),i=cur.indexOf(x.id);if(i>=0)cur.splice(i,1);else cur.push(x.id);pp.presentes=cur;tocarParte(pp);renderParte()});P.append(b)});
   $('#oTodos').hidden=!act.length;
   $('#oPersN').textContent=act.length?`${act.filter(x=>pres.includes(x.id)).length} de ${act.length}`:'';
@@ -1758,7 +1766,7 @@ function renderParte(){
   (p?p.llegadas:[]).forEach((l,i)=>{const r=el('div','oli');r.append(el('span',null,l.material+(l.proveedor?' · '+l.proveedor:'')),el('span','q2',`+${l.cantidad} ${l.unidad}`.trim()));
     const x=el('button','ic');x.type='button';x.innerHTML=SVG.x;x.setAttribute('aria-label','Quitar llegada');x.addEventListener('click',()=>{p.llegadas.splice(i,1);tocarParte(p);renderParte()});r.append(x);Lg.append(r)});
   // 04
-  if(document.activeElement!==$('#oVis'))$('#oVis').value=p?p.visitas:'';
+  if(document.activeElement!==$('#oVis'))$('#oVis').value=p?p.visitas:'';renderVisChips(o);
   if(document.activeElement!==$('#oNotas'))$('#oNotas').value=p?p.notas:'';
   // 05 fotos
   renderFotos(o,k,p);renderHojas(o,k,p);
@@ -1770,12 +1778,23 @@ let txT=null;
 $('#oTodos').addEventListener('click',()=>{const o=obra(),p=parte(o,g('oFecha')||todayKey,true);p.presentes=activos(o).map(x=>x.id);tocarParte(p);renderParte()});
 // personal
 let persDesde='parte';
-function abrirPers(desde){persDesde=desde;$('#persNom').value='';$('#persOf').value='';$('#persSheet').showModal();$('#persSheet').focus()}
+function agregaVisita(x){const o=obra(),k=g('oFecha')||todayKey,p=parte(o,k,true),a=puestoTxt(o,x.oficio),linea=(a&&a.endsWith('.')?a+' ':'')+x.nombre+(a&&!a.endsWith('.')?' ('+a+')':'');
+  const ls=p.visitas.split('\n').map(v=>v.trim()).filter(Boolean);if(!ls.includes(linea))ls.push(linea);p.visitas=ls.join('\n');tocarParte(p);$('#oVis').value=p.visitas;renderParte()}
+function renderVisChips(o){const C=$('#oVisChips');C.innerHTML='';visitantes(o).forEach(x=>{const b=el('button','q','+ '+x.nombre);b.type='button';b.addEventListener('click',()=>agregaVisita(x));C.append(b)});
+  const n=el('button','q','+ Nueva visita');n.type='button';n.addEventListener('click',()=>abrirPers('visita','visita'));C.append(n)}
+let persTipo='cuadrilla';
+function pintaPersTipo(){$$('#persTipo button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===persTipo)));const a=abrev($('#persOf').value);$('#persAbr').textContent=a&&a!==$('#persOf').value.trim()?'En el reporte: '+a:''}
+function abrirPers(desde,tipo){persDesde=desde;persTipo=tipo||'cuadrilla';$('#persNom').value='';$('#persOf').value='';
+  const L=$('#persOfList');if(!L.children.length)PUESTOS.obra.forEach(([n,a])=>{const op=el('option');op.value=n;op.label=a;L.append(op)});
+  pintaPersTipo();$('#persSheet').showModal();$('#persSheet').focus()}
+$('#persTipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;persTipo=b.dataset.v;pintaPersTipo()});
+$('#persOf').addEventListener('input',pintaPersTipo);
 $('#oPersAdd').addEventListener('click',()=>abrirPers('parte'));$('#oCatAdd').addEventListener('click',()=>abrirPers('obra'));
 $('#persOk').addEventListener('click',()=>{const n=$('#persNom').value.trim();if(!n){$('#persNom').focus();return}const o=obra();
-  const x={id:newId(),nombre:n,oficio:$('#persOf').value.trim(),activo:true};o.personal.push(x);
+  const x={id:newId(),nombre:n,oficio:$('#persOf').value.trim(),activo:true,tipo:persTipo};o.personal.push(x);
   // Quien se agrega desde el parte cuenta como presente ese día.
-  if(persDesde==='parte'){const p=parte(o,g('oFecha')||todayKey,false);if(p&&Array.isArray(p.presentes)){p.presentes.push(x.id);tocarParte(p)}}
+  if(persDesde==='visita'){agregaVisita(x)}
+  else if(persDesde==='parte'&&persTipo==='cuadrilla'){const p=parte(o,g('oFecha')||todayKey,false);if(p&&Array.isArray(p.presentes)){p.presentes.push(x.id);tocarParte(p)}}
   tocarObra(o);$('#persSheet').close();renderObra()});
 // llegadas
 function abrirLleg(){const o=obra(),mats=new Set(),provs=new Set();Object.keys(OB.partes).forEach(k=>{if(k.startsWith(o.id+'|'))OB.partes[k].llegadas.forEach(l=>{mats.add(l.material);if(l.proveedor)provs.add(l.proveedor)})});
@@ -1838,7 +1857,7 @@ $('#fotoBorrar').addEventListener('click',async()=>{if(!fotoAct)return;
 
 /* ---------- obra: membrete y personal ---------- */
 function renderObraCfg(){
-  {const o=obra();if(o){renderPlanos();$('#oMembRes').textContent='Ahora: '+resumenMemb(o)+'.'}}
+  {const o=obra();if(o){$('#oAbrev').setAttribute('aria-pressed',String(o.abrev!==false));renderPlanos();$('#oMembRes').textContent='Ahora: '+resumenMemb(o)+'.'}}
   const o=obra();$('#oObraBody').hidden=!o;if(!o)return;
   if(document.activeElement!==$('#oNom'))$('#oNom').value=o.nombre;
   if(document.activeElement!==$('#oNum'))$('#oNum').value=o.numero||'';
@@ -1852,7 +1871,7 @@ function renderObraCfg(){
       ojo.addEventListener('click',()=>{o.ver[k]=o.ver[k]===false;tocarObra(o);pon()});r.append(w,ojo);D.append(r)})}
   const C=$('#oCat');C.innerHTML='';
   if(!o.personal.length)C.append(el('div','empty','Sin personal registrado.'));
-  o.personal.forEach(x=>{const r=el('div','oli');const t=el('span');t.textContent=x.nombre+(x.oficio?' · '+x.oficio:'');if(x.activo===false){t.style.color='var(--granite)';t.textContent+=' (ya no está)'}
+  o.personal.forEach(x=>{const r=el('div','oli');const t=el('span');t.textContent=(x.tipo==='visita'?'Visita · ':'')+x.nombre+(x.oficio?' · '+x.oficio+(abrev(x.oficio)!==x.oficio?' ('+abrev(x.oficio)+')':''):'');if(x.activo===false){t.style.color='var(--granite)';t.textContent+=' (ya no está)'}
     const b=el('button','link',x.activo===false?'Reactivar':'Dar de baja');b.type='button';b.style.flex='none';
     b.addEventListener('click',()=>{x.activo=x.activo===false;tocarObra(o);renderObra()});r.append(t,b);C.append(r)});
 }
@@ -1955,7 +1974,7 @@ function planear(o,R){
     const acts=R.inc.act?p.actividades:[],lleg=R.inc.mat?p.llegadas:[],vist=R.inc.vis?p.visitas.trim():'',nota=R.inc.notas?p.notas.trim():'';
     const ex=[];
     if(acts.length)ex.push(['Actividades',acts.map(Hx).join(' · ')]);
-    if(R.inc.pers&&pres.length)ex.push(['Personal',pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(x.oficio)+')':'')).join(', ')]);
+    if(R.inc.pers&&pres.length)ex.push(['Personal',pres.map(x=>Hx(x.nombre)+(x.oficio?' ('+Hx(puestoTxt(o,x.oficio))+')':'')).join(', ')]);
     if(lleg.length)ex.push(['Material',lleg.map(l=>`${Hx(l.material)} +${Hx(l.cantidad)} ${Hx(l.unidad)}${l.proveedor?' · '+Hx(l.proveedor):''}`).join('; ')]);
     if(vist)ex.push(['Visitas',Hx(vist).replace(/\n/g,' · ')]);
     if(nota)ex.push(['Notas',Hx(nota).replace(/\n/g,'<br>')]);
@@ -2166,6 +2185,7 @@ function renderPlanos(){const o=obra();if(!o)return;o.planos=o.planos||[];const 
     r.append(pi,t,q);L.append(r)})}
 async function subirPlano(file){const o=obra();o.planos=o.planos||[];const {blob,w,h}=await comprimir(file,2200);const id='p'+newId()+newId();await IDB.put(id,blob);
   const pl={id:'pl'+newId(),nombre:(file.name||'Plano').replace(/\.[^.]+$/,'').slice(0,40)||'Plano',img:id,w,h,mod:ahoraMs()};o.planos.push(pl);tocarObra(o);return pl}
+$('#oAbrev').addEventListener('click',()=>{const o=obra();o.abrev=o.abrev===false;tocarObra(o);renderObraCfg()});
 $('#oPlanoIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{await subirPlano(f);renderPlanos();toast('Plano guardado')}catch(err){toast('No se pudo guardar el plano')}});
 
 /* ---------- hojas armadas del parte ---------- */

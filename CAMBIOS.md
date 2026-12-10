@@ -5,6 +5,13 @@ Versiones con el formato **MAYOR.MENOR.CORRECCIÓN**:
 - **MENOR** (1.**1**.0): funciones nuevas que no cambian cómo se guardan los datos.
 - **MAYOR** (**2**.0.0): rediseño completo o cambio en cómo se guardan los datos.
 
+## [1.17.0] — 2026-12-09
+### Agregado
+- **Puestos con abreviación** al agregar una persona: se elige de la lista (Maestro de obra → Mtro., Oficial albañil → Of. alb., Ayudante → Ayte., Arquitecto → Arq., Ingeniero → Ing., Supervisor → Sup., Propietario → Prop., etc.) o se escribe uno propio. Debajo se ve cómo saldrá en el reporte. Es el perfil "Obra"; más adelante se pueden sumar perfiles de otras profesiones.
+- **Tipo de persona**: **Cuadrilla** (pasa lista) o **Visita** (dueño, supervisor, Arq., Ing.: no pasa lista).
+- **Visitas en un toque**: en Parte › Visitas aparecen las personas de tipo visita como botones; al tocarlas se agregan ("Sup. Nombre"). También hay "+ Nueva visita".
+- Obra › Personal: opción **Usar abreviaciones en el reporte**. Si la apagas, sale el puesto completo.
+
 ## [1.16.0] — 2026-12-09
 ### Agregado
 - **Más colores de acento** en Ajustes › Tema: Turquesa, Rosa y Grafito. Al final quedan juntos **Rojo neón** y su par, **Azul neón**, con el mismo brillo en modo oscuro. Todos tienen su versión para modo claro con buen contraste.
